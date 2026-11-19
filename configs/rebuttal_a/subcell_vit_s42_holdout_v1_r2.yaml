@@ -1,0 +1,16 @@
+# Rebuttal #3: released ViT s42 recipe (production-20260923-v2/configs/vit-s42.yaml) with the held-out genes removed.
+# Only preflight, output and devices differ (devices=1: same global batch 128 = 16 alleles x 8 cells on one GPU).
+# r2: fresh restart after the 2026-11-11 21:15 UTC host reboot killed r1 (training/vit-s42-holdout-v1, pass 1 only, no checkpoint; kept for the record).
+protocol: subcell-allele-rybg-v2
+family: vit
+seed: 42
+sampling_seed: 42
+preflight: ${MISLOCUS_WORK}/runs/issue-3/preflight-holdout-v1
+pretrained_weights: ${SUBCELL_WEIGHTS}/rybg/vit_supcon_model/encoder.pth
+pretrained_sha256: 6a2d117bcacaa0697034d06d6922580ca7cd996564f270529ec97e6502559845
+output: ${MISLOCUS_WORK}/runs/issue-3/training/vit-s42-holdout-v1-r2
+workers: 2
+devices: 1
+mask_prob: 0
+return_cell_mask: false
+object_mask_ratio: 0

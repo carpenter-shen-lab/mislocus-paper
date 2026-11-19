@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "repository": "anonymous-xyz96/MisLocus",
+  "revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "features": [
+    {
+      "path": "representations/dino_vits16/2024_01_23_Batch_7/features.parquet",
+      "sha256": "2b8f64b2be762f4302db021e789b6fcd08b2986cdf55e211615302a280ba2ece",
+      "size": 4863183142,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853384,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2024_01_23_Batch_7.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    },
+    {
+      "path": "representations/dino_vits16/2024_02_06_Batch_8/features.parquet",
+      "sha256": "dc5367e7d58940e0014e7d114bdbf86ccc93aa0886cc6a694819bd581ab9f0cf",
+      "size": 1550465345,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 271912,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2024_02_06_Batch_8.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    },
+    {
+      "path": "representations/dino_vits16/2025_01_27_Batch_13/features.parquet",
+      "sha256": "c61ff096ccc00f0b9a7a0615ea07bab75abd640baa3b31e834295240144a9895",
+      "size": 4123628082,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723496,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2025_01_27_Batch_13.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    },
+    {
+      "path": "representations/dino_vits16/2025_01_28_Batch_14/features.parquet",
+      "sha256": "a0169cd29e348c0cc61f1587dcdad3a2fea6f59580615a4d8fa078617a8d3685",
+      "size": 3892580223,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 682987,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2025_01_28_Batch_14.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    },
+    {
+      "path": "representations/dino_vits16/2025_03_17_Batch_15/features.parquet",
+      "sha256": "437e2716d4da4c254efe54ba43e6e8c1fa19f29129da7548eb21b0d98d3f6bc7",
+      "size": 2098665801,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368331,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2025_03_17_Batch_15.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    },
+    {
+      "path": "representations/dino_vits16/2025_03_17_Batch_16/features.parquet",
+      "sha256": "1c0cae8426376fc828d29b71391dcc03e3bb742eb5aad514d90914efcd865dfc",
+      "size": 2435023252,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427349,
+      "representation": "dino_vits16",
+      "spec": "configs/rebuttal_g/specs/dino_vits16/2025_03_17_Batch_16.json",
+      "spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2"
+    }
+  ],
+  "clinical_annotation": {
+    "path": "metadata/allele_inventory.parquet",
+    "sha256": "4ad0f1b59397c47378cb3b5e6bcae1b2ca0673889102299fb6206d1e90255bc5",
+    "size": 1773295
+  },
+  "hpa_annotation": {
+    "path": "annotations/hpa_gene_localization_table.parquet",
+    "sha256": "fd815bda05f13cd7da2078baafcfb4f197f6e54dc9b21a1567abd7c3aae842da"
+  },
+  "issue9_note": "New narrow payloads (released CellProfiler metadata + baseline columns, or 06-processed DINO embeddings) under the issue-9 scoring data root; not part of the release."
+}

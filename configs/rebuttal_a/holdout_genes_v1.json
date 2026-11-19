@@ -1,0 +1,1209 @@
+{
+  "schema_version": 1,
+  "issue": "the analysis repository#3",
+  "name": "holdout_genes_v1",
+  "declared_before_training": true,
+  "split": {
+    "held_out_genes": [
+      "BRCA1",
+      "BRIP1",
+      "CTH",
+      "DOLK",
+      "FA2H",
+      "FGD4",
+      "G6PD",
+      "HGD",
+      "IRAK4",
+      "KRT8",
+      "MVK",
+      "NCF2",
+      "NFU1",
+      "NR0B1",
+      "PLP1",
+      "PMP22",
+      "POLR1C",
+      "PYGL",
+      "RP2",
+      "RPS19",
+      "SDC3",
+      "SFTPA2",
+      "SHOC2",
+      "TTPA"
+    ],
+    "train_genes": [
+      "ABCD1",
+      "AGXT",
+      "AIPL1",
+      "ALAS2",
+      "AMPD2",
+      "AP2S1",
+      "APOA1",
+      "BAG3",
+      "BAP1",
+      "BCL10",
+      "BRAF",
+      "CCBE1",
+      "CCM2",
+      "CDKN1A",
+      "CFP",
+      "CLDN19",
+      "COMP",
+      "CTCF",
+      "CTNNA3",
+      "CUL3",
+      "DCX",
+      "DES",
+      "DIABLO",
+      "EIF2B4",
+      "EMD",
+      "F9",
+      "FANCC",
+      "FARS2",
+      "FBP1",
+      "FH",
+      "FKBP6",
+      "FLCN",
+      "FOXP3",
+      "FTH1",
+      "FXN",
+      "GALE",
+      "GAMT",
+      "GATA2",
+      "GCK",
+      "GCM2",
+      "GFAP",
+      "GLYCTK",
+      "GMPPB",
+      "GRN",
+      "GSS",
+      "GYG1",
+      "HBD",
+      "HPRT1",
+      "IER3IP1",
+      "IL2RG",
+      "KCTD1",
+      "KCTD7",
+      "KLHL3",
+      "KRAS",
+      "KRT2",
+      "KRT4",
+      "KRT6A",
+      "LIG4",
+      "LITAF",
+      "LMNA",
+      "MIP",
+      "MYOZ2",
+      "NEXN",
+      "NMNAT1",
+      "NT5C3A",
+      "PDGFRB",
+      "PHYH",
+      "PNKP",
+      "PNPO",
+      "POMT1",
+      "PRKAR1A",
+      "PSAP",
+      "RAD51D",
+      "RAF1",
+      "RET",
+      "RHO",
+      "SDHD",
+      "SFTPB",
+      "SFTPC",
+      "SH3BP2",
+      "SIX1",
+      "SMAD3",
+      "SNIP1",
+      "SOS2",
+      "STAR",
+      "SUCLA2",
+      "TAT",
+      "TH",
+      "THAP1",
+      "TMEM43",
+      "TPK1",
+      "TPM1",
+      "UBQLN2",
+      "WRAP53",
+      "ZC4H2",
+      "ZMYND10"
+    ],
+    "rule": {
+      "pool": "genes with >=1 variant in the run 002 XGB T4 any_available cohort (shared by all 9 settings)",
+      "strata": "scored-variant bin (1 / 2-4 / 5-14 / 15+) x any ClinVar B/LB (coarse_label == Benign) allele",
+      "quota": "floor(0.2 * n_stratum + 0.5), at least the forced held-out count",
+      "draw": "numpy default_rng(2026); strata sorted; candidates sorted; rng.choice without replacement",
+      "seed": 2026,
+      "fraction": 0.2,
+      "forced_held_out": [
+        "NR0B1",
+        "PMP22",
+        "RP2",
+        "RPS19"
+      ],
+      "forced_train": [
+        "CCM2"
+      ],
+      "control_genes_stay_in_training": [
+        "ALK",
+        "EGFP",
+        "MAPK9",
+        "PRKACB",
+        "PTK2B",
+        "RHEB",
+        "SLIRP"
+      ],
+      "excluded_from_encoder_training_and_validation": "every cell (reference and every variant) whose Metadata_gene_allele gene symbol (text before the first underscore) is a held-out gene, in T1/T2 (train) and T3 (validation)"
+    }
+  },
+  "split_sha256": "6eb5b45bcb8ee664bb7562936c22c35779dd1f009264485c6a6616887c304cab",
+  "inputs": {
+    "allele_summary": {
+      "path": "${MISLOCUS_WORK}/run002/output/attempt-001/reports/xgb/allele_summary.parquet",
+      "sha256": "dab8cbbd4124eb7925f7b088f914ecabc3d20e827e83aa46c848a646468b2ba5"
+    },
+    "clinical_alleles": {
+      "path": "${MISLOCUS_WORK}/run002/output/attempt-001/reports/xgb/clinical-alleles.parquet",
+      "sha256": "0ada95a9d8811ecfeb765deb7bb91d6b41b7ece8d29d0ad3fb029a8383c46c5c"
+    },
+    "labels": {
+      "path": "${MISLOCUS_WORK}/runs/issue-5/labels-frozen-2026-11-10-v2/localization_labels.csv",
+      "sha256": "1bf651ff1a691055b87f495905d1d700d4b965028d2b2d88eff49b8e8f65ce4c"
+    }
+  },
+  "strata": {
+    "15+|BLB": {
+      "genes": 11,
+      "quota": 2,
+      "forced": []
+    },
+    "15+|noBLB": {
+      "genes": 5,
+      "quota": 1,
+      "forced": []
+    },
+    "1|BLB": {
+      "genes": 8,
+      "quota": 2,
+      "forced": []
+    },
+    "1|noBLB": {
+      "genes": 21,
+      "quota": 4,
+      "forced": []
+    },
+    "2-4|BLB": {
+      "genes": 19,
+      "quota": 4,
+      "forced": [
+        "RP2"
+      ]
+    },
+    "2-4|noBLB": {
+      "genes": 25,
+      "quota": 5,
+      "forced": [
+        "RPS19"
+      ]
+    },
+    "5-14|BLB": {
+      "genes": 19,
+      "quota": 4,
+      "forced": [
+        "PMP22"
+      ]
+    },
+    "5-14|noBLB": {
+      "genes": 12,
+      "quota": 2,
+      "forced": [
+        "NR0B1"
+      ]
+    }
+  },
+  "genes": {
+    "ABCD1": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "AGXT": {
+      "n_variants": 34,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "AIPL1": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "ALAS2": {
+      "n_variants": 10,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "AMPD2": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "AP2S1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "APOA1": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "BAG3": {
+      "n_variants": 5,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "BAP1": {
+      "n_variants": 11,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "BCL10": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "BRAF": {
+      "n_variants": 16,
+      "any_blb": false,
+      "stratum": "15+|noBLB",
+      "held_out": false
+    },
+    "BRCA1": {
+      "n_variants": 38,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": true
+    },
+    "BRIP1": {
+      "n_variants": 6,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": true
+    },
+    "CCBE1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "CCM2": {
+      "n_variants": 135,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "CDKN1A": {
+      "n_variants": 4,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "CFP": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "CLDN19": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    },
+    "COMP": {
+      "n_variants": 10,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "CTCF": {
+      "n_variants": 9,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "CTH": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": true
+    },
+    "CTNNA3": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "CUL3": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "DCX": {
+      "n_variants": 15,
+      "any_blb": false,
+      "stratum": "15+|noBLB",
+      "held_out": false
+    },
+    "DES": {
+      "n_variants": 40,
+      "any_blb": false,
+      "stratum": "15+|noBLB",
+      "held_out": false
+    },
+    "DIABLO": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "DOLK": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": true
+    },
+    "EIF2B4": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "EMD": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "F9": {
+      "n_variants": 52,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "FA2H": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": true
+    },
+    "FANCC": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "FARS2": {
+      "n_variants": 14,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "FBP1": {
+      "n_variants": 8,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "FGD4": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": true
+    },
+    "FH": {
+      "n_variants": 9,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "FKBP6": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "FLCN": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "FOXP3": {
+      "n_variants": 4,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "FTH1": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    },
+    "FXN": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "G6PD": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": true
+    },
+    "GALE": {
+      "n_variants": 5,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "GAMT": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "GATA2": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "GCK": {
+      "n_variants": 10,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "GCM2": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "GFAP": {
+      "n_variants": 21,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "GLYCTK": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "GMPPB": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "GRN": {
+      "n_variants": 4,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "GSS": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "GYG1": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "HBD": {
+      "n_variants": 9,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "HGD": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": true
+    },
+    "HPRT1": {
+      "n_variants": 14,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "IER3IP1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "IL2RG": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "IRAK4": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": true
+    },
+    "KCTD1": {
+      "n_variants": 6,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "KCTD7": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "KLHL3": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "KRAS": {
+      "n_variants": 14,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "KRT2": {
+      "n_variants": 5,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "KRT4": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "KRT6A": {
+      "n_variants": 12,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "KRT8": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": true
+    },
+    "LIG4": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    },
+    "LITAF": {
+      "n_variants": 19,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "LMNA": {
+      "n_variants": 5,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "MIP": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "MVK": {
+      "n_variants": 20,
+      "any_blb": false,
+      "stratum": "15+|noBLB",
+      "held_out": true
+    },
+    "MYOZ2": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "NCF2": {
+      "n_variants": 8,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": true
+    },
+    "NEXN": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "NFU1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": true
+    },
+    "NMNAT1": {
+      "n_variants": 5,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "NR0B1": {
+      "n_variants": 5,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": true
+    },
+    "NT5C3A": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "PDGFRB": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "PHYH": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "PLP1": {
+      "n_variants": 11,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": true
+    },
+    "PMP22": {
+      "n_variants": 7,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": true
+    },
+    "PNKP": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "PNPO": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "POLR1C": {
+      "n_variants": 2,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": true
+    },
+    "POMT1": {
+      "n_variants": 6,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "PRKAR1A": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "PSAP": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "PYGL": {
+      "n_variants": 11,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": true
+    },
+    "RAD51D": {
+      "n_variants": 19,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "RAF1": {
+      "n_variants": 8,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "RET": {
+      "n_variants": 10,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "RHO": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "RP2": {
+      "n_variants": 4,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": true
+    },
+    "RPS19": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": true
+    },
+    "SDC3": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": true
+    },
+    "SDHD": {
+      "n_variants": 19,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "SFTPA2": {
+      "n_variants": 3,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": true
+    },
+    "SFTPB": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "SFTPC": {
+      "n_variants": 7,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "SH3BP2": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "SHOC2": {
+      "n_variants": 16,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": true
+    },
+    "SIX1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "SMAD3": {
+      "n_variants": 27,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "SNIP1": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "SOS2": {
+      "n_variants": 2,
+      "any_blb": true,
+      "stratum": "2-4|BLB",
+      "held_out": false
+    },
+    "STAR": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "SUCLA2": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    },
+    "TAT": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "TH": {
+      "n_variants": 17,
+      "any_blb": true,
+      "stratum": "15+|BLB",
+      "held_out": false
+    },
+    "THAP1": {
+      "n_variants": 5,
+      "any_blb": false,
+      "stratum": "5-14|noBLB",
+      "held_out": false
+    },
+    "TMEM43": {
+      "n_variants": 6,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "TPK1": {
+      "n_variants": 1,
+      "any_blb": false,
+      "stratum": "1|noBLB",
+      "held_out": false
+    },
+    "TPM1": {
+      "n_variants": 21,
+      "any_blb": false,
+      "stratum": "15+|noBLB",
+      "held_out": false
+    },
+    "TTPA": {
+      "n_variants": 4,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": true
+    },
+    "UBQLN2": {
+      "n_variants": 3,
+      "any_blb": false,
+      "stratum": "2-4|noBLB",
+      "held_out": false
+    },
+    "WRAP53": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    },
+    "ZC4H2": {
+      "n_variants": 12,
+      "any_blb": true,
+      "stratum": "5-14|BLB",
+      "held_out": false
+    },
+    "ZMYND10": {
+      "n_variants": 1,
+      "any_blb": true,
+      "stratum": "1|BLB",
+      "held_out": false
+    }
+  },
+  "counts": {
+    "held_out": {
+      "genes": 24,
+      "xgb_alleles_any_available": 158,
+      "complete_pair_alleles": 91,
+      "clinvar_coarse": {
+        "Benign": 35,
+        "Conflicting": 27,
+        "Others": 11,
+        "Pathogenic": 66,
+        "VUS": 19
+      },
+      "clinvar_P_LP": 65,
+      "clinvar_B_LB": 35,
+      "L0_author_positives": [
+        "NR0B1_Asn440Ile",
+        "PMP22_Cys109Arg",
+        "PMP22_Leu16Pro",
+        "PMP22_Leu80Pro",
+        "RP2_Cys86Tyr",
+        "RPS19_Arg101His",
+        "RPS19_Arg62Trp",
+        "RPS19_Gly127Glu",
+        "RPS19_Val15Phe"
+      ]
+    },
+    "train": {
+      "genes": 96,
+      "xgb_alleles_any_available": 773,
+      "complete_pair_alleles": 589,
+      "clinvar_coarse": {
+        "Benign": 86,
+        "Conflicting": 120,
+        "NA": 3,
+        "Others": 165,
+        "Pathogenic": 309,
+        "VUS": 90
+      },
+      "clinvar_P_LP": 309,
+      "clinvar_B_LB": 86,
+      "L0_author_positives": []
+    }
+  },
+  "hpa_compartment_balance_reliability_ge_1": {
+    "(no HPA label)": {
+      "held_out": 6,
+      "train": 27,
+      "held_out_fraction_of_genes": 0.25,
+      "train_fraction_of_genes": 0.2812
+    },
+    "Cytoplasm": {
+      "held_out": 12,
+      "train": 41,
+      "held_out_fraction_of_genes": 0.5,
+      "train_fraction_of_genes": 0.4271
+    },
+    "Endomembrane-System": {
+      "held_out": 5,
+      "train": 29,
+      "held_out_fraction_of_genes": 0.2083,
+      "train_fraction_of_genes": 0.3021
+    },
+    "Nucleus": {
+      "held_out": 8,
+      "train": 25,
+      "held_out_fraction_of_genes": 0.3333,
+      "train_fraction_of_genes": 0.2604
+    },
+    "Primary-Cilium": {
+      "held_out": 0,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Sperm": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    }
+  },
+  "hpa_location_balance_reliability_ge_1": {
+    "(no HPA label)": {
+      "held_out": 6,
+      "train": 27,
+      "held_out_fraction_of_genes": 0.25,
+      "train_fraction_of_genes": 0.2812
+    },
+    "Acrosome_NULL_Sperm_Sperm": {
+      "held_out": 1,
+      "train": 0,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0
+    },
+    "Actin-filaments_GO:0015629_Actin-Filaments_Cytoplasm": {
+      "held_out": 1,
+      "train": 2,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0208
+    },
+    "Annulus_NULL_Sperm_Sperm": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Basal-body_GO:0036064_Primary-Cilium_Primary-Cilium": {
+      "held_out": 0,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Centriolar-satellite_GO:0034451_Centrosome_Cytoplasm": {
+      "held_out": 2,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0833,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Cytokinetic-bridge_GO:0045171_Microtubules_Cytoplasm": {
+      "held_out": 0,
+      "train": 2,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0208
+    },
+    "Cytosol_GO:0005829_Cytosol_Cytoplasm": {
+      "held_out": 8,
+      "train": 29,
+      "held_out_fraction_of_genes": 0.3333,
+      "train_fraction_of_genes": 0.3021
+    },
+    "End-piece_NULL_Sperm_Sperm": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Endoplasmic-reticulum_GO:0005783_Endoplasmic-Reticulum_Endomembrane-System": {
+      "held_out": 0,
+      "train": 4,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0417
+    },
+    "Endosomes_GO:0005768_Vesicles_Endomembrane-System": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Flagellar-centriole_NULL_Sperm_Sperm": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Golgi-apparatus_GO:0005794_Golgi-Apparatus_Endomembrane-System": {
+      "held_out": 1,
+      "train": 7,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0729
+    },
+    "Intermediate-filaments_GO:0045111_Intermediate-Filaments_Cytoplasm": {
+      "held_out": 1,
+      "train": 5,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0521
+    },
+    "Lysosomes_GO:0005764_Vesicles_Endomembrane-System": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Microtubules_GO:0015630_Microtubules_Cytoplasm": {
+      "held_out": 1,
+      "train": 2,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0208
+    },
+    "Mid-piece_NULL_Sperm_Sperm": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Mitochondria_GO:0005739_Mitochondria_Cytoplasm": {
+      "held_out": 1,
+      "train": 6,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0625
+    },
+    "Nuclear-bodies_GO:0016604_Nucleoplasm_Nucleus": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Nuclear-membrane_GO:0031965_Nuclear-Membrane_Nucleus": {
+      "held_out": 1,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Nuclear-speckles_GO:0016607_Nucleoplasm_Nucleus": {
+      "held_out": 1,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Nucleoli-fibrillar-center_GO:0001650_Nucleoli_Nucleus": {
+      "held_out": 1,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Nucleoli_GO:0005730_Nucleoli_Nucleus": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Nucleoplasm_GO:0005654_Nucleoplasm_Nucleus": {
+      "held_out": 7,
+      "train": 22,
+      "held_out_fraction_of_genes": 0.2917,
+      "train_fraction_of_genes": 0.2292
+    },
+    "Plasma-membrane_GO:0005886_Plasma-Membrane_Endomembrane-System": {
+      "held_out": 2,
+      "train": 8,
+      "held_out_fraction_of_genes": 0.0833,
+      "train_fraction_of_genes": 0.0833
+    },
+    "Primary-cilium-transition-zone_NULL_Primary-Cilium_Primary-Cilium": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Primary-cilium_GO:0005929_Primary-Cilium_Primary-Cilium": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Principal-piece_NULL_Sperm_Sperm": {
+      "held_out": 1,
+      "train": 3,
+      "held_out_fraction_of_genes": 0.0417,
+      "train_fraction_of_genes": 0.0312
+    },
+    "Rods-&-Rings_NULL_Cytosol_Cytoplasm": {
+      "held_out": 0,
+      "train": 1,
+      "held_out_fraction_of_genes": 0.0,
+      "train_fraction_of_genes": 0.0104
+    },
+    "Vesicles_GO:0043231_Vesicles_Endomembrane-System": {
+      "held_out": 2,
+      "train": 13,
+      "held_out_fraction_of_genes": 0.0833,
+      "train_fraction_of_genes": 0.1354
+    }
+  }
+}

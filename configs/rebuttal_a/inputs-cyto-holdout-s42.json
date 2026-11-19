@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "repository": "anonymous-xyz96/MisLocus",
+  "revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "features": [
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2024_01_23_Batch_7/features.parquet",
+      "sha256": "c35371c9128ff49cbce48560d05038a5c27a765898bf73b368679a639dc6d9d6",
+      "size": 1342170074,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853384,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2024_01_23_Batch_7.json",
+      "spec_sha256": "e61ed66231b2c37842a12dc187cfebaef9970abddfba57e1c418683c1f269793"
+    },
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2024_02_06_Batch_8/features.parquet",
+      "sha256": "8b867c4f6c0983af78a8c3a4d5faabde3a04f35d490be6812d3d353ea17074c6",
+      "size": 421606320,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 271912,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2024_02_06_Batch_8.json",
+      "spec_sha256": "a0cd2b3b927bbf0ee440670aa83fd35b2d967f9096764cae1b5557462adf0351"
+    },
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2025_01_27_Batch_13/features.parquet",
+      "sha256": "699928b087b35b0144583f356ad97f65c2a60d36fdbff22128432ca5d2b119c7",
+      "size": 1164111338,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723496,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2025_01_27_Batch_13.json",
+      "spec_sha256": "267eade42df613b6fef2c9ae284a2ef9754abda1cc6cc00b8764658280e93257"
+    },
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2025_01_28_Batch_14/features.parquet",
+      "sha256": "b57f9ff218145d70e01dc6a95d789fa9789a25159505990e51aa46728e46b1ea",
+      "size": 1103960958,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 682987,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2025_01_28_Batch_14.json",
+      "spec_sha256": "771c4ac01d0fdf8dd97ac3ad7e6a6c9cbc1e7039a9658c3f97be8e1a5f572300"
+    },
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2025_03_17_Batch_15/features.parquet",
+      "sha256": "3584d26f0c2d03a9272312551c4c19d9443822ea862f3db0afc34921404a5112",
+      "size": 537646545,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368331,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2025_03_17_Batch_15.json",
+      "spec_sha256": "75764f8b230e098240af7e3b478d691ce6fc603416782a9e644ad0bb5152fd54"
+    },
+    {
+      "path": "representations/cytoself_holdout_v1_s42/2025_03_17_Batch_16/features.parquet",
+      "sha256": "6b6f11ee4560deb1037d1d8ef6e6bfa298fc49868d1b6b2e37d91a2205dd2766",
+      "size": 609620173,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427349,
+      "representation": "cytoself_holdout_v1_s42",
+      "spec": "configs/rebuttal_a/specs/cytoself_holdout_v1_s42/2025_03_17_Batch_16.json",
+      "spec_sha256": "75764f8b230e098240af7e3b478d691ce6fc603416782a9e644ad0bb5152fd54"
+    }
+  ],
+  "clinical_annotation": {
+    "path": "metadata/allele_inventory.parquet",
+    "sha256": "4ad0f1b59397c47378cb3b5e6bcae1b2ca0673889102299fb6206d1e90255bc5",
+    "size": 1773295
+  },
+  "hpa_annotation": {
+    "path": "annotations/hpa_gene_localization_table.parquet",
+    "sha256": "fd815bda05f13cd7da2078baafcfb4f197f6e54dc9b21a1567abd7c3aae842da"
+  },
+  "issue3_note": "payloads are rebuttal 06 outputs (not released); see evidence/issue-3"
+}

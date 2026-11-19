@@ -1,0 +1,85 @@
+{
+ "kendall": {
+  "published set (17 #28 settings + baselines in csv)": {
+   "xgb": [
+    0.829738596862912,
+    21
+   ],
+   "pa": [
+    0.9206478073717252,
+    20
+   ]
+  },
+  "19 image settings + baselines (+#33)": {
+   "xgb": [
+    0.8349917097663222,
+    23
+   ],
+   "pa": [
+    0.9087042411014705,
+    22
+   ]
+  },
+  "21 image settings + baselines (+#33, #37)": {
+   "xgb": [
+    0.8542725552289007,
+    25
+   ],
+   "pa": [
+    0.8800058182395197,
+    24
+   ]
+  },
+  "noViTB: 19 image settings + baselines (21 without DINOv3 ViT-B)": {
+   "xgb": [
+    0.8475264141304676,
+    23
+   ],
+   "pa": [
+    0.8652255692784336,
+    22
+   ]
+  }
+ },
+ "kendall_settings": [
+  "Cell count (site)",
+  "CellProfiler ALL",
+  "CellProfiler GFP",
+  "Cytoself",
+  "DINOv3 ViT-B ALL",
+  "DINOv3 ViT-B GFP",
+  "DINOv3 ViT-S ALL",
+  "DINOv3 ViT-S GFP",
+  "Intensity ALL",
+  "Intensity GFP",
+  "Intensity context",
+  "MorphEM ALL",
+  "MorphEM GFP",
+  "SC frozen 2ch/MAE",
+  "SC frozen 2ch/ViT",
+  "SC frozen 3ch/MAE",
+  "SC frozen 3ch/ViT",
+  "SC frozen 4ch/MAE",
+  "SC frozen 4ch/ViT",
+  "SC ft 2ch/MAE",
+  "SC ft 2ch/ViT",
+  "SC ft 3ch/MAE",
+  "SC ft 3ch/ViT",
+  "SC ft/MAE",
+  "SC ft/ViT"
+ ],
+ "f1_vs_hits": {
+  "19": [
+   0.9387254901960785,
+   17
+  ],
+  "21": [
+   0.9508771929824561,
+   19
+  ],
+  "noViTB": [
+   0.9508771929824561,
+   19
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "issue": "the analysis repository#4, plan 6b: cell-count control for the GFP intensity match",
+  "declared": "2026-11-11, after the matched PA results showed that matching keeps only ~25-31% (GFP) and ~15-18% (4ch) of cells; declared before any size-control scoring and before any matched XGB result was inspected",
+  "rationale": "Matching changes two things at once: the intensity distribution of the compared cells and how many cells are compared. This control keeps, in every matching unit, exactly as many reference and variant cells as the GFP match keeps, but draws them at random (seeded) from the same eligible cells, ignoring intensity. A matched-vs-size-control difference is attributable to intensity; a baseline-vs-size-control difference is attributable to cell loss.",
+  "modes": {
+    "gfp_size": {
+      "role": "control for the primary GFP match",
+      "columns": ["Cells_Intensity_MeanIntensity_GFP"],
+      "cascade": [[0.25, 0.75], [0.10, 0.90]],
+      "min_cells": 20,
+      "max_ratio": 3.0,
+      "size_control": true
+    }
+  },
+  "subsampling_seed": 42,
+  "matching_units": "identical to configs/rebuttal_b/intensity-matching.json (XGB: per fold train/test; PA: per plate and LOO anchor). A unit whose GFP match fails is dropped, exactly as in the GFP mode."
+}

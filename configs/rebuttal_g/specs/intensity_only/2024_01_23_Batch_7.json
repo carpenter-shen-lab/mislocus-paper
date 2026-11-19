@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model": "intensity_only",
+  "features": [
+    "Cells_Intensity_MeanIntensity_GFP",
+    "Cells_Intensity_MeanIntensity_DNA",
+    "Cells_Intensity_MeanIntensity_AGP",
+    "Cells_Intensity_MeanIntensity_Mito"
+  ],
+  "channels": {
+    "GFP": [
+      "Cells_Intensity_MeanIntensity_GFP"
+    ],
+    "Morph": [
+      "Cells_Intensity_MeanIntensity_DNA",
+      "Cells_Intensity_MeanIntensity_AGP",
+      "Cells_Intensity_MeanIntensity_Mito"
+    ],
+    "ALL": [
+      "Cells_Intensity_MeanIntensity_GFP",
+      "Cells_Intensity_MeanIntensity_DNA",
+      "Cells_Intensity_MeanIntensity_AGP",
+      "Cells_Intensity_MeanIntensity_Mito"
+    ]
+  },
+  "preprocessing": {
+    "kind": "released_cleaned"
+  }
+}

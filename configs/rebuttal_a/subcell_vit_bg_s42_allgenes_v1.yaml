@@ -1,0 +1,21 @@
+# Rebuttal #33: 2-channel (DNA, GFP) fine-tuned SubCell ViT on ALL genes. Released ViT s42 recipe
+# (production-20260923-v2/runs/vit-s42/run.json config: released preflight cohort-common-preparer, seed 42, workers 2);
+# only the channel set, the pretrained weights that match it, the output directory and devices differ
+# (devices=1: same global batch 128 = 16 alleles x 8 cells on one GPU, as in the #3 single-GPU runs):
+#  - channels: bg = DNA->blue, GFP->green (plan 3 mapping; GFP last); patch embedding has 2 input channels;
+#  - initialised from the HPA-pretrained 2-channel SubCell ViT (bg/vit_supcon_model, the frozen 2ch subcell_frozen_bg_vit setting);
+#  - RemoveChannel (p=0.25 in the recipe) acts only on >2 channels, so it is inactive here (4ch: blanks one of three context channels).
+protocol: subcell-allele-rybg-v2
+family: vit
+seed: 42
+sampling_seed: 42
+preflight: ${MISLOCUS_WORK}/subcell-training/cohort-common-preparer
+pretrained_weights: ${SUBCELL_WEIGHTS}/bg/vit_supcon_model/encoder.pth
+pretrained_sha256: fbd47422a750f28bc76f4f2258f9fdc232e261bb43713039297016a0d026c71d
+output: ${MISLOCUS_WORK}/runs/issue-33/training/vit-bg-s42-allgenes-v1
+workers: 2
+devices: 1
+mask_prob: 0
+return_cell_mask: false
+object_mask_ratio: 0
+channels: bg

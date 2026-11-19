@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "issue": "the analysis repository#6 follow-up: family-wise control of the lenient any-batch rule",
+  "declared_utc": "2026-11-11",
+  "declared_before_variant_results": true,
+  "inputs": {
+    "baseline": "mislocus-baseline-2026-11-11-v1 (run 002, read-only)",
+    "scores_root": "${MISLOCUS_WORK}/run002/output/attempt-001/scores",
+    "baseline_output_sha256sums_sha256": "fd005668358cabc864c1587159507883f16c31ef882ea1912e0acf70a0011ea2",
+    "author_labels": "${MISLOCUS_WORK}/runs/issue-5/labels-frozen-2026-11-10-v2/localization_labels.csv",
+    "author_labels_sha256": "1bf651ff1a691055b87f495905d1d700d4b965028d2b2d88eff49b8e8f65ce4c",
+    "author_label_column": "L0_author",
+    "reference_conditions": "runs/issue-6/calibration/{xgb,pa}/calibrated-hits.parquet at code 9f3c8d1"
+  },
+  "alpha": 0.05,
+  "cohorts": ["any_available", "complete_pair_any"],
+  "k_definition": "number of batches in which the allele is scored within the cohort (any_available: shared finite batches; complete_pair_any: batches of complete biological pairs)",
+  "rules": {
+    "sidak": {
+      "role": "primary any-batch rule (A)",
+      "per_batch_percentile": "q_k = (1 - alpha)^(1/k); k=1 -> 0.95, k=2 -> 0.974679, k=4 -> 0.987259",
+      "threshold": "per-batch quantile of that batch's control scores at q_k with the native method: XGB nearest on all finite NC/PC control AUROCs; PA linear on normalized leave-one-well-out control scores",
+      "batch_hit": "score > threshold (strict); PA additionally native per-batch BH corrected_p_value_vs_ref < 0.05 (unchanged)",
+      "allele_hit": "any batch hit among the k cohort batches",
+      "tuning": "none"
+    },
+    "fisher": {
+      "role": "sensitivity (B), one combined test per allele",
+      "per_batch_p": "variants: p_b = (1 + #controls with score >= s) / (n_controls + 1) against the batch's full control population (same population as the threshold); control units in validation: leave-self-out p_b = (1 + #other controls with score >= s) / n_controls; LOGO: against the remaining genes' controls, (1 + #>=) / (n_train + 1)",
+      "combination": "Fisher: X = -2 sum ln p_b, p = chi2.sf(X, 2k); k=1 reduces to p_b",
+      "allele_hit": "combined p < alpha; PA additionally Fisher-combine per-batch copairs p_value_vs_ref, then Benjamini-Hochberg across alleles within each setting and cohort, q < alpha",
+      "tuning": "none"
+    },
+    "stouffer": {
+      "role": "secondary variant of B",
+      "combination": "Stouffer: z = sum Phi^-1(1 - p_b) / sqrt(k), p = 1 - Phi(z); PA gate combined the same way (Stouffer of copairs p, then BH within setting and cohort)",
+      "allele_hit": "combined p < alpha (and PA gate q < alpha)",
+      "tuning": "none"
+    }
+  },
+  "references": {
+    "original": "per_batch_p95 with the cohort's own any rule",
+    "strict": "per_batch_p95 on complete_pair_all (all_retained_batches)",
+    "matched_5pct": "matched_any from #6 (empirically tuned per setting) on the same cohort"
+  },
+  "validation": "control units scored in both batches of a pair and in all 9 settings (XGB 152, PA 132): pooled and per-pair aggregated control hit rate, and leave-one-control-gene-out held-out rates (thresholds / p-values from the remaining genes' controls)",
+  "reporting": {
+    "bootstrap": {"unit": "gene (allele prefix)", "n_boot": 2000, "seed": 0, "level": 0.95},
+    "ranks": "competition ranks by hit rate, P(top-1), P(top-3), CellProfiler-ALL gap to best other setting",
+    "kendall_tau_b": "each rule vs original (same cohort), strict (complete_pair_all) and matched_5pct (same cohort)",
+    "author_positives": "per setting and cohort: author positives (L0_author == 1) called hit out of those in the cohort, and precision among L0_author-labelled alleles (0 or 1)"
+  }
+}

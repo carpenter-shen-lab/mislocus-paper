@@ -1,0 +1,15 @@
+# Rebuttal #3: released MAE s42 recipe (production-20260923-v2/configs/mae-s42.yaml) with the held-out genes removed.
+# Only preflight, output and devices differ (devices=1: same global batch 128 = 16 alleles x 8 cells on one GPU).
+protocol: subcell-allele-rybg-v2
+family: mae
+seed: 42
+sampling_seed: 42
+preflight: ${MISLOCUS_WORK}/runs/issue-3/preflight-holdout-v1
+pretrained_weights: ${SUBCELL_WEIGHTS}/rybg/mae_contrast_supcon_model/encoder.pth
+pretrained_sha256: 493ff6d17e108e89b805f79a17cf09c2f237458637ed847e3ae7d187295f387d
+output: ${MISLOCUS_WORK}/runs/issue-3/training/mae-s42-holdout-v1
+workers: 2
+devices: 1
+mask_prob: 0
+return_cell_mask: false
+object_mask_ratio: 0

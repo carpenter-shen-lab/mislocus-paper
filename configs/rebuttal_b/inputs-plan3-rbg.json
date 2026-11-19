@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "repository": "anonymous-xyz96/MisLocus",
+  "revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "features": [
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2024_01_23_Batch_7/features.parquet",
+      "sha256": "8c25264dbf9df7787d59a68102bb2d053e1ef0cca97adc735fc51886c9a7b72f",
+      "size": 4767452312,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853940,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2024_01_23_Batch_7.json",
+      "spec_sha256": "bac2287b8b302407878f2456da918daad5e875a4f5e6f70603d1c7bb9651dd09"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2024_02_06_Batch_8/features.parquet",
+      "sha256": "4ee49fb27321d2e7d15018a36e00493dc7ce4a9ccc0b2da09e2baa686f5666d2",
+      "size": 1519699518,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 272553,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2024_02_06_Batch_8.json",
+      "spec_sha256": "033fe91f40f8bcfcbc7757d210df1c16e6cd08cfc2f0972f090ebf4886db8740"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2025_01_27_Batch_13/features.parquet",
+      "sha256": "78fc2eff3efb7074493663547da850c750d21606a3d4433e308d48e15a61e19e",
+      "size": 4069943395,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723993,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2025_01_27_Batch_13.json",
+      "spec_sha256": "7ea76cc02c21d736670f0e05b252c0c9a1978f2396fd35be95eacb2f36104cb6"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2025_01_28_Batch_14/features.parquet",
+      "sha256": "2f2e56cebc7c8eae59954a15ffc512fc4f8015bc9b062d21e74ccf2697f1ed8a",
+      "size": 3847368185,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 683449,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2025_01_28_Batch_14.json",
+      "spec_sha256": "72bd3207444802af570f43c8938ecb28a8c09e070f7184300e7bcc0a9edfe632"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2025_03_17_Batch_15/features.parquet",
+      "sha256": "8c854b04dc35fea5261dbd493189974dfa6a960d318edb06f7aa448835fb289d",
+      "size": 2074661468,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368703,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2025_03_17_Batch_15.json",
+      "spec_sha256": "789f47f1c0fae44bb7a4ae214fcdab2828f0bca14ff7dd6f5bea9d3e4842813d"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_vit/2025_03_17_Batch_16/features.parquet",
+      "sha256": "ccd7d0d83f8109a0c1792dcaa7a966f521c9cb05420c4381cf229743518f6a3a",
+      "size": 2400389441,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427639,
+      "representation": "subcell_frozen_rbg_vit",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_vit/2025_03_17_Batch_16.json",
+      "spec_sha256": "9a238f52a5db7d31a3f902e9498a17e3252f8077cdd53f9b315cb9c7fbd6505b"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2024_01_23_Batch_7/features.parquet",
+      "sha256": "b2267f2dd2e705099f66f61bf2bb6a23d4bf51a245fda6815470afb241baec92",
+      "size": 4860035435,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853940,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2024_01_23_Batch_7.json",
+      "spec_sha256": "ca2359d37db411eb515e64148c78218eb7d811b68f8a76f6d956287d988a7a1e"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2024_02_06_Batch_8/features.parquet",
+      "sha256": "9d6683d1059f94a4e0f6cdbd4c0d2156c128a6217cb53336f07d058f4055df4e",
+      "size": 1552303303,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 272553,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2024_02_06_Batch_8.json",
+      "spec_sha256": "b753a117833287fe7bb21551a414ffd5f518961f93c83f6cb24aeb8f86332249"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2025_01_27_Batch_13/features.parquet",
+      "sha256": "757eebaeaa46d71b405ecc2c91cadbe0ade253d63aff0b0b11b09bee8936ee52",
+      "size": 4122303632,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723993,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2025_01_27_Batch_13.json",
+      "spec_sha256": "6b60047584164f07308f6fccd3c41d5eb459eecb764c065a0318ec7874d733ce"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2025_01_28_Batch_14/features.parquet",
+      "sha256": "2b789cc2598b61c3de8c92657e649a2c648f139fffa02e5f042e4a7b45116252",
+      "size": 3891507982,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 683449,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2025_01_28_Batch_14.json",
+      "spec_sha256": "6b60047584164f07308f6fccd3c41d5eb459eecb764c065a0318ec7874d733ce"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2025_03_17_Batch_15/features.parquet",
+      "sha256": "61e396b87318ec325bb8668fc586a36da9407d1d98cbe5f520379a16a069953e",
+      "size": 2070476617,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368703,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2025_03_17_Batch_15.json",
+      "spec_sha256": "084d909fd06cd50f6b478d45171e320069b489e0d68601f1c02a5a68c24fa6da"
+    },
+    {
+      "path": "representations/subcell_frozen_rbg_mae/2025_03_17_Batch_16/features.parquet",
+      "sha256": "f18d27b5423f9756ce9ca11cc80e5f117616ba09d8903b5502f067e0fffc01bc",
+      "size": 2404967848,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427639,
+      "representation": "subcell_frozen_rbg_mae",
+      "spec": "configs/rebuttal_b/specs/subcell_frozen_rbg_mae/2025_03_17_Batch_16.json",
+      "spec_sha256": "1aae7d26fde5ae14feea45aa7a9f6a74e92fb68532ba7f912cae22ca9c85ba82"
+    }
+  ],
+  "clinical_annotation": {
+    "path": "metadata/allele_inventory.parquet",
+    "sha256": "4ad0f1b59397c47378cb3b5e6bcae1b2ca0673889102299fb6206d1e90255bc5",
+    "size": 1773295
+  },
+  "hpa_annotation": {
+    "path": "annotations/hpa_gene_localization_table.parquet",
+    "sha256": "fd815bda05f13cd7da2078baafcfb4f197f6e54dc9b21a1567abd7c3aae842da"
+  },
+  "issue4_note": "Frozen SubCell 2ch (bg) and 3ch (rbg) payloads are new 06 outputs (not released) of the plan 3 exports; same extractor, cells and 06 parameters as frozen 4ch (plan 1)."
+}

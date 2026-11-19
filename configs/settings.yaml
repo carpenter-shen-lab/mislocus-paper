@@ -1,0 +1,527 @@
+# MisLocus paper settings: the one registry of mislocus-paper. setting = name in this repo and the dataset;
+# paper_name = name in the paper tables; unified_name = representation/channel in rebuttal/unified and its archive.
+# excluded_from_paper: scored in unified, left out of the paper (2026-11-18); their rows remain in the released #28 reports
+# and define the paper cohort together with the others, so the report readers filter them by name.
+batches:
+- 2024_01_23_Batch_7
+- 2024_02_06_Batch_8
+- 2025_01_27_Batch_13
+- 2025_01_28_Batch_14
+- 2025_03_17_Batch_15
+- 2025_03_17_Batch_16
+biological_pairs:
+  pair_78:
+  - 2024_01_23_Batch_7
+  - 2024_02_06_Batch_8
+  pair_1314:
+  - 2025_01_27_Batch_13
+  - 2025_01_28_Batch_14
+  pair_1516:
+  - 2025_03_17_Batch_15
+  - 2025_03_17_Batch_16
+excluded_from_paper:
+- unified_name: dino_vitb16/ALL
+- unified_name: dino_vitb16/GFP
+- unified_name: cell_count_abundance/WELL
+settings:
+- setting: sc-ft-vit
+  paper_name: SC ft/ViT
+  group: adapted
+  role: main
+  model: SubCell ViT, fine-tuned on MisLocus (seed 42, released)
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_vit/EMBED/issue-18__v2-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_vit/EMBED/run002
+    hpa: 03_scores/hpa/subcell_finetuned_vit/run002
+- setting: sc-ft-mae
+  paper_name: SC ft/MAE
+  group: adapted
+  role: main
+  model: SubCell MAE, fine-tuned on MisLocus (seed 42, released)
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_mae/EMBED/issue-18__v2-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_mae/EMBED/run002
+    hpa: 03_scores/hpa/subcell_finetuned_mae/run002
+- setting: sc-ft-3ch-vit
+  paper_name: SC ft 3ch/ViT
+  group: adapted
+  role: main
+  model: SubCell ViT, fine-tuned, 3 channels (seed 42)
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_rbg_vit_s42/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_rbg_vit_s42/EMBED/issue-33__allgenes-rbg-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_rbg_vit_s42/EMBED/issue-33__allgenes-rbg-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_rbg_vit_s42/issue-33__allgenes-rbg-attempt-001
+- setting: sc-ft-2ch-vit
+  paper_name: SC ft 2ch/ViT
+  group: adapted
+  role: main
+  model: SubCell ViT, fine-tuned, 2 channels (seed 42)
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_bg_vit_s42/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_bg_vit_s42/EMBED/issue-33__allgenes-bg-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_bg_vit_s42/EMBED/issue-33__allgenes-bg-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_bg_vit_s42/issue-33__allgenes-bg-attempt-001
+- setting: sc-ft-3ch-mae
+  paper_name: SC ft 3ch/MAE
+  group: adapted
+  role: main
+  model: SubCell MAE, fine-tuned, 3 channels (seed 42)
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_rbg_mae_s42/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_rbg_mae_s42/EMBED/issue-33__allgenes-mae-rbg-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_rbg_mae_s42/EMBED/issue-33__allgenes-mae-rbg-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_rbg_mae_s42/issue-33__allgenes-mae-rbg-attempt-001
+- setting: sc-ft-2ch-mae
+  paper_name: SC ft 2ch/MAE
+  group: adapted
+  role: main
+  model: SubCell MAE, fine-tuned, 2 channels (seed 42)
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_bg_mae_s42/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_bg_mae_s42/EMBED/issue-33__allgenes-mae-bg-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_bg_mae_s42/EMBED/issue-33__allgenes-mae-bg-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_bg_mae_s42/issue-33__allgenes-mae-bg-attempt-001
+- setting: cytoself
+  paper_name: Cytoself
+  group: adapted
+  role: main
+  model: Cytoself trained on MisLocus
+  input_channels: GFP,DNA
+  feature_channel: combined
+  unified_name: cytoself/combined
+  archive_score_runs:
+    xgb: 03_scores/xgb/cytoself/combined/issue-18__v2-attempt-001
+    pa: 03_scores/pa/cytoself/combined/run002
+    hpa: 03_scores/hpa/cytoself/run002
+- setting: sc-frozen-4ch-vit
+  paper_name: SC frozen 4ch/ViT
+  group: frozen
+  role: main
+  model: SubCell ViT, HPA-pretrained, frozen, 4 channels
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_rybg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_rybg_vit/EMBED/issue-3__frozen4ch-attempt-001
+    pa: 03_scores/pa/subcell_frozen_rybg_vit/EMBED/issue-4__plan1-attempt-006
+    hpa: 03_scores/hpa/subcell_frozen_rybg_vit/issue-4__plan1-attempt-006
+- setting: sc-frozen-4ch-mae
+  paper_name: SC frozen 4ch/MAE
+  group: frozen
+  role: main
+  model: SubCell MAE, HPA-pretrained, frozen, 4 channels
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_rybg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_rybg_mae/EMBED/issue-28__frozen4ch-mae-attempt-001
+    pa: 03_scores/pa/subcell_frozen_rybg_mae/EMBED/issue-4__plan1-attempt-006
+    hpa: 03_scores/hpa/subcell_frozen_rybg_mae/issue-4__plan1-attempt-006
+- setting: sc-frozen-3ch-mae
+  paper_name: SC frozen 3ch/MAE
+  group: frozen
+  role: main
+  model: SubCell MAE, HPA-pretrained, frozen, 3 channels
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_portable_rbg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_portable_rbg_mae/EMBED/issue-18__v2-attempt-001
+    pa: 03_scores/pa/subcell_portable_rbg_mae/EMBED/run002
+    hpa: 03_scores/hpa/subcell_portable_rbg_mae/run002
+- setting: sc-frozen-3ch-vit
+  paper_name: SC frozen 3ch/ViT
+  group: frozen
+  role: main
+  model: SubCell ViT, HPA-pretrained, frozen, 3 channels
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_portable_rbg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_portable_rbg_vit/EMBED/issue-18__v2-attempt-001
+    pa: 03_scores/pa/subcell_portable_rbg_vit/EMBED/run002
+    hpa: 03_scores/hpa/subcell_portable_rbg_vit/run002
+- setting: sc-frozen-2ch-vit
+  paper_name: SC frozen 2ch/ViT
+  group: frozen
+  role: main
+  model: SubCell ViT, HPA-pretrained, frozen, 2 channels
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_bg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_bg_vit/EMBED/issue-28__frozen2ch-vit-attempt-001
+    pa: 03_scores/pa/subcell_frozen_bg_vit/EMBED/issue-4__plan3-bg-attempt-005
+    hpa: 03_scores/hpa/subcell_frozen_bg_vit/issue-4__plan3-bg-attempt-005
+- setting: sc-frozen-2ch-mae
+  paper_name: SC frozen 2ch/MAE
+  group: frozen
+  role: main
+  model: SubCell MAE, HPA-pretrained, frozen, 2 channels
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_bg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_bg_mae/EMBED/issue-28__frozen2ch-mae-attempt-001
+    pa: 03_scores/pa/subcell_frozen_bg_mae/EMBED/issue-4__plan3-bg-attempt-005
+    hpa: 03_scores/hpa/subcell_frozen_bg_mae/issue-4__plan3-bg-attempt-005
+- setting: morphem-all
+  paper_name: MorphEM ALL
+  group: frozen
+  role: main
+  model: MorphEM (channel-agnostic ViT), frozen
+  input_channels: per channel
+  feature_channel: ALL
+  unified_name: vit/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/vit/ALL/issue-18__v2-attempt-001
+    pa: 03_scores/pa/vit/ALL/run002
+    hpa: 03_scores/hpa/vit/run002
+- setting: morphem-gfp
+  paper_name: MorphEM GFP
+  group: frozen
+  role: main
+  model: MorphEM (channel-agnostic ViT), frozen
+  input_channels: per channel
+  feature_channel: GFP
+  unified_name: vit/GFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/vit/GFP/issue-18__v2-attempt-001
+    pa: 03_scores/pa/vit/GFP/run002
+    hpa: 03_scores/hpa/vit/run002
+- setting: dinov3-vits-all
+  paper_name: DINOv3 ViT-S ALL
+  group: frozen
+  role: main
+  model: DINOv3 ViT-S/16, frozen, per channel
+  input_channels: per channel
+  feature_channel: ALL
+  unified_name: dino_vits16/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/dino_vits16/ALL/issue-9__dino-attempt-001
+    pa: 03_scores/pa/dino_vits16/ALL/issue-9__dino-attempt-001
+    hpa: 03_scores/hpa/dino_vits16/issue-9__dino-attempt-001
+- setting: dinov3-vits-gfp
+  paper_name: DINOv3 ViT-S GFP
+  group: frozen
+  role: main
+  model: DINOv3 ViT-S/16, frozen, per channel
+  input_channels: per channel
+  feature_channel: GFP
+  unified_name: dino_vits16/GFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/dino_vits16/GFP/issue-9__dino-attempt-001
+    pa: 03_scores/pa/dino_vits16/GFP/issue-9__dino-attempt-001
+    hpa: 03_scores/hpa/dino_vits16/issue-9__dino-attempt-001
+- setting: cellprofiler-all
+  paper_name: CellProfiler ALL
+  group: frozen
+  role: main
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: ALL
+  unified_name: cellprofiler/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler/ALL/issue-18__v2-attempt-001
+    pa: 03_scores/pa/cellprofiler/ALL/run002
+    hpa: 03_scores/hpa/cellprofiler/run002
+- setting: cellprofiler-gfp
+  paper_name: CellProfiler GFP
+  group: frozen
+  role: main
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: GFP
+  unified_name: cellprofiler/GFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler/GFP/issue-18__v2-attempt-001
+    pa: 03_scores/pa/cellprofiler/GFP/run002
+    hpa: 03_scores/hpa/cellprofiler/run002
+- setting: intensity-gfp
+  paper_name: Intensity GFP
+  group: baseline
+  role: main
+  model: CellProfiler per-cell intensity and morphology subset (trivial baselines)
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: GFP
+  unified_name: intensity_only/GFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/intensity_only/GFP/issue-9__baselines-attempt-001
+    pa: 03_scores/pa/intensity_only/GFP/issue-9__baselines-attempt-001
+- setting: intensity-all
+  paper_name: Intensity ALL
+  group: baseline
+  role: main
+  model: CellProfiler per-cell intensity and morphology subset (trivial baselines)
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: ALL
+  unified_name: intensity_only/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/intensity_only/ALL/issue-9__baselines-attempt-001
+    pa: 03_scores/pa/intensity_only/ALL/issue-9__baselines-attempt-001
+    hpa: 03_scores/hpa/intensity_only/issue-9__baselines-attempt-001
+- setting: intensity-context
+  paper_name: Intensity context
+  group: baseline
+  role: main
+  model: CellProfiler per-cell intensity and morphology subset (trivial baselines)
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: Morph
+  unified_name: intensity_only/Morph
+  archive_score_runs:
+    xgb: 03_scores/xgb/intensity_only/Morph/issue-9__baselines-attempt-001
+    pa: 03_scores/pa/intensity_only/Morph/issue-9__baselines-attempt-001
+    hpa: 03_scores/hpa/intensity_only/issue-9__baselines-attempt-001
+- setting: cell-count
+  paper_name: Cell count (site)
+  group: baseline
+  role: main
+  model: Cells per site (trivial baseline)
+  input_channels: '-'
+  feature_channel: SITE
+  unified_name: cell_count/SITE
+  archive_score_runs:
+    xgb: 03_scores/xgb/cell_count/SITE/issue-9__baselines-attempt-001
+- setting: sc-ft-vit-heldout
+  paper_name: SC ft/ViT (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell ViT fine-tuned without the 24 held-out genes
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_vit/EMBED/issue-3__holdout-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_vit/EMBED/issue-3__holdout-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_vit/issue-3__holdout-attempt-001
+- setting: sc-ft-mae-heldout
+  paper_name: SC ft/MAE (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell MAE fine-tuned without the 24 held-out genes
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_mae/EMBED/issue-3__holdout-mae-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_mae/EMBED/issue-3__holdout-mae-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_mae/issue-3__holdout-mae-attempt-001
+- setting: sc-ft-2ch-vit-heldout
+  paper_name: SC ft 2ch/ViT (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell ViT 2ch fine-tuned without the held-out genes
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_bg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_bg_vit/EMBED/issue-3__holdout-bg-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_bg_vit/EMBED/issue-3__holdout-bg-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_bg_vit/issue-3__holdout-bg-attempt-001
+- setting: sc-ft-3ch-vit-heldout
+  paper_name: SC ft 3ch/ViT (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell ViT 3ch fine-tuned without the held-out genes
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_rbg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_rbg_vit/EMBED/issue-33__holdout-rbg-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_rbg_vit/EMBED/issue-33__holdout-rbg-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_rbg_vit/issue-33__holdout-rbg-attempt-001
+- setting: sc-ft-2ch-mae-heldout
+  paper_name: SC ft 2ch/MAE (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell MAE 2ch fine-tuned without the held-out genes
+  input_channels: DNA,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_bg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_bg_mae/EMBED/issue-33__holdout-mae-bg-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_bg_mae/EMBED/issue-33__holdout-mae-bg-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_bg_mae/issue-33__holdout-mae-bg-attempt-001
+- setting: sc-ft-3ch-mae-heldout
+  paper_name: SC ft 3ch/MAE (held-out genes)
+  group: retrained
+  role: heldout
+  model: SubCell MAE 3ch fine-tuned without the held-out genes
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_holdout_v1_rbg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_holdout_v1_rbg_mae/EMBED/issue-33__holdout-mae-rbg-attempt-001
+    pa: 03_scores/pa/subcell_holdout_v1_rbg_mae/EMBED/issue-33__holdout-mae-rbg-attempt-001
+    hpa: 03_scores/hpa/subcell_holdout_v1_rbg_mae/issue-33__holdout-mae-rbg-attempt-001
+- setting: cytoself-heldout
+  paper_name: Cytoself (held-out genes)
+  group: retrained
+  role: heldout
+  model: Cytoself trained without the held-out genes (seed 43)
+  input_channels: GFP,DNA
+  feature_channel: combined
+  unified_name: cytoself_holdout_v1_s43/combined
+  archive_score_runs:
+    xgb: 03_scores/xgb/cytoself_holdout_v1_s43/combined/issue-3__cyto-holdout-s43-attempt-001
+    pa: 03_scores/pa/cytoself_holdout_v1_s43/combined/issue-3__cyto-holdout-s43-attempt-001
+    hpa: 03_scores/hpa/cytoself_holdout_v1_s43/issue-3__cyto-holdout-s43-attempt-001
+- setting: sc-ft-vit-seed43
+  paper_name: SC ft/ViT seed 43
+  group: seed
+  role: seed
+  model: SubCell ViT fine-tuned, seed 43
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_vit_s43/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_vit_s43/EMBED/issue-3__s43-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_vit_s43/EMBED/issue-3__s43-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_vit_s43/issue-3__s43-attempt-001
+- setting: sc-ft-vit-seed44
+  paper_name: SC ft/ViT seed 44
+  group: seed
+  role: seed
+  model: SubCell ViT fine-tuned, seed 44
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: EMBED
+  unified_name: subcell_finetuned_vit_s44/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_finetuned_vit_s44/EMBED/issue-3__s44-attempt-001
+    pa: 03_scores/pa/subcell_finetuned_vit_s44/EMBED/issue-3__s44-attempt-001
+    hpa: 03_scores/hpa/subcell_finetuned_vit_s44/issue-3__s44-attempt-001
+- setting: sc-frozen-3ch-vit-fixedscale
+  paper_name: SC frozen 3ch/ViT fixed scale
+  group: ablation
+  role: fixedscale
+  model: SubCell ViT frozen 3ch, fixed per-plate intensity scale
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_fixedscale_rbg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_fixedscale_rbg_vit/EMBED/issue-36__issue36-fixed-attempt-001
+    pa: 03_scores/pa/subcell_fixedscale_rbg_vit/EMBED/issue-36__issue36-fixed-attempt-001
+    hpa: 03_scores/hpa/subcell_fixedscale_rbg_vit/issue-36__issue36-fixed-attempt-001
+- setting: sc-frozen-3ch-mae-fixedscale
+  paper_name: SC frozen 3ch/MAE fixed scale
+  group: ablation
+  role: fixedscale
+  model: SubCell MAE frozen 3ch, fixed per-plate intensity scale
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_fixedscale_rbg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_fixedscale_rbg_mae/EMBED/issue-36__issue36-fixed-attempt-001
+    pa: 03_scores/pa/subcell_fixedscale_rbg_mae/EMBED/issue-36__issue36-fixed-attempt-001
+    hpa: 03_scores/hpa/subcell_fixedscale_rbg_mae/issue-36__issue36-fixed-attempt-001
+- setting: sc-frozen-3ch-vit-percell
+  paper_name: SC frozen 3ch/ViT per-cell scale (re-extracted)
+  group: ablation
+  role: fixedscale
+  model: SubCell ViT frozen 3ch, per-cell scale, re-extracted by the fixed-scale extractor
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_rbg_vit/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_rbg_vit/EMBED/issue-36__issue36-percell-attempt-001
+    pa: 03_scores/pa/subcell_frozen_rbg_vit/EMBED/issue-4__plan3-rbg-attempt-002
+    hpa: 03_scores/hpa/subcell_frozen_rbg_vit/issue-4__plan3-rbg-attempt-002
+- setting: sc-frozen-3ch-mae-percell
+  paper_name: SC frozen 3ch/MAE per-cell scale (re-extracted)
+  group: ablation
+  role: fixedscale
+  model: SubCell MAE frozen 3ch, per-cell scale, re-extracted by the fixed-scale extractor
+  input_channels: DNA,AGP,GFP
+  feature_channel: EMBED
+  unified_name: subcell_frozen_rbg_mae/EMBED
+  archive_score_runs:
+    xgb: 03_scores/xgb/subcell_frozen_rbg_mae/EMBED/issue-36__issue36-percell-attempt-001
+    pa: 03_scores/pa/subcell_frozen_rbg_mae/EMBED/issue-4__plan3-rbg-attempt-002
+    hpa: 03_scores/hpa/subcell_frozen_rbg_mae/issue-4__plan3-rbg-attempt-002
+- setting: cellprofiler-context
+  paper_name: CellProfiler context
+  group: ablation
+  role: context
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: NOGFP
+  unified_name: cellprofiler/NOGFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler/NOGFP/issue-29__nogfp-attempt-001
+    pa: 03_scores/pa/cellprofiler/NOGFP/issue-29__nogfp-attempt-001
+    hpa: 03_scores/hpa/cellprofiler/issue-29__nogfp-attempt-001
+- setting: morphem-context
+  paper_name: MorphEM context
+  group: ablation
+  role: context
+  model: MorphEM (channel-agnostic ViT), frozen
+  input_channels: per channel
+  feature_channel: NOGFP
+  unified_name: vit/NOGFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/vit/NOGFP/issue-29__nogfp-attempt-001
+    pa: 03_scores/pa/vit/NOGFP/issue-29__nogfp-attempt-001
+    hpa: 03_scores/hpa/vit/issue-29__nogfp-attempt-001
+- setting: dinov3-vits-context
+  paper_name: DINOv3 ViT-S context
+  group: ablation
+  role: context
+  model: DINOv3 ViT-S/16, frozen, per channel
+  input_channels: per channel
+  feature_channel: NOGFP
+  unified_name: dino_vits16/NOGFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/dino_vits16/NOGFP/issue-29__nogfp-attempt-001
+    pa: 03_scores/pa/dino_vits16/NOGFP/issue-29__nogfp-attempt-001
+    hpa: 03_scores/hpa/dino_vits16/issue-29__nogfp-attempt-001
+- setting: cellprofiler-all-nointensity
+  paper_name: CellProfiler ALL without intensity
+  group: ablation
+  role: track3
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: ALL
+  unified_name: cellprofiler_nointensity/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler_nointensity/ALL/issue-28__plan2-attempt-001
+    pa: 03_scores/pa/cellprofiler_nointensity/ALL/issue-4__plan2-attempt-006
+    hpa: 03_scores/hpa/cellprofiler_nointensity/issue-4__plan2-attempt-006
+- setting: cellprofiler-gfp-nointensity
+  paper_name: CellProfiler GFP without intensity
+  group: ablation
+  role: track3
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: GFP
+  unified_name: cellprofiler_nointensity/GFP
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler_nointensity/GFP/issue-28__plan2-attempt-001
+    pa: 03_scores/pa/cellprofiler_nointensity/GFP/issue-4__plan2-attempt-006
+    hpa: 03_scores/hpa/cellprofiler_nointensity/issue-4__plan2-attempt-006
+- setting: cellprofiler-all-nogfpintensity
+  paper_name: CellProfiler ALL without GFP intensity
+  group: ablation
+  role: track3
+  model: CellProfiler features
+  input_channels: DNA,AGP,Mito,GFP
+  feature_channel: ALL
+  unified_name: cellprofiler_nogfpintensity/ALL
+  archive_score_runs:
+    xgb: 03_scores/xgb/cellprofiler_nogfpintensity/ALL/issue-28__plan2-attempt-001
+    pa: 03_scores/pa/cellprofiler_nogfpintensity/ALL/issue-4__plan2-attempt-006
+    hpa: 03_scores/hpa/cellprofiler_nogfpintensity/issue-4__plan2-attempt-006

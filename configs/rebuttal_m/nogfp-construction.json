@@ -1,0 +1,695 @@
+{
+ "issue": "the analysis repository#29",
+ "rule": {
+  "nogfp": "ALL minus every feature whose name contains 'gfp' (case-insensitive); checked equal to ALL minus the parent's declared GFP channel; embeddings additionally checked to be exactly the DNA, AGP and Mito CLS blocks",
+  "values": "column selection on the parent's released_cleaned payload; no rewriting or re-normalization; the cells are the parent's (ALL) cells",
+  "preprocessing_equivalence": "see src/prot_loc_benchmark/classification/nogfp.py: CellProfiler decorrelation is GFP-aware (non-GFP pass independent of GFP features) and every other 06 step is per feature or per cell; embedding decorrelation removed nothing from ALL, so it removes nothing from the NOGFP subset"
+ },
+ "parents": {
+  "cellprofiler": {
+   "kind": "cellprofiler",
+   "manifest": "configs/analysis/inputs.json",
+   "provenance": "released spec, rebuttal/i-protocol-v2 f9bed6d",
+   "manifest_sha256": "c441d93464489fcfc156c7e5b8a83dbebcc09e86011b37fa785d50fb48fd72f2",
+   "batches": {
+    "2024_01_23_Batch_7": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2024_01_23_Batch_7.json",
+     "parent_spec_sha256": "a74bf0bd5c63595c6d8454b3d317daf4c5d9a326105d7b6535b6c539fdfd3df9",
+     "payload": {
+      "path": "representations/cellprofiler/2024_01_23_Batch_7/features.parquet",
+      "sha256": "9d3a3c7c5988739cbc15e2ed3aa79ff2554be813ab3f73667955c17a888b5437",
+      "size": 3149588061,
+      "rows": 853496
+     },
+     "counts": {
+      "ALL": 1022,
+      "GFP": 167,
+      "NOGFP": 855
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2024_01_23_Batch_7.json",
+     "spec_sha256": "a18e9b937c8d06ab9dd067554d5a03ee385e0c484352eca239373a530006d225",
+     "removed_by_family": {
+      "Correlation": 29,
+      "Granularity": 15,
+      "Intensity": 8,
+      "Location": 2,
+      "RadialDistribution": 60,
+      "Texture": 53
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_AGP_GFP",
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Correlation_GFP_Mito",
+      "Cells_Correlation_Manders_GFP_DNA",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_RWC_DNA_GFP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cells_Correlation_RWC_Mito_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_AGP",
+      "Cytoplasm_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_DNA",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_DNA_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    },
+    "2024_02_06_Batch_8": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2024_02_06_Batch_8.json",
+     "parent_spec_sha256": "1b2963c75dd1706f68edc86679288b833c63af4f9215b6165579861de904d8aa",
+     "payload": {
+      "path": "representations/cellprofiler/2024_02_06_Batch_8/features.parquet",
+      "sha256": "b8f4b8e8b379acaa68e353dc4f140ad912f4672dfe93c25b56c6cb6faea0fe09",
+      "size": 892454126,
+      "rows": 271969
+     },
+     "counts": {
+      "ALL": 917,
+      "GFP": 174,
+      "NOGFP": 743
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2024_02_06_Batch_8.json",
+     "spec_sha256": "58433f1f39fd2c0dabc95fbf80a0b65c24308159980203f6b86090a0859128a9",
+     "removed_by_family": {
+      "Correlation": 33,
+      "Granularity": 18,
+      "Intensity": 7,
+      "Location": 2,
+      "RadialDistribution": 72,
+      "Texture": 42
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Correlation_GFP_Mito",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_Overlap_AGP_GFP",
+      "Cells_Correlation_Overlap_GFP_Mito",
+      "Cells_Correlation_RWC_DNA_GFP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cells_Correlation_RWC_Mito_GFP",
+      "Cytoplasm_Correlation_Correlation_AGP_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_K_GFP_AGP",
+      "Cytoplasm_Correlation_K_GFP_Mito",
+      "Cytoplasm_Correlation_Overlap_AGP_GFP",
+      "Cytoplasm_Correlation_Overlap_GFP_Mito",
+      "Cytoplasm_Correlation_RWC_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_AGP",
+      "Cytoplasm_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_DNA",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_DNA_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    },
+    "2025_01_27_Batch_13": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2025_01_27_Batch_13.json",
+     "parent_spec_sha256": "d313bf8762e46875ca07a7035575d29fe8aaf8ac36b718d7acacd180341bcc9c",
+     "payload": {
+      "path": "representations/cellprofiler/2025_01_27_Batch_13/features.parquet",
+      "sha256": "c112656cebea19b36cdd75c1909ad544ba5001eea065c3762b0f6537094b863b",
+      "size": 2815538609,
+      "rows": 723496
+     },
+     "counts": {
+      "ALL": 1079,
+      "GFP": 196,
+      "NOGFP": 883
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2025_01_27_Batch_13.json",
+     "spec_sha256": "9b6b988d77f4feb97efd9899508940117ad5b0143de7b794c9bc45e4da6c9c5d",
+     "removed_by_family": {
+      "Correlation": 33,
+      "Granularity": 12,
+      "Intensity": 7,
+      "Location": 2,
+      "RadialDistribution": 54,
+      "Texture": 88
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_AGP_GFP",
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Manders_AGP_GFP",
+      "Cells_Correlation_Manders_DNA_GFP",
+      "Cells_Correlation_Manders_GFP_DNA",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_Manders_Mito_GFP",
+      "Cells_Correlation_Overlap_AGP_GFP",
+      "Cells_Correlation_RWC_AGP_GFP",
+      "Cells_Correlation_RWC_DNA_GFP",
+      "Cells_Correlation_RWC_GFP_AGP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cells_Correlation_RWC_Mito_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_Correlation_GFP_Mito",
+      "Cytoplasm_Correlation_K_GFP_AGP",
+      "Cytoplasm_Correlation_Overlap_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    },
+    "2025_01_28_Batch_14": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2025_01_28_Batch_14.json",
+     "parent_spec_sha256": "e69ac2fa7eb6f69402f3a31ba7ed93ea9fa06fa075e7e442db39913591e37286",
+     "payload": {
+      "path": "representations/cellprofiler/2025_01_28_Batch_14/features.parquet",
+      "sha256": "4f42b0caf391b0fcf95ddd68d77bdda9bc2ee642c83f2ce387843f800bda25a8",
+      "size": 2686831230,
+      "rows": 683006
+     },
+     "counts": {
+      "ALL": 1091,
+      "GFP": 197,
+      "NOGFP": 894
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2025_01_28_Batch_14.json",
+     "spec_sha256": "e43f5b0c584489dbc60ad56fb940e245436e784b2c9b250e8cf3f822e74e834f",
+     "removed_by_family": {
+      "Correlation": 32,
+      "Granularity": 15,
+      "Intensity": 4,
+      "Location": 2,
+      "RadialDistribution": 55,
+      "Texture": 89
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_AGP_GFP",
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Manders_DNA_GFP",
+      "Cells_Correlation_Manders_GFP_DNA",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_Manders_Mito_GFP",
+      "Cells_Correlation_Overlap_AGP_GFP",
+      "Cells_Correlation_RWC_AGP_GFP",
+      "Cells_Correlation_RWC_DNA_GFP",
+      "Cells_Correlation_RWC_GFP_AGP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cells_Correlation_RWC_Mito_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_Correlation_GFP_Mito",
+      "Cytoplasm_Correlation_K_GFP_AGP",
+      "Cytoplasm_Correlation_Overlap_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    },
+    "2025_03_17_Batch_15": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2025_03_17_Batch_15.json",
+     "parent_spec_sha256": "e2703f451b28d3eff4bb5e36bda63f53c6d07c9f4d1cefa114d88a1560115eb7",
+     "payload": {
+      "path": "representations/cellprofiler/2025_03_17_Batch_15/features.parquet",
+      "sha256": "f545a13c78d6e4312646ca029ac2649aa013865cb0e244871802e478c32f3707",
+      "size": 1183270211,
+      "rows": 368350
+     },
+     "counts": {
+      "ALL": 903,
+      "GFP": 159,
+      "NOGFP": 744
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2025_03_17_Batch_15.json",
+     "spec_sha256": "aba6a2177e439c54046f325ce09ed72a0bb407c1e6ab67bba3aa68a837849d84",
+     "removed_by_family": {
+      "Correlation": 30,
+      "Granularity": 13,
+      "Intensity": 9,
+      "Location": 2,
+      "RadialDistribution": 65,
+      "Texture": 40
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_AGP_GFP",
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Correlation_GFP_Mito",
+      "Cells_Correlation_K_GFP_AGP",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_Overlap_AGP_GFP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cytoplasm_Correlation_Correlation_AGP_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_Manders_AGP_GFP",
+      "Cytoplasm_Correlation_Overlap_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_AGP",
+      "Cytoplasm_Correlation_RWC_GFP_DNA",
+      "Cytoplasm_Correlation_RWC_Mito_GFP",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    },
+    "2025_03_17_Batch_16": {
+     "parent_spec": "configs/analysis/specs/cellprofiler/2025_03_17_Batch_16.json",
+     "parent_spec_sha256": "6e7b6ec70cd621d57527d5b8ba12484d5bec808bacb892b01bba5f481d22ef9f",
+     "payload": {
+      "path": "representations/cellprofiler/2025_03_17_Batch_16/features.parquet",
+      "sha256": "5b3670f66ae4d063377b27ab4cfa761d9ba6c6efaaf36bb1b902d5120b032332",
+      "size": 1412433085,
+      "rows": 427349
+     },
+     "counts": {
+      "ALL": 928,
+      "GFP": 172,
+      "NOGFP": 756
+     },
+     "spec": "configs/rebuttal_m/specs/cellprofiler/2025_03_17_Batch_16.json",
+     "spec_sha256": "60d30056b498b39941dff764f455ae5ed3c5a2082887bc43a3e42056c49bb394",
+     "removed_by_family": {
+      "Correlation": 28,
+      "Granularity": 14,
+      "Intensity": 8,
+      "Location": 2,
+      "RadialDistribution": 64,
+      "Texture": 56
+     },
+     "removed_cross_channel": [
+      "Cells_Correlation_Correlation_DNA_GFP",
+      "Cells_Correlation_Correlation_GFP_Mito",
+      "Cells_Correlation_K_GFP_AGP",
+      "Cells_Correlation_Manders_GFP_Mito",
+      "Cells_Correlation_Manders_Mito_GFP",
+      "Cells_Correlation_Overlap_AGP_GFP",
+      "Cells_Correlation_RWC_GFP_DNA",
+      "Cells_Correlation_RWC_GFP_Mito",
+      "Cytoplasm_Correlation_Correlation_AGP_GFP",
+      "Cytoplasm_Correlation_Correlation_DNA_GFP",
+      "Cytoplasm_Correlation_Overlap_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_AGP_GFP",
+      "Cytoplasm_Correlation_RWC_DNA_GFP",
+      "Cytoplasm_Correlation_RWC_GFP_AGP",
+      "Cytoplasm_Correlation_RWC_Mito_GFP",
+      "Nuclei_Correlation_Correlation_AGP_GFP",
+      "Nuclei_Correlation_Correlation_DNA_GFP",
+      "Nuclei_Correlation_Correlation_GFP_Mito",
+      "Nuclei_Correlation_K_GFP_AGP",
+      "Nuclei_Correlation_K_GFP_Mito",
+      "Nuclei_Correlation_Overlap_AGP_GFP",
+      "Nuclei_Correlation_Overlap_GFP_Mito",
+      "Nuclei_Correlation_RWC_AGP_GFP",
+      "Nuclei_Correlation_RWC_DNA_GFP",
+      "Nuclei_Correlation_RWC_GFP_AGP",
+      "Nuclei_Correlation_RWC_GFP_DNA",
+      "Nuclei_Correlation_RWC_GFP_Mito",
+      "Nuclei_Correlation_RWC_Mito_GFP"
+     ]
+    }
+   }
+  },
+  "vit": {
+   "kind": "embedding",
+   "manifest": "configs/analysis/inputs.json",
+   "provenance": "released spec (morphem), rebuttal/i-protocol-v2 f9bed6d",
+   "manifest_sha256": "c441d93464489fcfc156c7e5b8a83dbebcc09e86011b37fa785d50fb48fd72f2",
+   "batches": {
+    "2024_01_23_Batch_7": {
+     "parent_spec": "configs/analysis/specs/morphem/2024_01_23_Batch_7.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2024_01_23_Batch_7/features.parquet",
+      "sha256": "9dea8cdcc2942b5a73f8d911834f2f54230fb74b2ddf2e09a3d70475fa127182",
+      "size": 4861162143,
+      "rows": 853384
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2024_01_23_Batch_7.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    },
+    "2024_02_06_Batch_8": {
+     "parent_spec": "configs/analysis/specs/morphem/2024_02_06_Batch_8.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2024_02_06_Batch_8/features.parquet",
+      "sha256": "3dc6d95f55c373e198d394709d5a6c79f647284928443704de7ca2da9f4c8ad3",
+      "size": 1550121470,
+      "rows": 271912
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2024_02_06_Batch_8.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    },
+    "2025_01_27_Batch_13": {
+     "parent_spec": "configs/analysis/specs/morphem/2025_01_27_Batch_13.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2025_01_27_Batch_13/features.parquet",
+      "sha256": "53c3b99f9e0abf0d65ea217b053bc054a4bfb50181b3e1c8eb7c5c1600cc9470",
+      "size": 4122244062,
+      "rows": 723496
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2025_01_27_Batch_13.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    },
+    "2025_01_28_Batch_14": {
+     "parent_spec": "configs/analysis/specs/morphem/2025_01_28_Batch_14.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2025_01_28_Batch_14/features.parquet",
+      "sha256": "8769b8484e1c32dc91dc2e45d437b45f9263bf48c09bcf530a617b9b413d9fde",
+      "size": 3891049796,
+      "rows": 682987
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2025_01_28_Batch_14.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    },
+    "2025_03_17_Batch_15": {
+     "parent_spec": "configs/analysis/specs/morphem/2025_03_17_Batch_15.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2025_03_17_Batch_15/features.parquet",
+      "sha256": "c63bd5890b746b4b6b7d81fe3f6b95c6a1cd37e6ea665c8a89bda84ebf525715",
+      "size": 2097278261,
+      "rows": 368331
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2025_03_17_Batch_15.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    },
+    "2025_03_17_Batch_16": {
+     "parent_spec": "configs/analysis/specs/morphem/2025_03_17_Batch_16.json",
+     "parent_spec_sha256": "17765030ffdbb733c829075d5c49e329770e95b1350d87186f2d9aa9a118b27a",
+     "payload": {
+      "path": "representations/morphem/2025_03_17_Batch_16/features.parquet",
+      "sha256": "c56f343b2dd7b7fce66af41f9de9a360e7d5b93013cbd383deb8089c48499872",
+      "size": 2433403315,
+      "rows": 427349
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/morphem/2025_03_17_Batch_16.json",
+     "spec_sha256": "bdf5ae8a8d9a642f33a037219aab03d139626ebb125d3edcc736c150c02a5ec4"
+    }
+   }
+  },
+  "dino_vits16": {
+   "kind": "embedding",
+   "manifest": "${MISLOCUS_WORK}/runs/issue-29/parents/g-baselines-936b1c2/configs/rebuttal_g/inputs-dino.json",
+   "provenance": "#9, rebuttal/g-baselines 936b1c2 (PR #27)",
+   "manifest_sha256": "420d0964d2560f5df0166d0dcd350b6641a58131d7d032ada2f114485acee424",
+   "batches": {
+    "2024_01_23_Batch_7": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2024_01_23_Batch_7.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2024_01_23_Batch_7/features.parquet",
+      "sha256": "2b8f64b2be762f4302db021e789b6fcd08b2986cdf55e211615302a280ba2ece",
+      "size": 4863183142,
+      "rows": 853384
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2024_01_23_Batch_7.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    },
+    "2024_02_06_Batch_8": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2024_02_06_Batch_8.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2024_02_06_Batch_8/features.parquet",
+      "sha256": "dc5367e7d58940e0014e7d114bdbf86ccc93aa0886cc6a694819bd581ab9f0cf",
+      "size": 1550465345,
+      "rows": 271912
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2024_02_06_Batch_8.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    },
+    "2025_01_27_Batch_13": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2025_01_27_Batch_13.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2025_01_27_Batch_13/features.parquet",
+      "sha256": "c61ff096ccc00f0b9a7a0615ea07bab75abd640baa3b31e834295240144a9895",
+      "size": 4123628082,
+      "rows": 723496
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2025_01_27_Batch_13.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    },
+    "2025_01_28_Batch_14": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2025_01_28_Batch_14.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2025_01_28_Batch_14/features.parquet",
+      "sha256": "a0169cd29e348c0cc61f1587dcdad3a2fea6f59580615a4d8fa078617a8d3685",
+      "size": 3892580223,
+      "rows": 682987
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2025_01_28_Batch_14.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    },
+    "2025_03_17_Batch_15": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2025_03_17_Batch_15.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2025_03_17_Batch_15/features.parquet",
+      "sha256": "437e2716d4da4c254efe54ba43e6e8c1fa19f29129da7548eb21b0d98d3f6bc7",
+      "size": 2098665801,
+      "rows": 368331
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2025_03_17_Batch_15.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    },
+    "2025_03_17_Batch_16": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vits16/2025_03_17_Batch_16.json",
+     "parent_spec_sha256": "7225e7561db4497ec8727a25f16ead4f32dd94b289edda1b5eeb7488c167b3c2",
+     "payload": {
+      "path": "representations/dino_vits16/2025_03_17_Batch_16/features.parquet",
+      "sha256": "1c0cae8426376fc828d29b71391dcc03e3bb742eb5aad514d90914efcd865dfc",
+      "size": 2435023252,
+      "rows": 427349
+     },
+     "counts": {
+      "ALL": 1536,
+      "GFP": 384,
+      "NOGFP": 1152
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vits16/2025_03_17_Batch_16.json",
+     "spec_sha256": "ae40a7a16b9da18468f3e5ce17b57578a32912257f3abb7725072f8839686a75"
+    }
+   }
+  },
+  "dino_vitb16": {
+   "kind": "embedding",
+   "manifest": "${MISLOCUS_WORK}/runs/issue-29/parents/g-baselines-936b1c2/configs/rebuttal_g/inputs-dino_b.json",
+   "provenance": "#9, rebuttal/g-baselines 936b1c2 (PR #27)",
+   "manifest_sha256": "ce4b6caa51cc3ce4d9c4596445bc915f4b06c8666d95f15907adf55da0540a24",
+   "batches": {
+    "2024_01_23_Batch_7": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2024_01_23_Batch_7.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2024_01_23_Batch_7/features.parquet",
+      "sha256": "1958a97dcfc6993f8257a75ce36d4965c943eb5fef0f96ad6f43399e8863aab6",
+      "size": 9726783328,
+      "rows": 853384
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2024_01_23_Batch_7.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    },
+    "2024_02_06_Batch_8": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2024_02_06_Batch_8.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2024_02_06_Batch_8/features.parquet",
+      "sha256": "6ad76b99c33432e5510ec0d0757819d04fae48fe555585cbbc0dc39640259dc5",
+      "size": 3100755612,
+      "rows": 271912
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2024_02_06_Batch_8.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    },
+    "2025_01_27_Batch_13": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2025_01_27_Batch_13.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2025_01_27_Batch_13/features.parquet",
+      "sha256": "8300a85e62149a3db1079b87e80081364793ed11d167347a593a610203e2a4f0",
+      "size": 8247472487,
+      "rows": 723496
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2025_01_27_Batch_13.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    },
+    "2025_01_28_Batch_14": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2025_01_28_Batch_14.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2025_01_28_Batch_14/features.parquet",
+      "sha256": "ed78bafcbdaa8b50f02fb14620f2ae2edde66edac8ca87de09f737fa18cf18eb",
+      "size": 7785397865,
+      "rows": 682987
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2025_01_28_Batch_14.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    },
+    "2025_03_17_Batch_15": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2025_03_17_Batch_15.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2025_03_17_Batch_15/features.parquet",
+      "sha256": "2d9464b5e7aab5b8fa6495f0b59f261b7f96825d301f9283c38a61259ec32766",
+      "size": 4197498280,
+      "rows": 368331
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2025_03_17_Batch_15.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    },
+    "2025_03_17_Batch_16": {
+     "parent_spec": "configs/rebuttal_g/specs/dino_vitb16/2025_03_17_Batch_16.json",
+     "parent_spec_sha256": "16fb64518ad98ff1c088e5abf36a77e1b7c3fbb6ca84685a455d99a95daefbe7",
+     "payload": {
+      "path": "representations/dino_vitb16/2025_03_17_Batch_16/features.parquet",
+      "sha256": "1045e0c29ca5502651048e9b12db186cbfa01e0fe8adf69e0c3f3f713c36dbf3",
+      "size": 4870250675,
+      "rows": 427349
+     },
+     "counts": {
+      "ALL": 3072,
+      "GFP": 768,
+      "NOGFP": 2304
+     },
+     "spec": "configs/rebuttal_m/specs/dino_vitb16/2025_03_17_Batch_16.json",
+     "spec_sha256": "105454ad1c34327291043048296210208308bd575e27344a4617b2369b4fe045"
+    }
+   }
+  }
+ }
+}

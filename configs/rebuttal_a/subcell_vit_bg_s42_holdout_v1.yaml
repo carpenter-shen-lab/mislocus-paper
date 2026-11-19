@@ -1,0 +1,19 @@
+# Rebuttal #3: 2-channel (DNA, GFP) held-out SubCell ViT. Same recipe, split, seed, passes and global batch as
+# subcell_vit_s42_holdout_v1_r2.yaml (single GPU, global batch 128 = 16 alleles x 8 cells); differences:
+#  - channels: bg = DNA->blue, GFP->green (plan 3 mapping; GFP last); patch embedding has 2 input channels;
+#  - initialised from the HPA-pretrained 2-channel SubCell ViT (bg/vit_supcon_model, the frozen 2ch setting of #4 plan 3);
+#  - RemoveChannel (p=0.25 in the recipe) acts only on >2 channels, so it is inactive here (4ch: blanks one of three context channels).
+protocol: subcell-allele-rybg-v2
+family: vit
+seed: 42
+sampling_seed: 42
+preflight: ${MISLOCUS_WORK}/runs/issue-3/preflight-holdout-v1
+pretrained_weights: ${SUBCELL_WEIGHTS}/bg/vit_supcon_model/encoder.pth
+pretrained_sha256: fbd47422a750f28bc76f4f2258f9fdc232e261bb43713039297016a0d026c71d
+output: ${MISLOCUS_WORK}/runs/issue-3/training/vit-bg-s42-holdout-v1
+workers: 2
+devices: 1
+mask_prob: 0
+return_cell_mask: false
+object_mask_ratio: 0
+channels: bg

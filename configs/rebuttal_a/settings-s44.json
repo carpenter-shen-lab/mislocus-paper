@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "protocol": "t4-v2",
+  "declared_utc": "2026-11-11",
+  "declared_before_v2_scoring": true,
+  "issue": "the analysis repository#18",
+  "v1_reference": "configs/analysis/settings.json = T4 v1 (run 002, mislocus-baseline-2026-11-11-v1); kept as a sensitivity analysis",
+  "description": "docs/protocol_v2.md",
+  "dataset_revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "settings": [
+    [
+      "subcell_finetuned_vit_s44",
+      "EMBED"
+    ]
+  ],
+  "batches": [
+    "2024_01_23_Batch_7",
+    "2024_02_06_Batch_8",
+    "2025_01_27_Batch_13",
+    "2025_01_28_Batch_14",
+    "2025_03_17_Batch_15",
+    "2025_03_17_Batch_16"
+  ],
+  "experimental_train_plates": [
+    "T1",
+    "T2",
+    "T3"
+  ],
+  "experimental_test_plate": "T4",
+  "xgb": {
+    "n_estimators": 150,
+    "learning_rate": 0.05,
+    "tree_method": "hist",
+    "random_state": 0,
+    "n_jobs": 1,
+    "label_orientation": "WT=1,variant=0",
+    "scale_pos_weight": "n_variant/n_WT",
+    "threshold": "nearest quantile of the finite AUROCs of the eligible NC/PC control classifiers (same eligibility as variants); strict score > threshold; p95 per batch in the producer, Sidak percentile at hit calling (any_rule)",
+    "default_control_policy": "complete",
+    "available_control_exceptions": [],
+    "eligibility": {
+      "train_plate_rule": "at_least_two_of_three",
+      "train_plate_rule_definition": "T4 fold: test plate T4; training plates are the other plates of the same platemap, every one a T1/T2/T3 plate, each replicate at most once, and at least two of T1/T2/T3 present (v1: exactly T1+T2+T3)",
+      "max_training_imbalance": 5.0,
+      "max_training_imbalance_definition": "classifier kept for aggregation (variants) and calibration (controls) if max(n_ref,n_var)/min(n_ref,n_var) of its training cells <= 5 (v1: 3, variants only)",
+      "control_eligibility": "same_as_variants",
+      "control_eligibility_definition": "NC/PC control classifiers use the same fold rule, the same fold minimums (>=50 train cells, >=10 test cells, both classes, fold ratio <=100) and the same aggregation imbalance cap as variant classifiers before they set the per-batch threshold; no available-plate exceptions (v1: imbalance cap not applied to controls; 5 B8 settings used any available non-T4 training plates)",
+      "aggregation": "per allele and channel: mean AUROC over all eligible T4 classifiers (one per platemap carrying the allele), minimum 1; 2-plate and 3-plate folds are weighted equally (unchanged from v1)"
+    }
+  },
+  "pa": {
+    "sampling": "site medians; full gallery; supported T4 queries",
+    "experimental_draws": 10000,
+    "control_draws": 1000,
+    "seed": 42,
+    "threshold": "linear p95 of normalized leave-one-well-out control scores",
+    "hit_rule": "score > p95 AND supported-family BH q < 0.05"
+  },
+  "hpa": {
+    "cells": "pooled six-batch T4 disease_wt cells",
+    "aggregation": "direct per-gene cell-feature median; sorted common-feature intersection",
+    "reliability": 1.0,
+    "testing": "BH across all 27 returned locations per channel before display filtering",
+    "display": "at least three measured genes; floor negative scores for display only"
+  },
+  "all_rule": "all_retained_batches",
+  "predictors": [
+    "clinvar",
+    "alphamissense",
+    "esm1b",
+    "revel",
+    "mutpred"
+  ],
+  "runtime": {
+    "python": "3.12",
+    "numpy": "1.26.4",
+    "copairs": "0.5.4",
+    "xgboost": "3.2.0",
+    "CUDA_VERSION": [
+      12,
+      9
+    ],
+    "xgboost_library_sha256": "5bef6f0136387fef8887c970feb74993e695883bbccf0712a6b94defd04c8e3a",
+    "qualified_gpu_name": "NVIDIA H100 NVL",
+    "qualified_driver": "580.159.03",
+    "cpu_xgboost_library_sha256": "8eb4fe53735cfb67b0b255bb21df65d7fea7b9e1cfe3fd48c0cab32c762db1f8"
+  },
+  "resource_limits": {
+    "cpus": 8,
+    "memory_gib": 64,
+    "seconds_per_job": 1800,
+    "tasks": 512,
+    "gpu_mib": 8192
+  },
+  "any_rule": "sidak",
+  "any_rule_definition": {
+    "alpha": 0.05,
+    "per_batch_percentile": "q_k = (1 - alpha)^(1/k), k = number of batches the allele is scored in within the cohort (any_available: shared finite batches; complete_pair_any: batches of complete pairs); k=1 -> 0.95, k=2 -> 0.974679",
+    "threshold": "per setting/batch quantile q_k of that batch's calibration controls with the native method (XGB nearest on eligible finite control AUROCs; PA linear on normalized leave-one-well-out scores)",
+    "batch_hit": "score > threshold; PA additionally native per-batch BH corrected_p_value_vs_ref < 0.05 (unchanged)",
+    "allele_hit": "hit in any of the k cohort batches",
+    "applies_to": [
+      "any_available",
+      "complete_pair_any"
+    ],
+    "strict_rule": "complete_pair_all keeps the per-batch p95 threshold and all_retained_batches (sensitivity analysis)",
+    "v1_option": "any_rule=lenient: per-batch p95, any batch (original rule)",
+    "source": "#6 rule A, configs/analysis/any_rule_fixes.json on PR #16"
+  },
+  "reporting": {
+    "order": "score metrics first (XGB AUROC, PA normalized mAP, HPA), hit rates second",
+    "gene_balanced": {
+      "primary": "gene_macro",
+      "pooled_alongside": true,
+      "ks": [
+        1,
+        3,
+        5
+      ],
+      "draws": 1000,
+      "gene_bootstrap": 2000,
+      "within_gene_permutations": 2000,
+      "seed": 0,
+      "clinical": "within-gene ClinVar/predictor tests (labels permuted within gene) next to pooled Fisher/MWU",
+      "source": "#8, PR #15"
+    },
+    "labels": {
+      "tier": "L0_author",
+      "file": "runs/issue-5/labels-frozen-2026-11-10-v2/localization_labels.csv",
+      "sha256": "1bf651ff1a691055b87f495905d1d700d4b965028d2b2d88eff49b8e8f65ce4c",
+      "script": "pipeline/reports/31_localization_label_metrics.py (PR #11)",
+      "n_boot": 2000,
+      "n_perm": 2000,
+      "seed": 0
+    },
+    "control_validation": "paired control units (both batches of a pair, all 9 settings): in-sample and leave-one-control-gene-out aggregated control hit rates per rule (#6)",
+    "comparison_v1_v2": [
+      "coverage: alleles any batch, complete pairs, L0_author positives in cohort",
+      "control hit rates per rule (lenient, sidak, strict)",
+      "hit rates and ranks with gene-bootstrap 95% CIs (2000, seed 0), P(top-3), Kendall tau-b",
+      "CellProfiler-ALL gap to the best other setting",
+      "ClinVar agreement, pooled and within-gene",
+      "L0_author positives called and precision"
+    ]
+  },
+  "reuse": {
+    "pa": "run 002 PA scores/controls (changes 2-3 do not touch PA; change 1 is post-processing)",
+    "hpa": "run 002 HPA outputs",
+    "read_only": true,
+    "baseline_output_sha256sums_sha256": "fd005668358cabc864c1587159507883f16c31ef882ea1912e0acf70a0011ea2"
+  },
+  "unchanged": [
+    "features (no re-normalization)",
+    "PA and HPA scoring",
+    "XGB hyperparameters",
+    "T4 test split",
+    "95% control percentile (per batch, before the Sidak adjustment)"
+  ],
+  "issue3": {
+    "name": "s44",
+    "base": "configs/analysis/settings-v2.json",
+    "base_sha256": "2313b2ccc7bc818971dc497803441aea179c5db7d2f7b58029232560c4df0d55",
+    "note": "only the scored settings differ from protocol T4 v2"
+  }
+}

@@ -1,0 +1,35 @@
+task,quantity,setting,value,lo,hi,n_boot,genes
+xgb,spread_best_minus_worst,,0.06354993518665275,0.05048446807802119,0.11249733491360117,2000,120
+xgb,share_top_image_setting,SC ft 3ch/MAE,0.4715,,,2000,120
+xgb,share_top_image_setting,SC ft 2ch/ViT,0.311,,,2000,120
+xgb,share_top_image_setting,SC ft 3ch/ViT,0.0995,,,2000,120
+xgb,share_top_image_setting,SC ft/MAE,0.0525,,,2000,120
+xgb,share_top_image_setting,SC ft 2ch/MAE,0.019,,,2000,120
+xgb,share_top_image_setting,SC frozen 4ch/MAE,0.0135,,,2000,120
+xgb,share_top_image_setting,SC ft/ViT,0.009,,,2000,120
+xgb,share_top_image_setting,CellProfiler ALL,0.0085,,,2000,120
+xgb,share_top_image_setting,MorphEM GFP,0.006,,,2000,120
+xgb,share_top_image_setting,MorphEM ALL,0.0055,,,2000,120
+xgb,share_top_image_setting,SC frozen 3ch/MAE,0.0015,,,2000,120
+xgb,share_top_image_setting,SC frozen 4ch/ViT,0.0015,,,2000,120
+xgb,share_top_image_setting,SC frozen 3ch/ViT,0.001,,,2000,120
+pa,spread_best_minus_worst,,0.13568890209940232,0.06602164459417069,0.20409589516867976,2000,122
+pa,share_top_image_setting,SC ft/ViT,0.6995,,,2000,122
+pa,share_top_image_setting,SC ft 3ch/ViT,0.1195,,,2000,122
+pa,share_top_image_setting,SC ft 3ch/MAE,0.0525,,,2000,122
+pa,share_top_image_setting,SC frozen 2ch/MAE,0.0305,,,2000,122
+pa,share_top_image_setting,SC frozen 4ch/ViT,0.028,,,2000,122
+pa,share_top_image_setting,SC frozen 3ch/ViT,0.0185,,,2000,122
+pa,share_top_image_setting,SC ft 2ch/ViT,0.018,,,2000,122
+pa,share_top_image_setting,SC ft/MAE,0.0145,,,2000,122
+pa,share_top_image_setting,SC frozen 2ch/ViT,0.0045,,,2000,122
+pa,share_top_image_setting,CellProfiler GFP,0.004,,,2000,122
+pa,share_top_image_setting,DINOv3 ViT-S ALL,0.002,,,2000,122
+pa,share_top_image_setting,DINOv3 ViT-B ALL,0.002,,,2000,122
+pa,share_top_image_setting,DINOv3 ViT-B GFP,0.0015,,,2000,122
+pa,share_top_image_setting,SC frozen 3ch/MAE,0.001,,,2000,122
+pa,share_top_image_setting,MorphEM GFP,0.001,,,2000,122
+pa,share_top_image_setting,Cytoself,0.001,,,2000,122
+pa,share_top_image_setting,SC ft 2ch/MAE,0.001,,,2000,122
+pa,share_top_image_setting,MorphEM ALL,0.0005,,,2000,122
+pa,share_top_image_setting,DINOv3 ViT-S GFP,0.0005,,,2000,122

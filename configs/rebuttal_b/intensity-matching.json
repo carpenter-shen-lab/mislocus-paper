@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "issue": "the analysis repository#4, plan 6b (exact intensity matching for every representation)",
+  "declared": "2026-11-10, before any matched scoring",
+  "source_method": "old repository src/prot_loc_benchmark/classification/intensity_matching.py (match_intensity_multichannel, ported unchanged) as used by scripts/09b_classify_cellprofiler_intensity_adj.py",
+  "intensity_source": "Cells_Intensity_MeanIntensity_<channel> from the rebuilt CellProfiler normalized.parquet (per-plate RobustMAD over manifest-approved cells, clipped at +-100), joined to each representation's released cells by Metadata_Plate/Metadata_well_position/Metadata_ImageNumber/Metadata_ObjectNumber. Released features are never re-normalized; matching only selects cells.",
+  "modes": {
+    "gfp": {
+      "role": "primary",
+      "columns": ["Cells_Intensity_MeanIntensity_GFP"],
+      "cascade": [[0.25, 0.75], [0.10, 0.90]],
+      "min_cells": 20,
+      "max_ratio": 3.0
+    },
+    "4ch": {
+      "role": "secondary (joint box, AND across channels)",
+      "columns": [
+        "Cells_Intensity_MeanIntensity_GFP",
+        "Cells_Intensity_MeanIntensity_DNA",
+        "Cells_Intensity_MeanIntensity_AGP",
+        "Cells_Intensity_MeanIntensity_Mito"
+      ],
+      "cascade": [[0.10, 0.90]],
+      "min_cells": 20,
+      "max_ratio": 3.0
+    }
+  },
+  "subsampling_seed": 42,
+  "matching_units": {
+    "xgb": "each fold: training cells (T1/T2/T3) and test cells (T4) matched independently, reference (Label 1) vs variant (Label 0); NC/PC control well pairs identically. Failed matches skip the fold.",
+    "pa": "per plate: each variant's cells vs same-gene disease_wt cells; each LOO control anchor well vs its other same-allele wells. Matched reference cells are used as an allele-specific copy for that variant's same-plate negatives. Failed plates are dropped.",
+    "hpa": "not applicable (disease_wt-only retrieval; no reference/variant contrast). Baseline HPA is reused."
+  },
+  "cells_without_intensity": "never kept (cannot be matched); counted per evaluation"
+}

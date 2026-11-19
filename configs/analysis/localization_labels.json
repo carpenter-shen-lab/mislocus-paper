@@ -1,0 +1,63 @@
+{
+  "description": "External localization labels for MisLocus variants from Lacoste et al. 2024 (Cell 187:6725, doi:10.1016/j.cell.2024.09.003, PMID 39353438). Fixed before any score join; see docs/localization_labels.md.",
+  "sources": {
+    "set1_set2": {
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0026-lacoste_haghighi-rare-diseases/broad/workspace/metadata/reprocessed/set1_set2.csv",
+      "sha256": "2d75003fd0e83df1423a3502650fac29a689f673e3694c8d14fee0738a1476e9",
+      "license": "CC0-1.0 (Cell Painting Gallery cpg0026)",
+      "content": "Per-well manual localization annotations (Loc 1-7, Metadata_Location) of the authors' screens"
+    },
+    "table_s1": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867424010213-mmc1.xlsx",
+      "sha256": "e7e403e8d905fe480b35da55c41ca3c70ded9fd230ddd66ed6078a333c7497e0",
+      "license": "Elsevier copyright; downloaded at build time, never committed",
+      "sheet": "Variant annotation",
+      "content": "The authors' final two-round mislocalization call per variant (column Mislocalized: 1/0/NA) and phenotype (WT loc > variant loc)"
+    }
+  },
+  "matching": {
+    "rule": "MisLocus SYMBOL_Aaa123Bbb is converted to 'SYMBOL A123B' and must equal, in order of preference: the Lacoste Variant string; the Table S1 'Variant (alternative)' name (alternative residue numbering given by the authors, e.g. F9 precursor numbering); or the key shifted by a documented isoform offset.",
+    "isoform_offsets": [
+      {
+        "gene": "IMPDH1",
+        "lacoste_minus_mislocus": 36,
+        "evidence": "UniProt P20839-3 (563 aa) has R273, D275, V317 (MisLocus numbering); P20839-6 (599 aa) has R309, D311, V353 (Lacoste numbering). Checked 2026-11-10."
+      }
+    ]
+  },
+  "tiers": {
+    "L0_author": "Authors' Table S1 Mislocalized call (1 = mislocalized after independent re-test, 0 = examined and normally localized). NA stays unlabeled. Primary label.",
+    "L1_text_major_change": "Derived from set1_set2 per-well text: controlled vocabulary below; hedged terms are uncertain and never create a change alone; negations dropped; variant compared with WT wells of the same gene on the same plate; a plate shows a major change if the variant's primary compartment set is disjoint from the WT's or the Jaccard index of the confident compartment sets is < 0.5; positive if a strict majority of paired plates show a major change, negative otherwise. Variants whose wells are all 'not expressed' are unlabeled. Secondary label.",
+    "L0L1_combined": "L0 where available, otherwise L1."
+  },
+  "l1_rule": {
+    "jaccard_threshold": 0.5,
+    "plate_majority": "strict"
+  },
+  "vocabulary": {
+    "hedge_regex": "\\?|\\bor\\b|\\bmaybe\\b|\\bsome\\b|\\bfew\\b|\\bcouple\\b|\\blittle\\b|\\b1 cell\\b|\\bmost cells\\b|\\bsome cells\\b|\\bmostly\\b",
+    "negation_regex": "^not |- not |\\bnot nucleoli\\b",
+    "split_regex": "\\band\\b|/|\\bwith\\b|\\balso\\b",
+    "compartments": [
+      ["not expr|no expr|not exp|not transf", "NOT_EXPRESSED"],
+      ["nucleol", "nucleoli"],
+      ["nuclear membrane|nuc membrane|nucelar membrane|nuclear periphery|nuclear envelope", "nuclear membrane"],
+      ["nuclear speckle|nuclear foci|spots in nucleus|nuclear bodies", "nuclear bodies"],
+      ["nucle|nuce|nucel", "nucleus"],
+      ["mito", "mitochondria"],
+      ["golgi", "golgi"],
+      ["\\ber\\b|endoplasmic|membranes$", "er"],
+      ["plasma membrane|^pm$|cell junction|junctions|cellular periphery|focal adhesion|projection|cell periphery", "plasma membrane"],
+      ["vesic|veisc", "vesicles"],
+      ["aggreg|aggres|foci|spots|bodies|punct|accumulation", "foci/aggregates"],
+      ["perinuclear", "perinuclear"],
+      ["filament|tubulin|actin|acitn|cytoskelet|rods", "cytoskeleton"],
+      ["cyto|cytosol|whole cell", "cytoplasm"]
+    ]
+  },
+  "legacy": {
+    "description": "Optional L2 tier: the April 2026 00e label CSV (any token difference between pooled variant and WT sets). Reported only for continuity with the manuscript.",
+    "sha256": "6a536ffd38723ef9c542968c8789f89fecfe06fd1bcdd5578281003a429debce",
+    "column": "Metadata_lacoste_mislocalized_norm"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "issue": "the analysis repository#4 plan 3 (approved; extracted 2026-11-10/11, verified in evidence/issue-4/plan3/verify)",
+  "design_source": {
+    "job": "${MISLOCUS_WORK}/subcell-training/jobs/extraction-frozen-all-20260924-v1",
+    "extractor": "source/scripts/08b_extract_subcell_embeddings.py -> prot_loc_benchmark.representations.subcell_extract.main(frozen=True)",
+    "code_sha256": "1f2a7f171219b773f33c4d58983063b1db3d021bcfa7336e21a0724c2a90b64e",
+    "reference_parity": "frozen-parity.json: 36 real T1-T3 cells (6 per batch), FP32, atol=rtol=1e-4 vs SubCellPortable; repeat difference 0",
+    "preflight": "cohort-common-preparer/preflight.json sha256 4da8a3ec57b05d1933811963d3a0a5fa5748a874698192a9ed7cd1f9b538b4ff",
+    "crop_verification": "jobs/extraction-s42-all-20260923-v1/crop-verification.json sha256 bced3e5f92d1897fde36aef8d17619a23053f91b789ed56d2ff26117eac28f70"
+  },
+  "required_code_change": [
+    "subcell_protocol.model_config: num_channels is hard-coded to 4; parametrize by channel config (2 for bg, 3 for rbg).",
+    "Dataset/preprocessor channel list is fixed to AGP,Mito,DNA,GFP; select [dna,gfp] (bg) or [agp,dna,gfp] (rbg) in SubCellPortable R/Y/B/G order, keeping geometry 128->955->[253:701] and joint per-cell min-max eps 1e-6 unchanged.",
+    "New protocol labels (e.g. subcell-frozen-bg-v2 / subcell-frozen-rbg-v2) and receipt preprocessing string; output identity/metadata path unchanged.",
+    "Repeat the 36-cell SubCellPortable parity check for each new channel config before production; keep 4ch output unchanged (regression: rerun 4ch parity cells, expect bit-identical)."
+  ],
+  "jobs": [
+    {"name": "subcell_frozen_bg_vit", "channels": ["dna", "gfp"], "weights": "${SUBCELL_WEIGHTS}/bg/vit_supcon_model/encoder.pth", "weights_sha256": "fbd47422a750f28bc76f4f2258f9fdc232e261bb43713039297016a0d026c71d"},
+    {"name": "subcell_frozen_bg_mae", "channels": ["dna", "gfp"], "weights": "${SUBCELL_WEIGHTS}/bg/mae_contrast_supcon_model/encoder.pth", "weights_sha256": "605e9abe4ae50ca81c69ffb8312810068ada8df3fefebec575f5a76f4b5dc417"},
+    {"name": "subcell_frozen_rbg_vit", "channels": ["agp", "dna", "gfp"], "weights": "${SUBCELL_WEIGHTS}/rbg/vit_supcon_model/encoder.pth", "weights_sha256": "8d1e299f2cfc6675e22cb6504d1703f8871cd9bb73a8e1e885d8c06cdd868812"},
+    {"name": "subcell_frozen_rbg_mae", "channels": ["agp", "dna", "gfp"], "weights": "${SUBCELL_WEIGHTS}/rbg/mae_contrast_supcon_model/encoder.pth", "weights_sha256": "db26dad791ef343fb2374622e9bbafa4e40870450fd5904216ef783f91224911"}
+  ],
+  "common": {
+    "split": "all", "batch_size": 16, "precision": "float32", "cells": 3332309,
+    "crops_root": "${MISLOCUS_CROPS}",
+    "output_root": "${MISLOCUS_WORK}/runs/issue-4/plan3/exports/<name>",
+    "limits": {"gpus": 1, "cpus": 4, "memory_high_gib": 48, "memory_max_gib": 64, "tasks": 128},
+    "locks": "both shared locks per job via the owned GPU supervisor",
+    "after_extraction": "06 deep-embedding route (same parameters as plan 1), 20 spec, T4 protocol; consistency check new rbg vs released subcell_portable_rbg_* (April extractor)"
+  },
+  "estimate": {
+    "basis": "production-resources.jsonl of the 4ch frozen run: 2.06 GPU-h per family (ViT 7429 s, MAE 7444 s) on one H100 NVL, 3.33M cells, peak GPU memory 0.95 GB allocated / 2.3 GB used, ~2.0 CPU-h, memory throttled at 48 GiB",
+    "gpu_hours_production": 8.3,
+    "gpu_hours_parity_and_pilots": 0.5,
+    "gpu_hours_total": 8.8,
+    "wall_hours": "~4.3 on 2 GPUs in parallel, ~8.8 serial (one job at a time under the shared locks)",
+    "disk_gb": {"raw_embeddings": 96, "preprocessed_normalized_plus_features": "see posted estimate", "logs_receipts": 1}
+  }
+}

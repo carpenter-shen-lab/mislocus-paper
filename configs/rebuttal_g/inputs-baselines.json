@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "repository": "anonymous-xyz96/MisLocus",
+  "revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "features": [
+    {
+      "path": "representations/intensity_only/2024_01_23_Batch_7/features.parquet",
+      "sha256": "8dfb901eeeea330ed04cd94f2fc7a407692471c0aadf6d410952116df51c03f3",
+      "size": 14113154,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853496,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2024_01_23_Batch_7.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/intensity_only/2024_02_06_Batch_8/features.parquet",
+      "sha256": "11b433b4f927b582efefc61b9d3789005dcad1c23d34516ba6cb27e71b951b92",
+      "size": 4892253,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 271969,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2024_02_06_Batch_8.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/intensity_only/2025_01_27_Batch_13/features.parquet",
+      "sha256": "3f063cc412f18577fb3018b85bfcdc59a76bf21a5673427bda10c2e4cf908b69",
+      "size": 12025528,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723496,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2025_01_27_Batch_13.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/intensity_only/2025_01_28_Batch_14/features.parquet",
+      "sha256": "62f0b2c8416772dc6c921f9aedb5fb0b30b41aa1daaf0d8d52001c208ed4dfa7",
+      "size": 11284148,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 683006,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2025_01_28_Batch_14.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/intensity_only/2025_03_17_Batch_15/features.parquet",
+      "sha256": "b62aaa56bb7f0c7ac54b8c9e6b3e6994bb31c84b0168b729fec26da7aa6690c2",
+      "size": 6002950,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368350,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2025_03_17_Batch_15.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/intensity_only/2025_03_17_Batch_16/features.parquet",
+      "sha256": "8de0b071c10a84b57f8b64c188a2f303e2b2474895a7af4f28a743c4e8037831",
+      "size": 7018599,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427349,
+      "representation": "intensity_only",
+      "spec": "configs/rebuttal_g/specs/intensity_only/2025_03_17_Batch_16.json",
+      "spec_sha256": "295fe58085878cff8b100628e11274f3ab78e2655fe920102a1c4ab2e599fd50"
+    },
+    {
+      "path": "representations/cell_count/2024_01_23_Batch_7/features.parquet",
+      "sha256": "7f51f5f69bb2fdbb45262d7c0283bc8cd4011aa34a037a4910334116f320167a",
+      "size": 1597629,
+      "batch": "2024_01_23_Batch_7",
+      "rows": 853496,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2024_01_23_Batch_7.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    },
+    {
+      "path": "representations/cell_count/2024_02_06_Batch_8/features.parquet",
+      "sha256": "f946d826a292c97b4d16034599011913eed8038f14c3658c348671bc9463f33f",
+      "size": 931601,
+      "batch": "2024_02_06_Batch_8",
+      "rows": 271969,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2024_02_06_Batch_8.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    },
+    {
+      "path": "representations/cell_count/2025_01_27_Batch_13/features.parquet",
+      "sha256": "108494db8a54f57ca76e5594e3f93e75c237ee8b2cafd0de189b2c2550ce7b6e",
+      "size": 1382846,
+      "batch": "2025_01_27_Batch_13",
+      "rows": 723496,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2025_01_27_Batch_13.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    },
+    {
+      "path": "representations/cell_count/2025_01_28_Batch_14/features.parquet",
+      "sha256": "ffd3d9554dfcd1f06461b261d1b3a3fe979ff87caa6d2027d413a753acc67db1",
+      "size": 1239269,
+      "batch": "2025_01_28_Batch_14",
+      "rows": 683006,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2025_01_28_Batch_14.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    },
+    {
+      "path": "representations/cell_count/2025_03_17_Batch_15/features.parquet",
+      "sha256": "bdba13c44df4e1581dfc7997a51eee2cd1e23e18a558c8a808405d98f69016d6",
+      "size": 572011,
+      "batch": "2025_03_17_Batch_15",
+      "rows": 368350,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2025_03_17_Batch_15.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    },
+    {
+      "path": "representations/cell_count/2025_03_17_Batch_16/features.parquet",
+      "sha256": "7deae883544f34ce690932ccb8d718890a7833f00346dfe36674d34dc7f179bb",
+      "size": 717047,
+      "batch": "2025_03_17_Batch_16",
+      "rows": 427349,
+      "representation": "cell_count",
+      "spec": "configs/rebuttal_g/specs/cell_count/2025_03_17_Batch_16.json",
+      "spec_sha256": "634a796594bdbd8ffbf5f4ca43a57fe7c846191c98b4a23b933466793857a0be"
+    }
+  ],
+  "clinical_annotation": {
+    "path": "metadata/allele_inventory.parquet",
+    "sha256": "4ad0f1b59397c47378cb3b5e6bcae1b2ca0673889102299fb6206d1e90255bc5",
+    "size": 1773295
+  },
+  "hpa_annotation": {
+    "path": "annotations/hpa_gene_localization_table.parquet",
+    "sha256": "fd815bda05f13cd7da2078baafcfb4f197f6e54dc9b21a1567abd7c3aae842da"
+  },
+  "issue9_note": "New narrow payloads (released CellProfiler metadata + baseline columns, or 06-processed DINO embeddings) under the issue-9 scoring data root; not part of the release."
+}

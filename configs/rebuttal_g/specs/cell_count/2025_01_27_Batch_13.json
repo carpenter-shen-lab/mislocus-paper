@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "model": "cell_count",
+  "features": [
+    "Cells_Count_PerSite"
+  ],
+  "channels": {
+    "SITE": [
+      "Cells_Count_PerSite"
+    ]
+  },
+  "preprocessing": {
+    "kind": "released_cleaned"
+  }
+}

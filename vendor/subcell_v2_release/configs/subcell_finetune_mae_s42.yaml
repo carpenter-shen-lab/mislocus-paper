@@ -1,0 +1,13 @@
+protocol: subcell-allele-rybg-v2
+family: mae
+seed: 42
+sampling_seed: 42
+preflight: data/interim/subcell_allele_rybg_v2/cohort
+pretrained_weights: data/interim/subcell_portable/weights/rybg/mae_contrast_supcon_model/encoder.pth
+pretrained_sha256: 493ff6d17e108e89b805f79a17cf09c2f237458637ed847e3ae7d187295f387d
+output: data/interim/subcell_allele_rybg_v2/mae_s42
+workers: 2
+devices: 2
+mask_prob: 0
+return_cell_mask: false
+object_mask_ratio: 0
