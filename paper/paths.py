@@ -39,7 +39,6 @@ LEGACY_DIRS = [  # runs/<legacy> -> results/<new>; sub-folders kept
     ('issue-39/paired-cells-percell-final/', 'analyses/paired-cells/paper/'), ('issue-39/', 'paper-intermediates/'),
     ('issue-34-manual/colleague/results-3raters/three-raters.md', 'blinded/three-raters.md'),
     ('issue-34-manual/colleague/results-3raters/model-auroc-three-raters.csv', 'blinded/model-auroc-three-raters.csv'),
-    ('issue-34-manual/colleague/results/second-rater.md', 'blinded/second-rater.md'),
     ('issue-34-manual/heldout-profile-intersection/', 'blinded/heldout-profile-intersection/'),
 ]
 SCORES = re.compile(r'^(?P<issue>issue-[\w-]+)/(?:[\w-]+/)*?scoring/(?:[\w-]+/)*?(?P<attempt>[\w.-]+)/scores/(?P<rest>.*)$')
