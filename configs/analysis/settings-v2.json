@@ -3,7 +3,7 @@
   "protocol": "t4-v2",
   "declared_utc": "2026-11-11",
   "declared_before_v2_scoring": true,
-  "issue": "the analysis repository#18",
+  "protocol_note": "MisLocus paper protocol (rebuttal revision)",
   "v1_reference": "configs/analysis/settings.json = T4 v1 (run 002, mislocus-baseline-2026-11-11-v1); kept as a sensitivity analysis",
   "description": "docs/protocol_v2.md",
   "dataset_revision": "74f63113a76b4a832285da308f3df2932266e456",

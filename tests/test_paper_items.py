@@ -27,12 +27,17 @@ def synthetic_frames(settings):
         k = dict(representation=s.representation, channel=s.channel)
         for cohort, n, hits in [('any_available', 980, 100 + i), ('complete_pair_all', 892, 50 + i), ('complete_pair_any', 892, 90 + i)]:
             hr.append({**k, 'cohort': cohort, 'n_alleles': n, 'n_hits': hits, 'hit_fraction': hits / n})
-        for cohort in ['complete_pair_any', 'complete_pair_all']:
+        within_cohort_map = {
+            'any_available': 'ANY_available',
+            'complete_pair_any': 'ANY_complete_pair',
+            'complete_pair_all': 'ALL_every_retained_batch',
+        }
+        for cohort in ['any_available', 'complete_pair_any', 'complete_pair_all']:
             for pred in ['clinvar', 'alphamissense', 'esm1b', 'revel', 'mutpred']:
                 bs.append({**k, 'task': 'xgb', 'predictor': pred, 'cohort': cohort, 'labelled_alleles': 450, 'TP': 40 + i, 'FP': 10,
                            'precision': (40 + i) / (50 + i), 'F1': .5, 'fisher_p': 1e-4, 'fisher_q': 2e-4})
                 within.append({**k, 'task': 'xgb', 'predictor': pred, 'tier': 'coarse',
-                               'cohort': 'ANY_complete_pair' if cohort == 'complete_pair_any' else 'ALL_every_retained_batch',
+                               'cohort': within_cohort_map[cohort],
                                'within_TP_perm_p': .001, 'within_TP_perm_q': .002, 'informative_genes': 30,
                                'stratified_AUROC': .7, 'stratified_AUROC_perm_q': .001})
         for pop in ['ANY_available', 'ALL_every_retained_batch']:
@@ -54,8 +59,8 @@ def synthetic_frames(settings):
 class FormattingTest(unittest.TestCase):
     def test_p_values(self):
         self.assertEqual(T.fmt_p(0.0123), '0.012')
-        self.assertEqual(T.fmt_p(1.4e-4), '1.4e-4')
-        self.assertEqual(T.fmt_p(1e-12), '$<$1e-8')
+        self.assertEqual(T.fmt_p(1.4e-4), '$1.4\\times10^{-4}$')
+        self.assertEqual(T.fmt_p(1e-12), '$<10^{-8}$')
         self.assertEqual(T.fmt_p(float('nan')), '--')
 
     def test_ci_percent(self):
@@ -159,7 +164,8 @@ class NewFigureSmokeTest(unittest.TestCase):
 
 class RegistryTest(unittest.TestCase):
     def test_keys_unique_and_groups(self):
-        self.assertEqual(len(R.BY_KEY), len(R.SETTINGS))
+        self.assertEqual(len(R.BY_KEY), len(R.ALL_SETTINGS))
+        self.assertEqual(len(R.SETTINGS), len(R.ALL_SETTINGS) - len(R.EXCLUDED_SETTINGS))
         self.assertEqual(len(R.ORIGINAL), 9)
         self.assertTrue(set(R.PAPER_ORDER) == {s.key for s in R.ORIGINAL})
         self.assertTrue({s.group for s in R.SETTINGS} <= set(R.GROUPS))

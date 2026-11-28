@@ -30,8 +30,7 @@ def main() -> int:
     if not sample_dir.is_dir():
         print(
             f"data/sample/ not found at {sample_dir}.\n"
-            "Run `just download-sample` (or "
-            "`pixi run python pipeline/00_download_dataset.py --sample`) first.",
+            "Run `pixi run python pipeline/00_download_dataset.py --sample` first.",
             file=sys.stderr,
         )
         return 1

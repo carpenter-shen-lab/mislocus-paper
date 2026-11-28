@@ -65,7 +65,7 @@ Every new setting goes into one combined `22_report_clinical.py` report per task
 - **Extractor:** `pipeline/08e_extract_dino_embeddings.py`, modelled on `08b` and reusing its `build_cell_index` and `join_with_features`. A CPU pilot reproduced a hand-computed reference embedding exactly.
 
 ## Results
-The tables are in `evidence/issue-9/results/final-002/summary.md`: the combined v2 reports with the 9 settings and every new setting.
+The combined v2 reports with the 9 reference settings and every baseline setting are released in `$MISLOCUS_DATA/results/reports/main` and built into the paper tables via `make paper`.
 
 **Report checks**
 - For the 9 settings the reports reproduce #18's v2 calls and gene-bootstrap CIs exactly.

@@ -5,8 +5,7 @@ Writes into evidence/repro/environments/:
   * <name>-conda.txt   conda packages (name version build channel) from conda-meta;
   * <name>-pip.txt     installed Python distributions (importlib.metadata);
   * comparison.md      each recorded env against the matching environment of this repo's pixi.lock.
-Envs: the locked default/gpu envs of this checkout, the SubCell env (runs/issue-3/tools/subcell-env ->
-user-b's pixi "subcell" env of SubCell-training commit cf70fbae) used for SubCell training and extraction.
+Envs: the locked default, subcell, cytoself, and gpu pixi environments of this checkout.
 Usage: python tools/record_envs.py
 """
 import json
@@ -15,13 +14,13 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'evidence/repro/environments'
 ENVS = {
     'default': ROOT / '.pixi/envs/default',
     'subcell': ROOT / '.pixi/envs/subcell',   # the SubCell training env of the runs had the same lock builds
     'cytoself': ROOT / '.pixi/envs/cytoself',
-    'gpu': ROOT / '.pixi/envs/gpu',  # same lock build as the env the GPU XGB runs used (REPRODUCE.md, Environments)
+    'gpu': ROOT / '.pixi/envs/gpu',  # same lock build as the env the GPU XGB runs used
 }
 
 

@@ -81,9 +81,8 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
 ### 4. Reporting
 - **Gene-balanced values.** Gene-balanced (macro) values with gene-bootstrap 95%
   CIs are shown next to the pooled values (#8, PR #15).
-  - `27_gene_balanced_tables.py`
-  - `25_export_tables.py --gene-balanced`
-  - `28_plot_results.py --gene-balanced-tables`
+  - `pipeline/reports/27_gene_balanced_tables.py`
+  - Paper tables and figures are built from these reports by `paper/make_paper.py` (`paper/items/` and `paper/build/`).
 - **Within-gene tests.** ClinVar and predictor agreement are also tested within
   gene, with labels permuted within each gene.
 - **Order.** Score metrics come first (XGB AUROC, PA normalized mAP, HPA). Hit
@@ -123,8 +122,7 @@ re-run jobs use the same code and inputs.
 - **Supervisor change (2026-11-11).** Eight jobs were aborted with
   `GPU_process_ownership_unresolved`. Another host user had started short
   (about 2 min, about 650 MiB) unrelated jobs on the same devices. The bounded
-  GPU supervisor
-  (`evidence/issue-18/tools/sup-par/run_gpu_bounded.py`) was changed:
+  GPU supervisor used on the internal analysis host was updated so that:
   - **Running:** GPU processes owned by **another UID** are logged in the
     supervisor result under `foreign_gpu_processes` (pid, user, MiB, timestamps)
     and the job keeps running.

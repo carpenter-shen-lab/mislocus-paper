@@ -21,7 +21,7 @@ SubCell and Cytoself are excluded: both need a protein-channel input, and a blan
 - **Preprocessing.** Slicing the preprocessed ALL matrix equals running the standard preprocessing on the context-only columns:
   - **CellProfiler.** 06's decorrelation is GFP-aware: separate passes within GFP and within non-GFP features. Every other step works per feature or per cell. So no non-GFP feature was dropped because of a GFP feature. Cells are held to the ALL cells.
   - **Embeddings.** 06's deep-embedding route runs on the concatenated per-channel CLS embeddings. Every step is per feature or per cell, except single-pass decorrelation, which removed nothing from ALL and therefore removes nothing from a subset.
-  - **Empirical check.** Re-running 06 (steps 1–8) on the raw DINOv3 ViT-S Batch 8 embeddings with the GFP block removed reproduces the sliced NOGFP matrix exactly: same cells and order, max |diff| 0 (`evidence/issue-29/checks/preproc-equivalence-dino_vits16-B8.json`).
+  - **Empirical check.** Re-running 06 (steps 1–8) on the raw DINOv3 ViT-S Batch 8 embeddings with the GFP block removed reproduces the sliced NOGFP matrix exactly: same cells and order, max |diff| 0.
 - **Protocol.** Everything is inherited from `configs/analysis/settings-v2.json`; only the scored settings change (`configs/rebuttal_m/settings-nogfp.json`).
   - XGB: 4 settings × 6 batches on GPU.
   - PA: copairs on CPU, Šidák re-call at reporting.
@@ -30,8 +30,8 @@ SubCell and Cytoself are excluded: both need a protein-channel input, and a blan
 ## Reports
 - **Combined reports** (`analyses/context_only/run_nogfp_reports.py`). The base is issue #28's recorded `reports/main/commands.json`: scripts 22 (per task), 32, 27 and 31 over the 22 Table 1 settings, Šidák any-rule. Every argument is kept; the four NOGFP settings are appended to the two 22 reports and the outputs move to a new directory. The four analysis scripts are byte-identical to the ones #28 ran.
 - **Reproduction checks.**
-  - `analyses/context_only/check_reproduction.py` compares every pre-existing row of every report table with #28's `reports/main`. All 26 tables match. The only differences are set-dependent columns (BH q-values and family sizes, ranks, P(top-k)) and float noise ≤ 2.3e-16 (`evidence/issue-29/checks/reproduction-check.json`).
-  - `analyses/context_only/nogfp_table.py` rebuilds the Table 1 columns with #28's selection logic and compares the 8 GFP/ALL rows with `runs/issue-28/paper-v2/tables/table1.csv` cell by cell. All 432 non-q cells are identical. Only the BH q-columns change, because the family grows from 22 to 26 settings (`evidence/issue-29/report/reproduction.json`).
+  - `analyses/context_only/check_reproduction.py` compares every pre-existing row of every report table with #28's `reports/main`. All 26 tables match. The only differences are set-dependent columns (BH q-values and family sizes, ranks, P(top-k)) and float noise ≤ 2.3e-16.
+  - `analyses/context_only/nogfp_table.py` rebuilds the Table 1 columns with #28's selection logic and compares the 8 GFP/ALL rows with `table1.csv` cell by cell. All 432 non-q cells are identical. Only the BH q-columns change, because the family grows from 22 to 26 settings.
   - `analyses/context_only/check_cell_alignment.py` checks that each NOGFP evaluation scored exactly the ALL cells, with the expected feature counts. No batch fails.
 - **Cohorts.**
   - Headline is all available variants: XGB 980, PA 993 alleles. This is the cohort for detection, the score metric, controls, Lacoste labels and overlap.
@@ -39,7 +39,7 @@ SubCell and Cytoself are excluded: both need a protein-channel input, and a blan
   - The strict rule uses `complete_pair_all` (892 / 912).
 - **HPA.** The gene-bootstrap CI of the mean display normalized mAP uses #7/#28's method (2,000 draws, seed 0, genes shared across settings), so the GFP/ALL values equal #28's `supp-hpa.csv`.
 
-## Result (protocol v2; `evidence/issue-29/report/table.md`)
+## Result (protocol v2; released in `$MISLOCUS_DATA/results/reports/context`)
 Context-only features (DNA + AGP + Mito) carry no detectable clinical signal and at most a trace of expert-label signal:
 - **ClinVar.** Pooled AUROC is 0.47–0.55 and within-gene AUROC 0.45–0.59. No within-gene permutation p is below 0.09.
 - **Lacoste L0.** Recall is 0–1 of 9 positives.

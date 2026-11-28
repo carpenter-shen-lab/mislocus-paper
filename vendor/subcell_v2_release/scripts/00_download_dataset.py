@@ -2,7 +2,7 @@
 """Download the dataset bundle from Hugging Face.
 
 This is **Step 0** for any user starting from a fresh clone of the minimum
-branch. It mirrors the HF dataset repo ``anonymous-xyz96/MisLocus`` (override
+branch. It mirrors the HF dataset repo ``carpenter-shen-lab/MisLocus`` (override
 with ``--hf-repo`` or the ``PROT_LOC_BENCHMARK_HF_REPO`` env var) into
 ``data/`` and remaps the on-disk layout to what the pipeline expects:
 
@@ -70,7 +70,7 @@ logger = logging.getLogger(__name__)
 # HF dataset repo id. Override at invocation time with --hf-repo or env var.
 DEFAULT_HF_REPO = os.environ.get(
     "PROT_LOC_BENCHMARK_HF_REPO",
-    "anonymous-xyz96/MisLocus",
+    "carpenter-shen-lab/MisLocus",
 )
 
 # Build {short_batch_num: full_batch_id}, e.g. "13" -> "2025_01_27_Batch_13".

@@ -5,7 +5,7 @@ Approach 08a: Direct embedding extraction using pre-trained SubCell checkpoints
 from https://virtualcellmodels.cziscience.com/ (s3://czi-subcell-public/models/).
 No training or fine-tuning — we use the frozen encoder + attention pooling to
 produce 1536-dim embeddings, then feed them into the same XGBoost classification
-pipeline (09_classify.py) used for CellProfiler and Cytoself representations.
+pipeline (pipeline/score.py or pipeline/21_evaluate_features.py) used for CellProfiler and Cytoself representations.
 
 Vendored source: vendor/subcellportable/ (cloned from github.com/czi-ai/SubCellPortable)
   - NO modifications to vendored code; all files are identical to upstream.

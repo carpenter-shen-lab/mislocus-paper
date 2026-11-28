@@ -45,7 +45,8 @@ def sha(p: Path) -> str:
 def env(build: Path):
     e = dict(os.environ, CUDA_VISIBLE_DEVICES='', POLARS_MAX_THREADS=os.environ.get('POLARS_MAX_THREADS', '8'),
              OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1',
-             PYTHONHASHSEED='0', MPLBACKEND='Agg', MISLOCUS_BUILD=str(build), MISLOCUS_REBUTTAL_L=str(I),
+             PYTHONHASHSEED='0', MPLBACKEND='Agg', TZ='UTC', SOURCE_DATE_EPOCH='315532800',
+             MISLOCUS_BUILD=str(build), MISLOCUS_REBUTTAL_L=str(I),
              PYTHONPATH=str(ROOT / 'src'))
     for k in ('MISLOCUS_DATA', 'MISLOCUS_EXPERT_LABELS', 'MISLOCUS_PAPER'):
         if not e.get(k):

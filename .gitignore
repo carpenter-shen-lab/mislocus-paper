@@ -1,5 +1,6 @@
 # Downloaded datasets and generated analysis outputs (annotations live separately).
-data/
+/data/
+/work/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -11,7 +12,7 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+/build/
 develop-eggs/
 dist/
 downloads/
@@ -220,6 +221,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .pixi/
-build/
+/build/
 __pycache__/
 *.egg-info/

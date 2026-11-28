@@ -1,20 +1,12 @@
 # Provenance
 
-This repository is a cleaned copy of branch `rebuttal/unified` of `the analysis repository` at the annotated tag
-`submitted-nov-18` (commit `ddf68d4dab6970c4463cd23aa66e0a495b4edfac`), the code that produced the results of the submitted paper
-(`the paper repository` tag `submitted-nov-18`, commit `67dfecc697ad0169fd8c72a505676187f6078c76`). It starts a fresh
-history: the original history, the issue trail and the run records (`evidence/`) stay in the original repository.
+This repository is a cleaned release snapshot of the internal analysis branch `rebuttal/unified` at tag `submitted-nov-18` (commit `ddf68d4dab6970c4463cd23aa66e0a495b4edfac`), which produced the results for the submitted MisLocus manuscript (tag `submitted-nov-18`, commit `67dfecc697ad0169fd8c72a505676187f6078c76`). It starts a fresh public git history. The original development history, issue trail, and internal run records (`evidence/`) remain internal.
 
-Changes from the original tree:
-- removed: `evidence/` (run records, blinded-rater answers and keys), the archive builder, the submitted-protocol (v1)
-  classification entry points (`09_*`, `10_*`, `11_*`, `23_*`-`25_*`, `28_*`), pilots and gates, the DINOv3 ViT-B and well-level
-  cell-count scoring paths (both left out of the paper), the mirror-tree rebuild, duplicate vendored SubCell copies (now one copy);
-- moved: `scripts/` into `pipeline/`, `analyses/<section>/`, `paper/` and `tools/` (map in `LEGACY_NAMES.md`);
-- paths: data are read from `$MISLOCUS_DATA`; the builders' original host paths resolve through `paper/paths.py`; configs use
-  environment variables;
-- level 1 reads the majority-of-three blinded labels instead of the individual answers (same labels, checked), and the example
-  figure whose builder needs individual answers is a static asset;
-- scoring for level 2 calls the `mislocus` package, whose code reproduces the paper's scores exactly.
+Changes from the internal development tree:
+- Removed `evidence/` (run records, blinded-rater answers, and answer keys), the archive builder, the submitted-protocol (v1) classification entry points (`09_*`, `10_*`, `11_*`, `23_*`-`25_*`, `28_*`), pilots and gates, the DINOv3 ViT-B and well-level cell-count scoring paths (both omitted from the paper), the mirror-tree rebuild, and duplicate vendored SubCell copies (consolidated into one copy).
+- Moved `scripts/` into `pipeline/`, `analyses/<section>/`, `paper/`, and `tools/` (see `LEGACY_NAMES.md` for the full path map).
+- Parameterized paths so data are read from `$MISLOCUS_DATA`, legacy builder paths resolve through `paper/paths.py`, and configs use environment variables.
+- Updated Level 1 to read the released majority-of-three blinded labels instead of individual rater answers (producing identical consensus labels), and stored the example figure whose builder requires individual rater answers as a static asset in `paper/static/`.
+- Connected Level 2 scoring to the standalone `mislocus` package (`carpenter-shen-lab/mislocus`), which reproduces the paper's scores directly from the released features.
 
-Validation of this repository against the paper (37/37 assets, the paper's quoted numbers, rescoring from features) is recorded
-with the release build (`release/VALIDATION.md`).
+End-to-end validation against the paper (37/37 byte-exact assets via `make paper`, quoted numbers via `make numbers`, and Level 2 rescoring from features via `pipeline/score.py --compare`) is reproducible from this repository and the public Hugging Face dataset (`carpenter-shen-lab/MisLocus`).

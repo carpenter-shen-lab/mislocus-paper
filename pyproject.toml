@@ -2,6 +2,7 @@
 name = "prot-loc-benchmark"
 version = "0.1.0"
 description = "Minimal companion repo: reproduce the protein-localization benchmark from the published cell-crop dataset"
+license = "BSD-3-Clause"
 requires-python = ">= 3.12"
 dependencies = []
 
@@ -56,14 +57,14 @@ pooch = ">=1.9.0,<2"
 
 [tool.pixi.pypi-dependencies]
 prot_loc_benchmark = { path = ".", editable = true }
-mislocus = { path = "../mislocus", editable = true }   # the evaluation core (sibling repository)
+mislocus = { path = "../mislocus", editable = true }   # Updated to git URL upon public release of carpenter-shen-lab/mislocus
 copairs = ">=0.4"
 huggingface_hub = ">=0.24"
 
 # ============================================================================
 # ENVIRONMENT: gpu (XGBoost classification with CUDA)
 # Inherits all default deps and adds cuda=12 system requirement so conda-forge
-# resolves to a GPU-enabled xgboost build. Used by scripts/09_classify.py --gpu.
+# resolves to a GPU-enabled xgboost build. Used by pipeline/score.py --backend gpu and pipeline/21_evaluate_features.py.
 # ============================================================================
 
 [tool.pixi.feature.gpu]

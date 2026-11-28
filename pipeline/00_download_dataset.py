@@ -1,49 +1,59 @@
 #!/usr/bin/env python3
-"""Download the dataset bundle from Hugging Face.
+"""Download the MisLocus dataset from Hugging Face.
 
-Downloads ``anonymous-xyz96/MisLocus`` into ``data/`` at a pinned commit
-and remaps it to the pipeline layout. Select another dataset with --hf-repo
-or PROT_LOC_BENCHMARK_HF_REPO. Published cleaned features need no preprocessing.
-Use --no-include-crops to download features without crop archives:
+Downloads ``carpenter-shen-lab/MisLocus`` into ``data/`` (defaulting to the
+latest ``main`` branch, or a specific ref via ``--revision``). Select another
+dataset with ``--hf-repo`` or ``PROT_LOC_BENCHMARK_HF_REPO``.
 
-  representations/{rep}/{batch}/features.parquet
-      → data/interim/{rep}/{batch}/features.parquet (morphem → vit)
+For Level 1 and Level 2 paper reproduction (and benchmark evaluation with the
+``mislocus`` package), prefer ``mislocus download`` from
+https://github.com/carpenter-shen-lab/mislocus, which fetches the unified
+Hugging Face dataset layout directly:
+
+  features/            preprocessed per-setting, per-batch feature tables
+  single_cell_crops/   per-batch 128x128 uint16 single-cell crop tarballs
+  manifest/            allele inventory and per-batch crop manifests
+  results/             released scores, reports, and paper intermediates
+  labels/              blinded majority labels and expert-label derivation script
+  hpa/                 Human Protein Atlas reference localization table
+  intensity/           per-cell intensity tables for trivial baselines
+
+When this script downloads into ``data/``, it preserves the unified layout
+directories (``features/``, ``results/``, ``labels/``, ``hpa/``, ``intensity/``)
+and additionally remaps Level 3 crop inputs into ``data/interim/``:
+
   manifest/manifest_Batch_X.parquet
-      → data/interim/crop_manifest/{full_batch}/manifest.parquet
+      -> data/interim/crop_manifest/{full_batch}/manifest.parquet
   single_cell_crops/{batch}/shard-NN.tar.gz
-      → extracted into data/interim/single_cell_crops/{batch}/
+      -> extracted into data/interim/single_cell_crops/{batch}/
+  representations/{rep}/{batch}/features.parquet (legacy layout, if present)
+      -> data/interim/{rep}/{batch}/features.parquet (morphem -> vit)
 
 HF repo metadata (LICENSE, README.md, MisLocus_croissant.json,
 ``.gitattributes``) is removed from the download directory after remapping.
 
-Uses ``huggingface_hub.snapshot_download`` with an immutable revision.
-Identical feature re-imports are safe; differing destination bytes are rejected.
-Use a fresh data directory when changing repositories or revisions. Remapped
-files may be fetched again; --force re-fetches but does not bypass collisions.
-
 SubCell encoder weights are downloaded by a separate script
-(``pipeline/00b_download_subcell_weights.py``) — only needed if you'll run
+(``pipeline/00b_download_subcell_weights.py``) and are only needed if you run
 ``08a`` / ``08c`` (SubCell extract / fine-tune).
 
 Usage:
-    .pixi/envs/default/bin/python pipeline/00_download_dataset.py --no-include-crops
+    # Everything except single-cell crop archives (features, results, labels, manifests):
+    pixi run python pipeline/00_download_dataset.py --no-include-crops
 
-    # Just the small browseable sample subset (~1.2 GB, 8 alleles × 2
-    # batches of single-cell crops + a sample manifest). Doesn't touch
-    # the rest of the bundle. Files land at data/sample/.
-    .pixi/envs/default/bin/python pipeline/00_download_dataset.py --sample
+    # Just the small browseable sample subset (~1.2 GB, 8 alleles x 2
+    # batches of single-cell crops + a sample manifest) into data/sample/.
+    pixi run python pipeline/00_download_dataset.py --sample
 
-    # One representation and batch (complete feature files, not a row sample).
-    # Crops are excluded unless --include-crops is supplied.
-    .pixi/envs/default/bin/python pipeline/00_download_dataset.py \\
+    # One representation/setting and batch (crops excluded unless --include-crops):
+    pixi run python pipeline/00_download_dataset.py \\
         --rep morphem --batch 2024_02_06_Batch_8
 
-    # Multiple reps / batches (comma-separated or repeated flags).
-    .pixi/envs/default/bin/python pipeline/00_download_dataset.py --rep cytoself,cellprofiler
+    # Multiple reps / batches (comma-separated or repeated flags):
+    pixi run python pipeline/00_download_dataset.py --rep cytoself,cellprofiler
 
-    # Another dataset with the same layout; replace its name and commit ID.
-    .pixi/envs/default/bin/python pipeline/00_download_dataset.py \\
-        --hf-repo myorg/my-dataset --revision "<40-character-commit-sha>" --no-include-crops
+    # Pin a specific branch, tag, or commit SHA:
+    pixi run python pipeline/00_download_dataset.py \\
+        --revision main --no-include-crops
 """
 from __future__ import annotations
 
@@ -72,19 +82,19 @@ from prot_loc_benchmark.provenance import sha256
 
 logger = logging.getLogger(__name__)
 
-HF_REPO = "anonymous-xyz96/MisLocus"
-DEFAULT_HF_REVISION = "74f63113a76b4a832285da308f3df2932266e456"
+HF_REPO = "carpenter-shen-lab/MisLocus"
+DEFAULT_HF_REVISION: str | None = None
 DEFAULT_HF_REPO = os.environ.get("PROT_LOC_BENCHMARK_HF_REPO", HF_REPO)
 
 
-def _resolve_revision(hf_repo: str, revision: str | None) -> str:
+def _resolve_revision(hf_repo: str, revision: str | None) -> str | None:
     if revision is None:
-        if hf_repo != HF_REPO:
-            raise ValueError("An alternate HF repository requires --revision with its own commit SHA")
-        revision = DEFAULT_HF_REVISION
-    if not re.fullmatch(r"[0-9a-f]{40}", revision):
-        raise ValueError("--revision must be a full 40-character lowercase hexadecimal commit SHA")
+        return DEFAULT_HF_REVISION
+    revision = revision.strip()
+    if not revision:
+        raise ValueError("--revision must be a non-empty branch name, tag, or commit SHA")
     return revision
+
 
 # Build {short_batch_num: full_batch_id}, e.g. "13" -> "2025_01_27_Batch_13".
 # Used to remap HF's manifest_Batch_X.parquet to per-batch crop_manifest dirs.
@@ -104,7 +114,9 @@ def _build_allow_patterns(
     """Translate --rep / --batch filters into HF allow_patterns.
 
     Returns None when no filter is active (download everything). Otherwise
-    returns a gitignore-style pattern list matching the HF repo layout.
+    returns a gitignore-style pattern list matching the unified HF repo layout
+    (``features/``, ``single_cell_crops/``, ``manifest/``, ``results/``,
+    ``labels/``, ``hpa/``, ``intensity/``) as well as legacy ``representations/``.
     """
     if not reps and not batches and include_crops:
         return None  # full mirror
@@ -112,28 +124,39 @@ def _build_allow_patterns(
     patterns: list[str] = []
     if reps:
         source_to_public = {source: public for public, source in PUBLIC_TO_SOURCE_REP.items()}
-        reps = list(dict.fromkeys(canonical_representation(rep) for rep in reps))
-        for rep in reps:
-            if rep not in REP_FEATURE_FILES:
-                raise ValueError(f"Unknown representation: {rep}")
-        reps = [source_to_public.get(rep, rep) for rep in reps]
+        norm_reps = list(dict.fromkeys(canonical_representation(rep) for rep in reps))
+        raw_reps = list(dict.fromkeys(reps))
+        all_rep_names = list(dict.fromkeys([source_to_public.get(r, r) for r in norm_reps] + raw_reps))
+    else:
+        all_rep_names = None
 
-    # Per-rep features.
-    if reps and batches:
-        for r in reps:
+    # Per-rep / per-setting features (unified features/ and legacy representations/).
+    if all_rep_names and batches:
+        for r in all_rep_names:
             for b in batches:
+                patterns.append(f"features/{r}*/{b}/**")
                 patterns.append(f"representations/{r}/{b}/**")
-    elif reps:
-        for r in reps:
+    elif all_rep_names:
+        for r in all_rep_names:
+            patterns.append(f"features/{r}*/**")
             patterns.append(f"representations/{r}/**")
     elif batches:
         for b in batches:
+            patterns.append(f"features/*/{b}/**")
             patterns.append(f"representations/*/{b}/**")
     else:
+        patterns.append("features/**")
         patterns.append("representations/**")
 
-    # Per-batch crop manifest (small).
+    # Unified dataset directories (small compared to crops).
+    if not reps and not batches:
+        patterns += ["results/**", "labels/**", "hpa/**", "intensity/**"]
+    else:
+        patterns += ["labels/**", "hpa/**"]
+
+    # Per-batch crop manifest and allele inventory (small).
     if batches:
+        patterns.append("manifest/alleles.parquet")
         for b in batches:
             m = re.match(r".+_Batch_(\d+)$", b)
             if m:
@@ -155,14 +178,16 @@ def _build_allow_patterns(
 
 
 def _remap_to_pipeline_layout() -> None:
-    """Move HF-layout files under DATA_DIR into the pipeline-expected layout.
+    """Move HF-layout crop/manifest files under DATA_DIR into the Level 3 layout.
 
-    See module docstring for the full mapping table.
+    See module docstring for the mapping table. Unified dataset folders
+    (``features/``, ``results/``, ``labels/``, ``hpa/``, ``intensity/``) stay in
+    place under ``DATA_DIR``.
 
-    Idempotent: silently no-ops on directories that don't exist (e.g. when
+    Idempotent: silently no-ops on directories that do not exist (e.g. when
     crops were skipped by an allow_patterns filter).
     """
-    # representations/ → interim/
+    # Legacy representations/ -> interim/ (no-op for unified features/ layout)
     src_root = DATA_DIR / "representations"
     if src_root.is_dir():
         moves = []
@@ -188,10 +213,10 @@ def _remap_to_pipeline_layout() -> None:
                 src.unlink()  # Identical bytes already admitted; keep the existing file.
             else:
                 shutil.move(str(src), str(dst))
-            logger.info("  [features] %s → %s", src.relative_to(DATA_DIR), dst.relative_to(DATA_DIR))
+            logger.info("  [features] %s -> %s", src.relative_to(DATA_DIR), dst.relative_to(DATA_DIR))
         _rmdir_if_empty_recursive(src_root)
 
-    # manifest/manifest_Batch_X.parquet → interim/crop_manifest/{full}/manifest.parquet
+    # manifest/manifest_Batch_X.parquet -> interim/crop_manifest/{full}/manifest.parquet
     manifest_dir = DATA_DIR / "manifest"
     if manifest_dir.is_dir():
         for src in sorted(manifest_dir.glob("manifest_Batch_*.parquet")):
@@ -203,23 +228,23 @@ def _remap_to_pipeline_layout() -> None:
             full = _BATCH_NUM_TO_FULL_ID.get(num)
             if full is None:
                 logger.warning(
-                    "  [manifest] no BIOREP_PAIRS entry for Batch_%s — leaving at %s", num, src
+                    "  [manifest] no BIOREP_PAIRS entry for Batch_%s -- leaving at %s", num, src
                 )
                 continue
             dst = INTERIM_DIR / "crop_manifest" / full / "manifest.parquet"
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(src), str(dst))
-            logger.info("  [manifest] %s → %s", src.relative_to(DATA_DIR), dst.relative_to(DATA_DIR))
+            logger.info("  [manifest] %s -> %s", src.relative_to(DATA_DIR), dst.relative_to(DATA_DIR))
         _rmdir_if_empty_recursive(manifest_dir)
 
-    # single_cell_crops/{batch}/shard-*.tar.gz → extract into interim/single_cell_crops/{batch}/
+    # single_cell_crops/{batch}/shard-*.tar.gz -> extract into interim/single_cell_crops/{batch}/
     crops_root = DATA_DIR / "single_cell_crops"
     if crops_root.is_dir():
         for src in sorted(crops_root.rglob("shard-*.tar.gz")):
             batch = src.parent.name
             dst_dir = INTERIM_DIR / "single_cell_crops" / batch
             dst_dir.mkdir(parents=True, exist_ok=True)
-            logger.info("  [crops] extracting %s → %s", src.relative_to(DATA_DIR), dst_dir.relative_to(DATA_DIR))
+            logger.info("  [crops] extracting %s -> %s", src.relative_to(DATA_DIR), dst_dir.relative_to(DATA_DIR))
             with tarfile.open(src, "r:gz") as tar:
                 tar.extractall(dst_dir, filter="data")
             src.unlink()
@@ -252,18 +277,16 @@ def download_sample(hf_repo: str, force: bool = False, *, revision: str | None =
     """Download the small browseable sample subset (~1.2 GB) into ``data/sample/``.
 
     The HF repo ships a ``sample/`` directory with one tarball per
-    (batch, allele) — a curated handful of alleles for two batches —
-    plus ``manifest_sample.parquet``. Each tarball is extracted in place
-    so the result is browseable as
-    ``data/sample/{batch}/{allele}/{dna,gfp,agp,mito}.npy +
-    metadata.parquet``. Independent of the main bundle layout — does not
-    populate ``data/interim/`` or interfere with downstream pipeline
-    consumers.
+    (batch, allele) plus ``manifest_sample.parquet``. Each tarball is extracted
+    in place so the result is browseable as
+    ``data/sample/{batch}/{allele}/{dna,gfp,agp,mito}.npy + metadata.parquet``.
+    Independent of the main bundle layout: does not populate ``data/interim/``
+    or interfere with downstream pipeline consumers.
     """
     from huggingface_hub import snapshot_download
 
     revision = _resolve_revision(hf_repo, revision)
-    logger.info("Downloading sample subset from %s at %s into %s ...", hf_repo, revision, DATA_DIR)
+    logger.info("Downloading sample subset from %s at %s into %s ...", hf_repo, revision or "main", DATA_DIR)
     snapshot_download(
         repo_id=hf_repo,
         repo_type="dataset",
@@ -275,7 +298,7 @@ def download_sample(hf_repo: str, force: bool = False, *, revision: str | None =
 
     sample_dir = DATA_DIR / "sample"
     if not sample_dir.is_dir():
-        logger.warning("No sample/ directory after download — repo may not ship one.")
+        logger.warning("No sample/ directory after download -- repo may not ship one.")
         _cleanup_hf_root_noise()
         return
 
@@ -300,7 +323,7 @@ def download_dataset_bundle(
     include_crops: bool = True,
     force: bool = False,
 ) -> None:
-    """Mirror the HF dataset repo into ``data/`` and remap to pipeline layout.
+    """Mirror the HF dataset repo into ``data/`` and remap Level 3 inputs.
 
     See module docstring for details.
     """
@@ -312,7 +335,7 @@ def download_dataset_bundle(
     is_subset = allow_patterns is not None
     logger.info(
         "Snapshotting HF repo %s at %s into %s (mode=%s, crops=%s)",
-        hf_repo, revision, DATA_DIR,
+        hf_repo, revision or "main", DATA_DIR,
         "subset" if is_subset else "full",
         "yes" if include_crops else "no",
     )
@@ -329,7 +352,7 @@ def download_dataset_bundle(
         allow_patterns=allow_patterns,
     )
 
-    logger.info("Remapping HF layout → pipeline layout under %s ...", DATA_DIR)
+    logger.info("Remapping HF layout -> pipeline layout under %s ...", DATA_DIR)
     _remap_to_pipeline_layout()
 
 
@@ -353,20 +376,20 @@ def main() -> int:
         default=DEFAULT_HF_REPO,
         help=(
             "Hugging Face dataset repo id (default: env var "
-            "PROT_LOC_BENCHMARK_HF_REPO or the repo baked into this script)."
+            f"PROT_LOC_BENCHMARK_HF_REPO or {HF_REPO})."
         ),
     )
     parser.add_argument(
         "--revision",
-        help=f"Full commit SHA (default for {HF_REPO}: {DEFAULT_HF_REVISION}); required for alternate repos.",
+        default=None,
+        help="Git branch, tag, or commit SHA on Hugging Face (default: latest main).",
     )
     parser.add_argument(
         "--rep", "--representation", action="append", default=None,
         help=(
-            "Restrict download to one or more representations "
-            "(e.g. morphem, cytoself, cellprofiler). 'vit' also downloads "
-            "public 'morphem'; both are admitted under interim/vit/. "
-            "Comma-separated or repeat the flag. Default: all reps."
+            "Restrict feature download to one or more representations or settings "
+            "(e.g. morphem, cytoself, cellprofiler, sc-ft-vit). "
+            "Comma-separated or repeat the flag. Default: all features."
         ),
     )
     parser.add_argument(

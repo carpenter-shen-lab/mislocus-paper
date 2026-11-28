@@ -1,5 +1,5 @@
 {
- "paper": "/tmp/nix-shell-117321-3922739950/claude-1002/-analysis-projects-mislocus-rebuttal-work-MisLocus-rebuttal--claude-worktrees-explore-new-analysis/6ad9c863-8d0d-4ed9-bf65-4a42cc7dd758/scratchpad/live-67dfecc/",
+ "paper": "MisLocus arXiv preprint (submitted-nov-18)",
  "generated_by": "scripts/paper_build/build_manifest.py",
  "assets": [
   {
@@ -57,7 +57,7 @@
    "tex": "6-4_supp_results.tex",
    "label": "",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-pa-cellprofiler\" (code hashes in figures/rebuttal_v2/manifest.json)",
-   "inputs": "/analysis/mislocus-cleanup/agent-handoff-2026-10-27/workspaces/corrected-rerun/full-feature-rerun-2026-11-10-002/output/attempt-001/scores; runs/issue-28/reports/main",
+   "inputs": "run002/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
    "status": "as built",
    "sha256": "70325e5e671aec0cf7ce7feac4256e52239af7ed6d0292bf87d4f730594af921"
@@ -67,7 +67,7 @@
    "tex": "6-4_supp_results.tex",
    "label": "",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-pa-subcell_portable_rbg_mae\" (code hashes in figures/rebuttal_v2/manifest.json)",
-   "inputs": "/analysis/mislocus-cleanup/agent-handoff-2026-10-27/workspaces/corrected-rerun/full-feature-rerun-2026-11-10-002/output/attempt-001/scores; runs/issue-28/reports/main",
+   "inputs": "run002/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
    "status": "as built",
    "sha256": "a3fd28ceb13e0382518012066d60793a66eacd51bcb8da474609f746dc799c95"
@@ -147,7 +147,7 @@
    "tex": "6-4_supp_results.tex",
    "label": "tab:hpa_numbers",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"supp-hpa\" (code hashes in figures/rebuttal_v2/manifest.json)",
-   "inputs": "/analysis/mislocus-cleanup/agent-handoff-2026-10-27/workspaces/corrected-rerun/full-feature-rerun-2026-11-10-002/output/attempt-001/scores; runs/issue-4/plan3/scoring/plan3-bg-attempt-005/scores; runs/issue-4/scoring/plan1-attempt-006/scores; runs/issue-9/scoring/baselines-attempt-001/scores ...",
+   "inputs": "run002/scores; runs/issue-4/plan3/scoring/plan3-bg-attempt-005/scores; runs/issue-4/scoring/plan1-attempt-006/scores; runs/issue-9/scoring/baselines-attempt-001/scores ...",
    "post_build": "\"Intensity context\" rename (scripts/paper_build/wording_patches.py); #33 rows SC ft 3ch/ViT, SC ft 2ch/ViT and #37 rows SC ft 3ch/MAE, SC ft 2ch/MAE added and cross-setting BH q/ranks recomputed (scripts/paper_build/extend_channel_grid.py)",
    "status": "patched after build",
    "sha256": "b2827141fffc522c5e025b42c35f408e89f22419fe28166daf38941b384666ee"
