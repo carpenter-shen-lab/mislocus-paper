@@ -57,7 +57,7 @@ pooch = ">=1.9.0,<2"
 
 [tool.pixi.pypi-dependencies]
 prot_loc_benchmark = { path = ".", editable = true }
-mislocus = { path = "../mislocus", editable = true }   # Updated to git URL upon public release of carpenter-shen-lab/mislocus
+mislocus = { git = "https://github.com/carpenter-shen-lab/mislocus.git", tag = "v1.0.0" }
 copairs = ">=0.4"
 huggingface_hub = ">=0.24"
 
