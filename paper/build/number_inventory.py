@@ -64,7 +64,7 @@ def files(P):
 
     def walk(name):
         f = P / (name if name.endswith('.tex') else name + '.tex')
-        if not f.is_file() or f in seen or 'figures/' in name:
+        if not f.is_file() or f in seen or 'figures/' in name or 'tables/' in name:
             return
         seen.append(f)
         raw = f.read_text()

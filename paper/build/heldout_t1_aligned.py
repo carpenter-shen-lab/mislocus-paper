@@ -14,7 +14,7 @@ Usage: heldout_t1_aligned.py PAPER_6-5.tex MAE_BLOCK.tex OUT_DIR  (writes heldou
 """
 import sys as _sys, pathlib as _pl  # legacy roots of the original analysis host, resolved by paper/paths.py
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1]))
-from paths import WORK, RUN002, RC  # noqa: E402,F401
+from paths import WORK, RUN002, RC, FIG  # noqa: E402,F401
 import csv
 import re
 import sys
@@ -133,7 +133,7 @@ def dci(m, lo, hi):
 
 
 paper, mae_block, out = Path(sys.argv[1]).read_text(), Path(sys.argv[2]).read_text(), Path(sys.argv[3])
-tab = paper[paper.index(r'\label{tab:rebuttal_heldout_t1}'):]
+tab = paper[paper.index(r'\label{tab:val_heldout_retraining}'):]
 tab = tab[:tab.index(r'\bottomrule')]
 # The paper's blocks are matched by position (block order and row order as in BLOCKS); the paper may relabel rows and
 # block titles (def47d9: "SC ft/ViT", "SC frozen 3ch/ViT", ...), and its labels are kept in the output.
@@ -228,7 +228,7 @@ assert not missing, ('models without PA/Expert values in the paper', missing)
 lines, rows, changes = [], [], []
 # Table 1 (all settings) XGBoost score cells (gene-macro mean [gene-bootstrap CI]) of the paper being read
 T1ALL, t1_checked = {}, []
-for _l in (Path(sys.argv[1]).parent / 'figures/rebuttal_v2/table1-profile-all.tex').read_text().split('\n'):
+for _l in (FIG / 'table1-profile-all.tex').read_text().split('\n'):
     _c = [x.strip() for x in _l.rstrip().rstrip('\\').rstrip().split(' & ')]
     if len(_c) == 9 and not _l.startswith(('Setting', ' &', '\\')):
         T1ALL[_c[0].replace('\\&', '&')] = _c[3]
@@ -279,3 +279,5 @@ with open(out / 'heldout-t1-aligned-changes.csv', 'w', newline='') as fh:
     w.writerow(['block', 'row', 'column', 'old', 'new'])
     w.writerows(changes)
 print(len(rows), 'rows,', len(changes), 'CI cells changed, point estimates unchanged; all-genes CIs equal Table 1 for', len(t1_checked), 'released/frozen models:', ', '.join(t1_checked))
+if changes:
+    raise SystemExit(f'{len(changes)} CI cells changed in tab:val_heldout_retraining: {changes}')

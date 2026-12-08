@@ -28,7 +28,7 @@ The expert labels are derived from Lacoste et al. (2024) Table S1, which is copy
 
 | Level | From | Command | Time | Checked against |
 |---|---|---|---|---|
-| 1 | released scores and reports (`$MISLOCUS_DATA/results`) | `make paper` (`pixi run paper`) | ~25 min, CPU | `paper/MANIFEST.json`: all 37 assets byte for byte (`build/verification.md`). Then `make numbers` checks every number quoted in the paper (`build/KEY_NUMBERS.md`). |
+| 1 | released scores and reports (`$MISLOCUS_DATA/results`) | `make paper` (`pixi run paper`) | ~15 min, CPU | `paper/MANIFEST.json`: all 28 manifest entries (25 manuscript assets + 3 verification intermediates) byte-for-byte (`build/verification.md`), and inline manuscript table checks. Then `make numbers` checks every number quoted in the paper (`build/KEY_NUMBERS.md`). |
 | 2 | released features (`$MISLOCUS_DATA/features`) | `pixi run -e gpu score --setting <setting> --task xgb --backend gpu --compare` and `--task pa` (`pipeline/score.py`, via `mislocus`). Reports: `pipeline/reports/` | minutes per setting and batch (XGBoost on GPU) | the released scores: same classifiers, AUROCs, and hit calls, exact with the pinned versions |
 | 3 | single-cell crops (`$MISLOCUS_DATA/single_cell_crops`) | `pipeline/01_prepare_cell_crops.py`, `pipeline/06_preprocess_profiles.py`, training and extraction `pipeline/07*`, `pipeline/08*` with `configs/` | days, GPU | the released features (`$MISLOCUS_DATA/features`) and public CZI SubCell pretrained weights |
 
@@ -38,7 +38,7 @@ Level 1 runs only on what `$MISLOCUS_DATA` holds. It was verified in a sandbox w
 
 | Folder | Content |
 |---|---|
-| `paper/` | `make_paper.py` (level 1), the table and figure builders (`build/`, `items/`), `paths.py` (resolves legacy paths onto `$MISLOCUS_DATA` and `$MISLOCUS_BUILD`), `static/` (12 static assets), `MANIFEST.json`, `ASSETS.md` (every asset and its builder), `reference/` (reference tables read by the number check) |
+| `paper/` | `make_paper.py` (level 1), the table and figure builders (`build/`, `items/`), `paths.py` (resolves legacy paths onto `$MISLOCUS_DATA` and `$MISLOCUS_BUILD`), `static/` (3 static assets), `MANIFEST.json`, `ASSETS.md` (every asset and its builder), `reference/` (reference tables read by the number check) |
 | `pipeline/` | download, crops, preprocessing, Cytoself and SubCell training and extraction, scoring (`score.py`, `21_evaluate_features.py`), reports (`reports/`: hit-rate, clinical, gene-balanced, and label-metric tables) |
 | `analyses/` | one folder per paper section: `heldout_genes`, `channel_grid`, `channel_ablations`, `intensity_matching`, `context_only`, `fixed_scale`, `baselines`, `hit_rule`, `topk`, `hpa`, `channel_attribution`, `paired_cells`, `ranking` |
 | `configs/` | `settings.yaml` (the settings registry), analysis protocol, training and extraction configs (paths parameterized with `${MISLOCUS_DATA}`, `${MISLOCUS_WORK}`, `${MISLOCUS_CROPS}`, `${SUBCELL_WEIGHTS}`) |

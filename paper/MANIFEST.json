@@ -1,9 +1,19 @@
 {
- "paper": "MisLocus arXiv preprint (submitted-nov-18)",
+ "paper": "MisLocus arXiv preprint",
  "generated_by": "scripts/paper_build/build_manifest.py",
  "assets": [
   {
-   "file": "figures/supplement_figures/platemap_B13A7A8P1_R1.png",
+   "file": "figures/main/fig1_mislocus_overview.png",
+   "tex": "sections/fig1_overview.tex",
+   "label": "fig:overview",
+   "generator": "hand-made in the paper session: overview figure, revised by co-author (4bf633b, 2026-11-18); not generated",
+   "inputs": "-",
+   "post_build": "",
+   "status": "",
+   "sha256": "7fb29c2275df451aa5c0230e129ab69c661d40cc2a53b7773de92847ed0216e1"
+  },
+  {
+   "file": "figures/appendix/fig3_platemap_B13A7A8P1_R1.png",
    "tex": "6-1_dataset_preprocessing.tex",
    "label": "fig:plate_layout",
    "generator": "submitted version (preprint 485e2a4), unchanged",
@@ -13,29 +23,31 @@
    "sha256": "8f59d4ff755461eeb522c44102151992551898493c331b4d32da2bbb6125716d"
   },
   {
-   "file": "figures/rebuttal_v2/hits-screening.tex",
-   "tex": "6-4_supp_results.tex",
-   "label": "app:rebuttal:v1v2",
-   "generator": "scripts/paper_build/hits_tables.py (cells of table1a.tex and supp-gene-balanced.tex)",
-   "inputs": "as table1a and supp-gene-balanced: runs/issue-28/reports/main + #33/#37 all-genes reports; all available variants (980 XGB, 993 PA)",
+   "file": "figures/appendix/fig10_blinded_scoring_examples.pdf",
+   "tex": "6-5_validation_robustness.tex",
+   "label": "fig:val_blinded_examples",
+   "generator": "scripts/paper_build/generators/make_supp_figure_heldout.py",
+   "inputs": "three-rater page images runs/issue-34-manual/colleague/page/img and results-3raters/three-rater-answers.csv (162 held-out-gene variants + 12 control pairs; majority of three)",
    "post_build": "",
    "status": "",
-   "sha256": "ac687d20754a93366a30fe768f00d2e663d7c8498847b3cbb1c007b52c2455d5"
+   "sha256": "50552744e237d4504fc5d19c7ccf62e833c8e0caec136d9fb92072659ece9103"
   },
   {
-   "file": "figures/rebuttal_v2/supp-submitted-revised.tex",
-   "tex": "6-4_supp_results.tex",
-   "label": "tab:rebuttal_v1_v2",
-   "generator": "scripts/paper_build/generators/build_table_38.py (rows from runs/issue-38/submitted-vs-revised.csv, computed by scripts/paper_build/generators/compare_rules_38.py), #33/#37 rows by scripts/paper_build/extend_channel_grid.py, strict rule (from supp-strict, integer hit rates) and Kept % by scripts/paper_build/hits_tables.py (rule and cohort notes in the paper caption)",
-   "inputs": "issue-18 revised classifier-metrics, run 002 (validation), issue-28 allele summaries, #33 and #37 classifier records and all-genes reports; Kept % = complete_pair_all / complete_pair_any XGB hits (allele summaries #28, #33, #37); strict on complete pairs (892 XGB, 912 PA)",
+   "file": "figures/main/fig2_hpa_localization.pdf",
+   "build_name": "hpa-main.pdf",
+   "tex": "sections/fig2_hpa_localization.tex",
+   "label": "fig:axis3_hpa",
+   "generator": "scripts/paper_build/generators/build_hpa_main.py (imports scripts/rebuttal_l/paper_figures.py, registry.py)",
+   "inputs": "figures/rebuttal_v2/hpa-data.csv + #33 and #37 HPA; the 21 rows of the main tables with an HPA value (2026-11-18), column order, colour limit and CI-panel range from the 19-setting set; data in hpa-main-data.csv",
    "post_build": "",
    "status": "",
-   "sha256": "fb0467ce34a488bcf2c92ba600de1d5ba45cbadda2c41cc973eb6f5dcbbb6aad"
+   "sha256": "0f02b59954da4f502e6d26500acceddfe3101c06504119d2a0eb6b298ff7a019"
   },
   {
-   "file": "figures/rebuttal_v2/controls-xgb-cellprofiler.pdf",
+   "file": "figures/appendix/fig4a_control_null_xgb_cellprofiler.pdf",
+   "build_name": "controls-xgb-cellprofiler.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:auroc_null_dist",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-xgb-cellprofiler\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "runs/issue-18/scoring/v2-attempt-001/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
@@ -43,9 +55,10 @@
    "sha256": "70f441dfbb5217083e24796fa365851a3b14074cb3d343409bbd673a6eea40ba"
   },
   {
-   "file": "figures/rebuttal_v2/controls-xgb-subcell_portable_rbg_mae.pdf",
+   "file": "figures/appendix/fig4b_control_null_xgb_subcell.pdf",
+   "build_name": "controls-xgb-subcell_portable_rbg_mae.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:auroc_null_dist",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-xgb-subcell_portable_rbg_mae\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "runs/issue-18/scoring/v2-attempt-001/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
@@ -53,9 +66,10 @@
    "sha256": "65123d3dea57ac2ee3d1b216f64e831e9fcd012e85b8cb3d26e62ab449242b6f"
   },
   {
-   "file": "figures/rebuttal_v2/controls-pa-cellprofiler.pdf",
+   "file": "figures/appendix/fig4c_control_null_pa_cellprofiler.pdf",
+   "build_name": "controls-pa-cellprofiler.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:auroc_null_dist",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-pa-cellprofiler\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "run002/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
@@ -63,9 +77,10 @@
    "sha256": "70325e5e671aec0cf7ce7feac4256e52239af7ed6d0292bf87d4f730594af921"
   },
   {
-   "file": "figures/rebuttal_v2/controls-pa-subcell_portable_rbg_mae.pdf",
+   "file": "figures/appendix/fig4d_control_null_pa_subcell.pdf",
+   "build_name": "controls-pa-subcell_portable_rbg_mae.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:auroc_null_dist",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"controls-pa-subcell_portable_rbg_mae\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "run002/scores; runs/issue-28/reports/main",
    "post_build": "relabelled 2026-11-18 (control legend, setting-name title for EMBED); data unchanged",
@@ -73,9 +88,10 @@
    "sha256": "a3fd28ceb13e0382518012066d60793a66eacd51bcb8da474609f746dc799c95"
   },
   {
-   "file": "figures/rebuttal_v2/shap-GFP.pdf",
+   "file": "figures/appendix/fig5a_shap_cellprofiler_gfp.pdf",
+   "build_name": "shap-GFP.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:null_classifier_shap",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"shap-GFP\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "runs/issue-28/shap-v2",
    "post_build": "retitled \"Top 10 CellProfiler features, GFP\" and feature names enlarged 2026-11-18; data unchanged",
@@ -83,9 +99,10 @@
    "sha256": "7443fa404304fe7831b8378a6141dff2396ceabbb80e933d9e2fc742d87aafea"
   },
   {
-   "file": "figures/rebuttal_v2/shap-ALL.pdf",
+   "file": "figures/appendix/fig5b_shap_cellprofiler_all.pdf",
+   "build_name": "shap-ALL.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:null_classifier_shap",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"shap-ALL\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "runs/issue-28/shap-v2",
    "post_build": "retitled \"Top 10 CellProfiler features, ALL\" and feature names enlarged 2026-11-18; data unchanged",
@@ -93,9 +110,10 @@
    "sha256": "d069ba286574361420023c017182c708c826a9d94d77325f2925e6880f2decc5"
   },
   {
-   "file": "figures/rebuttal_v2/correlation-xgb.pdf",
+   "file": "figures/appendix/fig6a_score_correlation_xgb.pdf",
+   "build_name": "correlation-xgb.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "fig:null_classifier_shap",
+   "label": "fig:correlation_heatmap_appendix",
    "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
    "inputs": "runs/issue-28/reports/main + #33/#37 all-genes reports (fine-tuned 3ch/2ch ViT and MAE); clinical: BH over all settings",
    "post_build": "",
@@ -103,7 +121,8 @@
    "sha256": "204cb8bdda7c1405eddb64f76857cb246a2154e1e7662ff3e0c275805e811635"
   },
   {
-   "file": "figures/rebuttal_v2/correlation-pa.pdf",
+   "file": "figures/appendix/fig6b_score_correlation_pa.pdf",
+   "build_name": "correlation-pa.pdf",
    "tex": "6-4_supp_results.tex",
    "label": "fig:correlation_heatmap_appendix",
    "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
@@ -113,9 +132,10 @@
    "sha256": "cd232438df86d0caecc5976d4e9cc08f29c93f4d2721825084c256389498ff91"
   },
   {
-   "file": "figures/rebuttal_v2/topk-nested.pdf",
+   "file": "figures/appendix/fig7_topk_retrieval.pdf",
+   "build_name": "topk-nested.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "",
+   "label": "fig:supp_axis5_topk",
    "generator": "scripts/paper_build/generators/plot_topk_floored.py (2026-11-18: shared legend below the panels, third column \"SC ft/ViT\")",
    "inputs": "runs/issue-7/topk/out/topk-summary.csv (scripts/paper_build/generators/topk_summary.py, floored columns)",
    "post_build": "",
@@ -123,9 +143,87 @@
    "sha256": "3930d1a1b3357a9a756c724c49dc93c8d0618e1f873761b298ce6dbb5ca427a7"
   },
   {
-   "file": "figures/rebuttal_v2/table2auc-xgb-all.tex",
+   "file": "figures/appendix/fig8a_clinvar_scores_xgb.pdf",
+   "build_name": "clinical-xgb.pdf",
    "tex": "6-4_supp_results.tex",
-   "label": "fig:supp_axis5_topk",
+   "label": "fig:pb_split",
+   "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
+   "inputs": "runs/issue-28/reports/main + #33/#37 all-genes reports (fine-tuned 3ch/2ch ViT and MAE); clinical: BH over all settings",
+   "post_build": "",
+   "status": "",
+   "sha256": "d2b6092b12031da11723c9bceb2d8ad3d1ddb92954c84ebe7cad3649993f9da8"
+  },
+  {
+   "file": "figures/appendix/fig8b_clinvar_scores_pa.pdf",
+   "build_name": "clinical-pa.pdf",
+   "tex": "6-4_supp_results.tex",
+   "label": "fig:pb_split",
+   "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
+   "inputs": "runs/issue-28/reports/main + #33/#37 all-genes reports (fine-tuned 3ch/2ch ViT and MAE); clinical: BH over all settings",
+   "post_build": "",
+   "status": "",
+   "sha256": "31879e39a9d13cd47a6daf36290dceb4958b74627bafe1f5beb3b56075a322c7"
+  },
+  {
+   "file": "figures/appendix/fig9_expert_paired_cells.pdf",
+   "build_name": "paired-cells.pdf",
+   "tex": "6-5_validation_robustness.tex",
+   "label": "fig:val_paired_cells",
+   "generator": "scripts/paper_build/generators/paired_cells_paper.sh (scripts/33_paired_cell_panels.py --all-labelled --paper --paper-display shared percell --percell-floor-factor 2.5; 2026-11-18 paper layout, per-cell display = asset; staged in runs/issue-39/paired-cells-percell-final)",
+   "inputs": "runs/issue-18/reports/v2-001/report-xgb (SC ft/ViT Sidak calls), released 128x128 crops, labels-frozen-2026-11-10-v2; same cells as runs/issue-20/v2-final-001 (displayed-cells.csv byte-identical): 9 L0_author positives, every retained batch, 6 random T4 test cells per side and batch, seed 20; display: each crop its own 1-99.5% window, crops with 99.5th percentile below 2.5 x the allele background (1st percentile of the shared per-allele window) keep the shared window (6 of 216)",
+   "post_build": "",
+   "status": "",
+   "sha256": "d9860c8f339c03f42b5377abb9fa7663045c116fa46de31b15130f973bd23767"
+  },
+  {
+   "file": "tables/tab1_detection_profile_main.tex",
+   "build_name": "table1-profile-main.tex",
+   "tex": "sections/tab1_detection_profile.tex",
+   "label": "tab:xgb_hit_rates_t4_gfp",
+   "generator": "scripts/paper_build/generators/build_main_tables.py (+ scripts/paper_build/generators/build_table1_profile.py; layout: scripts/paper_build/layout_tables.py removes HPA and ClinVar)",
+   "inputs": "figures/rebuttal_v2/table1.csv (floored PA), supp-lacoste.csv, supp-hpa.csv, #33 and #37 comparison tables (standard.csv); main-text selection of 23 rows: all paper settings except the well-level cell count (MAIN_DROP in build_main_tables.py; DINOv3 ViT-B is out of every table via registry.EXCLUDED_SETTINGS since 2026-11-18, 2026-11-18); Prec. columns (expert-call hit precision) from supp-lacoste-all.tex (layout_tables.py); all settings in table1-profile-all",
+   "post_build": "",
+   "status": "",
+   "sha256": "a36c6d426983adce8627c2b22859ad683c720afc87960feaf516b2186adbb8b5"
+  },
+  {
+   "file": "tables/tab2_clinical_predictors_xgb_main.tex",
+   "build_name": "table2auc-xgb-main.tex",
+   "tex": "sections/tab2_clinical_predictors.tex",
+   "label": "tab:predictors",
+   "generator": "scripts/paper_build/generators/build_main_tables.py (+ ClinVar column: scripts/paper_build/layout_tables.py, runs/issue-39/clinical-allvariants/within.csv, BH over all settings)",
+   "inputs": "runs/issue-28/reports/main/gene-balanced/clinical-within-gene.csv + #33 and #37 all-genes gene-balanced (stratified AUROC vs predictor labels); BH across all settings; main-text selection of 23 rows (MAIN_DROP in build_main_tables.py, 2026-11-18), all settings in table2auc-xgb-all",
+   "post_build": "",
+   "status": "",
+   "sha256": "7ff1920bc47d997d7b849befc3924dd3e7ab7909a03b4f673f4214cb30b7f3d0"
+  },
+  {
+   "file": "tables/app_tab5_hits_and_scores_all.tex",
+   "build_name": "hits-screening.tex",
+   "tex": "6-4_supp_results.tex",
+   "label": "tab:supp_hits_detail",
+   "generator": "scripts/paper_build/hits_tables.py (cells of table1a.tex and supp-gene-balanced.tex)",
+   "inputs": "as table1a and supp-gene-balanced: runs/issue-28/reports/main + #33/#37 all-genes reports; all available variants (980 XGB, 993 PA)",
+   "post_build": "",
+   "status": "",
+   "sha256": "ac687d20754a93366a30fe768f00d2e663d7c8498847b3cbb1c007b52c2455d5"
+  },
+  {
+   "file": "tables/app_tab6_hit_rule_sensitivity.tex",
+   "build_name": "supp-submitted-revised.tex",
+   "tex": "6-4_supp_results.tex",
+   "label": "tab:supp_hit_rules",
+   "generator": "scripts/paper_build/generators/build_table_38.py (rows from runs/issue-38/submitted-vs-revised.csv, computed by scripts/paper_build/generators/compare_rules_38.py), #33/#37 rows by scripts/paper_build/extend_channel_grid.py, strict rule (from supp-strict, integer hit rates) and Kept % by scripts/paper_build/hits_tables.py (rule and cohort notes in the paper caption)",
+   "inputs": "issue-18 revised classifier-metrics, run 002 (validation), issue-28 allele summaries, #33 and #37 classifier records and all-genes reports; Kept % = complete_pair_all / complete_pair_any XGB hits (allele summaries #28, #33, #37); strict on complete pairs (892 XGB, 912 PA)",
+   "post_build": "",
+   "status": "",
+   "sha256": "fb0467ce34a488bcf2c92ba600de1d5ba45cbadda2c41cc973eb6f5dcbbb6aad"
+  },
+  {
+   "file": "tables/app_tab7a_clinical_predictors_xgb_all.tex",
+   "build_name": "table2auc-xgb-all.tex",
+   "tex": "6-4_supp_results.tex",
+   "label": "tab:predictors_pa",
    "generator": "scripts/paper_build/generators/build_main_tables.py",
    "inputs": "as table2auc-xgb-main (all settings)",
    "post_build": "",
@@ -133,9 +231,10 @@
    "sha256": "2a93938f2e15f604a09223173c367f5a1a7dfbf7795f4b68cada5c8bb982b45e"
   },
   {
-   "file": "figures/rebuttal_v2/table2auc-pa-all.tex",
+   "file": "tables/app_tab7b_clinical_predictors_pa_all.tex",
+   "build_name": "table2auc-pa-all.tex",
    "tex": "6-4_supp_results.tex",
-   "label": "fig:supp_axis5_topk",
+   "label": "tab:predictors_pa",
    "generator": "scripts/paper_build/generators/build_main_tables.py",
    "inputs": "as table2auc-xgb-main, PA scores",
    "post_build": "",
@@ -143,7 +242,8 @@
    "sha256": "9675b1a2d779e8a66c3cc067e193cdd7f35609c9431d7e9110fab71a38c62524"
   },
   {
-   "file": "figures/rebuttal_v2/supp-hpa.tex",
+   "file": "tables/app_tab8_hpa_localization_all.tex",
+   "build_name": "supp-hpa.tex",
    "tex": "6-4_supp_results.tex",
    "label": "tab:hpa_numbers",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"supp-hpa\" (code hashes in figures/rebuttal_v2/manifest.json)",
@@ -153,19 +253,10 @@
    "sha256": "b2827141fffc522c5e025b42c35f408e89f22419fe28166daf38941b384666ee"
   },
   {
-   "file": "figures/rebuttal_v2/paired-cells.pdf",
-   "tex": "6-5_rebuttal_appendix.tex",
-   "label": "",
-   "generator": "scripts/paper_build/generators/paired_cells_paper.sh (scripts/33_paired_cell_panels.py --all-labelled --paper --paper-display shared percell --percell-floor-factor 2.5; 2026-11-18 paper layout, per-cell display = asset; staged in runs/issue-39/paired-cells-percell-final)",
-   "inputs": "runs/issue-18/reports/v2-001/report-xgb (SC ft/ViT Sidak calls), released 128x128 crops, labels-frozen-2026-11-10-v2; same cells as runs/issue-20/v2-final-001 (displayed-cells.csv byte-identical): 9 L0_author positives, every retained batch, 6 random T4 test cells per side and batch, seed 20; display: each crop its own 1-99.5% window, crops with 99.5th percentile below 2.5 x the allele background (1st percentile of the shared per-allele window) keep the shared window (6 of 216)",
-   "post_build": "",
-   "status": "",
-   "sha256": "d9860c8f339c03f42b5377abb9fa7663045c116fa46de31b15130f973bd23767"
-  },
-  {
-   "file": "figures/rebuttal_v2/supp-track3.tex",
-   "tex": "6-5_rebuttal_appendix.tex",
-   "label": "tab:rebuttal_track3",
+   "file": "tables/app_tab12_intensity_controls.tex",
+   "build_name": "supp-track3.tex",
+   "tex": "6-5_validation_robustness.tex",
+   "label": "tab:val_intensity_controls",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"supp-track3\" (code hashes in figures/rebuttal_v2/manifest.json)",
    "inputs": "runs/issue-28/reports/t3-4ch; runs/issue-28/reports/t3-4ch/comparison; runs/issue-28/reports/t3-4ch/gene-balanced; runs/issue-28/reports/t3-4ch/label-metrics ...",
    "post_build": "PA mAP_gm floored: scripts/paper_build/generators/clip_pa_track3.py, header \"XGBoost\" (scripts/rebuttal_l/build_paper_items.py); within-gene ClinVar column and feature-removal rows on the 980/993 standard set (PA floored): scripts/paper_build/track3_rows.py",
@@ -173,19 +264,10 @@
    "sha256": "bb99bb17adb9d2a71d7343c7e46b6b52542523e304dc04bd07b6ac9b79fcc535"
   },
   {
-   "file": "figures/rebuttal_v2/manual-scoring-examples.pdf",
-   "tex": "6-5_rebuttal_appendix.tex",
-   "label": "fig:rebuttal_manual_examples",
-   "generator": "scripts/paper_build/generators/make_supp_figure_heldout.py",
-   "inputs": "three-rater page images runs/issue-34-manual/colleague/page/img and results-3raters/three-rater-answers.csv (162 held-out-gene variants + 12 control pairs; majority of three)",
-   "post_build": "",
-   "status": "",
-   "sha256": "50552744e237d4504fc5d19c7ccf62e833c8e0caec136d9fb92072659ece9103"
-  },
-  {
-   "file": "figures/rebuttal_v2/heldout-profile.tex",
-   "tex": "6-5_rebuttal_appendix.tex",
-   "label": "tab:rebuttal_heldout_profile_xgb",
+   "file": "tables/app_tab15_heldout_genes_profile.tex",
+   "build_name": "heldout-profile.tex",
+   "tex": "6-5_validation_robustness.tex",
+   "label": "tab:val_heldout_profile",
    "generator": "scripts/paper_build/generators/heldout_profile.py, LABELS=majority3",
    "inputs": "issue-28 allele summaries, issue-3, #33 and #37 retrained wide tables, #33/#37 all-genes reports, #34 three-rater answers (majority of three), Lacoste L0, ClinVar; XGBoost block and PA Score / Blinded AUROC / Hits in one table",
    "post_build": "",
@@ -193,159 +275,10 @@
    "sha256": "5362d9e515fa23ffb5a25a8f93c92d155178cc5b90c7f891f8aa6ea8c1dad247"
   },
   {
-   "file": "figures/main_figures/Figure1_MisLocus_NeurIPS.png",
-   "tex": "sections/figure1.tex",
-   "label": "",
-   "generator": "hand-made in the paper session: overview figure, revised by co-author (4bf633b, 2026-11-18); not generated",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "7fb29c2275df451aa5c0230e129ab69c661d40cc2a53b7773de92847ed0216e1"
-  },
-  {
-   "file": "figures/paper_figures/axis1_xgb/figure_t4_gfp_only.png",
-   "tex": "sections/figure2.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "02d6e89ff29187b784c2b19c48e872b340ed46dbbbebfed156c80f5b52fd4ef4"
-  },
-  {
-   "file": "figures/paper_figures/axis1_xgb/figure_t4_pb_split_gfp_only.png",
-   "tex": "sections/figure2.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "4066e0aceca37c59389876826a020a4a46f980f4728818f63a859e4291d9f421"
-  },
-  {
-   "file": "figures/paper_figures/axis2_pa/figure_t4_gfp_only.png",
-   "tex": "sections/figure3.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "a55855b03c9c029e5ad39f101274fbb0d650c4c7001243de1fbcc2a0933174c7"
-  },
-  {
-   "file": "figures/paper_figures/axis2_pa/figure_t4_pb_split_gfp_only.png",
-   "tex": "sections/figure3.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "031fae7a8ffd74a9dad5766553c218e79dacd76053895231d0ce4ff739dfb049"
-  },
-  {
-   "file": "figures/rebuttal_v2/hpa-main.pdf",
-   "tex": "sections/figure4.tex",
-   "label": "fig:axis3_hpa",
-   "generator": "scripts/paper_build/generators/build_hpa_main.py (imports scripts/rebuttal_l/paper_figures.py, registry.py)",
-   "inputs": "figures/rebuttal_v2/hpa-data.csv + #33 and #37 HPA; the 21 rows of the main tables with an HPA value (2026-11-18), column order, colour limit and CI-panel range from the 19-setting set; data in hpa-main-data.csv",
-   "post_build": "",
-   "status": "",
-   "sha256": "0f02b59954da4f502e6d26500acceddfe3101c06504119d2a0eb6b298ff7a019"
-  },
-  {
-   "file": "figures/paper_figures/axis4_predictors/pa_coarse/figure_t4_gfp_only.png",
-   "tex": "sections/figure5.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "f7a4a501a1a6b0db001ee05233d5adbfc8af1e3195060f3671aff49d6cc12e44"
-  },
-  {
-   "file": "figures/paper_figures/axis4_predictors/xgb_coarse/figure_t4_gfp_only.png",
-   "tex": "sections/figure5.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "66153280e853e2561175650788bf27a227b3e671a63939e332e1d357260303f7"
-  },
-  {
-   "file": "figures/paper_figures/axis6_hitcall/xgb_coarse/figure_full_gfp_only_fisher_greater.png",
-   "tex": "sections/figure_hitcall.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "35f7895a638ddd5e3b3c4af975f4b892f5a84a4d4f1c2c0909d94c2734bb1b54"
-  },
-  {
-   "file": "figures/paper_figures/axis6_hitcall/pa_coarse/figure_full_gfp_only_fisher_greater.png",
-   "tex": "sections/figure_hitcall.tex",
-   "label": "",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "230199a926fe2ac66fb1b6558ebd4427d53d9057130cfcb61c66a218f4656a34"
-  },
-  {
-   "file": "figures/rebuttal_v2/clinical-xgb.pdf",
-   "tex": "sections/figure_pb_split.tex",
-   "label": "",
-   "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
-   "inputs": "runs/issue-28/reports/main + #33/#37 all-genes reports (fine-tuned 3ch/2ch ViT and MAE); clinical: BH over all settings",
-   "post_build": "",
-   "status": "",
-   "sha256": "d2b6092b12031da11723c9bceb2d8ad3d1ddb92954c84ebe7cad3649993f9da8"
-  },
-  {
-   "file": "figures/rebuttal_v2/clinical-pa.pdf",
-   "tex": "sections/figure_pb_split.tex",
-   "label": "fig:pb_split",
-   "generator": "scripts/paper_build/generators/build_allsettings_figures.py (code path of scripts/rebuttal_l/build_paper_items.py items correlation/clinical)",
-   "inputs": "runs/issue-28/reports/main + #33/#37 all-genes reports (fine-tuned 3ch/2ch ViT and MAE); clinical: BH over all settings",
-   "post_build": "",
-   "status": "",
-   "sha256": "31879e39a9d13cd47a6daf36290dceb4958b74627bafe1f5beb3b56075a322c7"
-  },
-  {
-   "file": "figures/rebuttal_v2/table2auc-xgb-main.tex",
-   "tex": "sections/table_predictors.tex",
-   "label": "tab:predictors",
-   "generator": "scripts/paper_build/generators/build_main_tables.py (+ ClinVar column: scripts/paper_build/layout_tables.py, runs/issue-39/clinical-allvariants/within.csv, BH over all settings)",
-   "inputs": "runs/issue-28/reports/main/gene-balanced/clinical-within-gene.csv + #33 and #37 all-genes gene-balanced (stratified AUROC vs predictor labels); BH across all settings; main-text selection of 23 rows (MAIN_DROP in build_main_tables.py, 2026-11-18), all settings in table2auc-xgb-all",
-   "post_build": "",
-   "status": "",
-   "sha256": "7ff1920bc47d997d7b849befc3924dd3e7ab7909a03b4f673f4214cb30b7f3d0"
-  },
-  {
-   "file": "figures/rebuttal_v2/table1-profile-main.tex",
-   "tex": "sections/table_xbt_hit_rate.tex",
-   "label": "tab:xgb_hit_rates_t4_gfp",
-   "generator": "scripts/paper_build/generators/build_main_tables.py (+ scripts/paper_build/generators/build_table1_profile.py; layout: scripts/paper_build/layout_tables.py removes HPA and ClinVar)",
-   "inputs": "figures/rebuttal_v2/table1.csv (floored PA), supp-lacoste.csv, supp-hpa.csv, #33 and #37 comparison tables (standard.csv); main-text selection of 23 rows: all paper settings except the well-level cell count (MAIN_DROP in build_main_tables.py; DINOv3 ViT-B is out of every table via registry.EXCLUDED_SETTINGS since 2026-11-18, 2026-11-18); Prec. columns (expert-call hit precision) from supp-lacoste-all.tex (layout_tables.py); all settings in table1-profile-all",
-   "post_build": "",
-   "status": "",
-   "sha256": "a36c6d426983adce8627c2b22859ad683c720afc87960feaf516b2186adbb8b5"
-  },
-  {
-   "file": "figures/paper_figures/axis8_combined/combined_xgb_pa_t4_gfp_only.tex",
-   "tex": "sections/table_xgb_hit_rate_ANY.tex",
-   "label": "tab:xgb_hit_rates_t4_gfp_ANY",
-   "generator": "submitted version (preprint 485e2a4), unchanged",
-   "inputs": "-",
-   "post_build": "",
-   "status": "",
-   "sha256": "2ec275abf83ce212813e162bbbe2ae8541891bb0e08dabfab56f090bbdc55d7d"
-  },
-  {
-   "file": "figures/rebuttal_v2/channel-attribution-data.csv",
-   "tex": "6-5_rebuttal_appendix.tex",
-   "label": "app:rebuttal:channels",
+   "file": "intermediates/channel-attribution-data.csv",
+   "build_name": "channel-attribution-data.csv",
+   "tex": "6-5_validation_robustness.tex",
+   "label": "app:validation:hit_anatomy",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"channel-attribution\" (code hashes in figures/rebuttal_v2/manifest.json). data source of the A.5.7 paragraph (protein-channel attribution of hits); the figure channel-attribution.pdf was dropped at 43f9784",
    "inputs": "runs/issue-21/importances/summary-v2; runs/issue-21/v2/main",
    "post_build": "",
@@ -353,8 +286,9 @@
    "sha256": "4934feb9ed7eb057f324fa79e4f923b3a26d47038ef216ee231158fbb20e7f76"
   },
   {
-   "file": "figures/rebuttal_v2/supp-lacoste-all.tex",
-   "tex": "sections/table_xbt_hit_rate.tex",
+   "file": "intermediates/supp-lacoste-all.tex",
+   "build_name": "supp-lacoste-all.tex",
+   "tex": "sections/tab1_detection_profile.tex",
    "label": "tab:xgb_hit_rates_t4_gfp",
    "generator": "scripts/paper_build/generators/build_main_tables.py. data source of the Prec. columns of main Table 1 and of the expert-call counts still quoted; Table 9 (tab:rebuttal_lacoste) was removed from the paper (user decision 2026-11-18)",
    "inputs": "supp-lacoste.csv + #33 and #37 all-genes label metrics",
@@ -363,8 +297,9 @@
    "sha256": "a468906e0037824be7a9d8dad777c2a3b0adf61288f0abd0caa94f3c584363c1"
   },
   {
-   "file": "figures/rebuttal_v2/supp-lacoste.csv",
-   "tex": "sections/table_xbt_hit_rate.tex",
+   "file": "intermediates/supp-lacoste.csv",
+   "build_name": "supp-lacoste.csv",
+   "tex": "sections/tab1_detection_profile.tex",
    "label": "tab:xgb_hit_rates_t4_gfp",
    "generator": "rebuttal/unified (from rebuttal/l-paper-figures@ba9e209) scripts/rebuttal_l/build_paper_items.py, item \"supp-lacoste\" (code hashes in figures/rebuttal_v2/manifest.json). expert-label metrics of the #28 settings behind supp-lacoste-all.tex (Table 9 removed 2026-11-18)",
    "inputs": "runs/issue-28/reports/main/label-metrics",

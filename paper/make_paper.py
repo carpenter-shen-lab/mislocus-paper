@@ -140,8 +140,12 @@ def build_all(build: Path, py: str):
     (out / 'mae-rows').mkdir(parents=True, exist_ok=True)
     run([py, B / 'hpa_retrained.py', out / 'mae-rows/hpa-retrained.csv'], log, e)
     run([py, B / 'mae_inline_rows.py', out / 'mae-rows'], log, e)
-    run([py, B / 'heldout_t1_aligned.py', Path(os.environ['MISLOCUS_PAPER']) / '6-5_rebuttal_appendix.tex',
-         out / 'mae-rows/heldout-t1-mae.tex', out / 'mae-rows'], log, e)
+    paper_dir = Path(os.environ['MISLOCUS_PAPER']) if os.environ.get('MISLOCUS_PAPER') else None
+    if paper_dir is not None:
+        run([py, B / 'heldout_t1_aligned.py', paper_dir / '6-5_validation_robustness.tex',
+             out / 'mae-rows/heldout-t1-mae.tex', out / 'mae-rows'], log, e)
+        run([py, B / 'check_inline_clinical.py', paper_dir / '6-5_validation_robustness.tex',
+             cwg / 'inline-cells.csv'], log, e)
     return FIG
 
 
@@ -149,11 +153,12 @@ PDF_META = re.compile(rb'/(CreationDate|ModDate) \(D:[^)]*\)|/ID \[<[0-9a-fA-F]+
 
 
 def verify(fig: Path, out: Path, manifest: dict) -> list[dict]:
+    paper_dir = Path(os.environ['MISLOCUS_PAPER']) if os.environ.get('MISLOCUS_PAPER') else None
     rows = []
     for a in manifest['assets']:
         f, expected = a['file'], a['sha256']
         static = HERE / 'static' / f
-        new = static if static.is_file() else fig / Path(f).name
+        new = static if static.is_file() else fig / a.get('build_name', Path(f).name)
         dst = out / f
         dst.parent.mkdir(parents=True, exist_ok=True)
         row = dict(file=f, expected=expected[:12], source='static' if static.is_file() else 'built')
@@ -163,7 +168,16 @@ def verify(fig: Path, out: Path, manifest: dict) -> list[dict]:
         got = sha(new)
         row['rebuilt'] = got[:12]
         if got == expected:
-            row['result'] = 'exact' + (' (static, pinned sha256)' if static.is_file() else '')
+            if paper_dir is not None and f.startswith(('figures/', 'tables/')):
+                mp = paper_dir / f
+                if not mp.is_file():
+                    row['result'] = 'MISSING IN MANUSCRIPT'
+                elif sha(mp) != got:
+                    row['result'] = 'DIFF (manuscript copy mismatch)'
+                else:
+                    row['result'] = 'exact' + (' (static, pinned sha256)' if static.is_file() else '') + ' + manuscript match'
+            else:
+                row['result'] = 'exact' + (' (static, pinned sha256)' if static.is_file() else '')
         elif new.suffix == '.pdf' and PDF_META.sub(b'', new.read_bytes()) == PDF_META.sub(b'', (out / '.ref' / f).read_bytes() if (out / '.ref' / f).is_file() else b'x'):
             row['result'] = 'exact modulo PDF date/ID'
         elif new.suffix == '.tex' and STAR in new.read_text():

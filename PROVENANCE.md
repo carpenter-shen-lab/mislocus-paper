@@ -9,4 +9,4 @@ Changes from the internal development tree:
 - Updated Level 1 to read the released majority-of-three blinded labels instead of individual rater answers (producing identical consensus labels), and stored the example figure whose builder requires individual rater answers as a static asset in `paper/static/`.
 - Connected Level 2 scoring to the standalone `mislocus` package (`carpenter-shen-lab/mislocus`), which reproduces the paper's scores directly from the released features.
 
-End-to-end validation against the paper (37/37 byte-exact assets via `make paper`, quoted numbers via `make numbers`, and Level 2 rescoring from features via `pipeline/score.py --compare`) is reproducible from this repository and the public Hugging Face dataset (`carpenter-shen-lab/MisLocus`).
+End-to-end validation against the paper (28/28 byte-exact manifest entries and 25/25 synced manuscript assets via `make paper`, quoted numbers via `make numbers`, and Level 2 rescoring from features via `pipeline/score.py --compare`) is reproducible from this repository and the public Hugging Face dataset (`carpenter-shen-lab/MisLocus`).

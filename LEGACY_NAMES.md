@@ -162,3 +162,38 @@ Moved (old path in `rebuttal/unified` -> path here):
 Removed (see PROVENANCE.md): `Justfile`, `MANIFEST.md`, `REPRODUCE.md`, `configs/rebuttal_g/`, `configs/rebuttal_g/specs/dino_vitb16/`, `configs/rebuttal_m/specs/dino_vitb16/`, `docs/rebuttal/`, `docs/rebuttal/issue-8-gene-balanced/`, `docs/rebuttal/issue-8-gene-balanced/tables/`, `docs/rebuttal/issue-8-gene-balanced/tables/pa/`, `docs/rebuttal/issue-8-gene-balanced/tables/xgb/`, `scripts/09_classify.py`, `scripts/09c_classify_PA.py`, `scripts/10_benchmark_clinvar.py`, `scripts/10b_benchmark_hpa.py`, `scripts/10c_report_hits.py`, `scripts/11_summarize_across_reps.py`, `scripts/23_run_analysis.py`, `scripts/24_pool_hpa.py`, `scripts/25_export_tables.py`, `scripts/28_plot_results.py`, `scripts/archive/`, `scripts/rebuttal_a/`, `scripts/rebuttal_g/`, `tests/test_abundance.py`, `vendor/subcell_v2_release/vendor/subcell_embed/`, `vendor/subcell_v2_release/vendor/subcell_embed/configs/`, `vendor/subcell_v2_release/vendor/subcell_embed/models/`, `vendor/subcell_v2_release/vendor/subcell_embed/models/lightning/`, `vendor/subcell_v2_release/vendor/subcell_embed/models/lightning/callbacks/`, `vendor/subcell_v2_release/vendor/subcell_embed/utils/`, `vendor/subcell_v2_release/vendor/subcellportable/`, `vendor/subcell_v2_release/vendor/subcellportable/models/bg/mae_contrast_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/bg/vit_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/rbg/mae_contrast_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/rbg/vit_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/rybg/mae_contrast_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/rybg/vit_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/ybg/mae_contrast_supcon_model/`, `vendor/subcell_v2_release/vendor/subcellportable/models/ybg/vit_supcon_model/`
 
 `scripts/paper_build/` and `scripts/rebuttal_l/` became `paper/build/` and `paper/items/` (builders that the paper build runs; the rest of `paper_build` were audit helpers of the paper sessions).
+
+## Manuscript Assets (arXiv Reorganization)
+
+Nine obsolete pre-rebuttal static assets (`figures/paper_figures/...`) were retired from the arXiv preprint, and the 25 active manuscript assets (plus 3 verification intermediates) were mapped cleanly onto `figures/main/`, `figures/appendix/`, `tables/`, and `intermediates/`:
+
+| Legacy path (`submitted-nov-18` / `build_name`) | arXiv path (`MisLocus-preprint` & `paper/MANIFEST.json`) |
+|---|---|
+| `figures/main_figures/Figure1_MisLocus_NeurIPS.png` | `figures/main/fig1_mislocus_overview.png` |
+| `figures/rebuttal_v2/hpa-main.pdf` | `figures/main/fig2_hpa_localization.pdf` |
+| `figures/supplement_figures/platemap_B13A7A8P1_R1.png` | `figures/appendix/fig3_platemap_B13A7A8P1_R1.png` |
+| `figures/rebuttal_v2/controls-xgb-cellprofiler.pdf` | `figures/appendix/fig4a_control_null_xgb_cellprofiler.pdf` |
+| `figures/rebuttal_v2/controls-xgb-subcell_portable_rbg_mae.pdf` | `figures/appendix/fig4b_control_null_xgb_subcell.pdf` |
+| `figures/rebuttal_v2/controls-pa-cellprofiler.pdf` | `figures/appendix/fig4c_control_null_pa_cellprofiler.pdf` |
+| `figures/rebuttal_v2/controls-pa-subcell_portable_rbg_mae.pdf` | `figures/appendix/fig4d_control_null_pa_subcell.pdf` |
+| `figures/rebuttal_v2/shap-GFP.pdf` | `figures/appendix/fig5a_shap_cellprofiler_gfp.pdf` |
+| `figures/rebuttal_v2/shap-ALL.pdf` | `figures/appendix/fig5b_shap_cellprofiler_all.pdf` |
+| `figures/rebuttal_v2/correlation-xgb.pdf` | `figures/appendix/fig6a_score_correlation_xgb.pdf` |
+| `figures/rebuttal_v2/correlation-pa.pdf` | `figures/appendix/fig6b_score_correlation_pa.pdf` |
+| `figures/rebuttal_v2/topk-nested.pdf` | `figures/appendix/fig7_topk_retrieval.pdf` |
+| `figures/rebuttal_v2/clinical-xgb.pdf` | `figures/appendix/fig8a_clinvar_scores_xgb.pdf` |
+| `figures/rebuttal_v2/clinical-pa.pdf` | `figures/appendix/fig8b_clinvar_scores_pa.pdf` |
+| `figures/rebuttal_v2/paired-cells.pdf` | `figures/appendix/fig9_expert_paired_cells.pdf` |
+| `figures/rebuttal_v2/manual-scoring-examples.pdf` | `figures/appendix/fig10_blinded_scoring_examples.pdf` |
+| `figures/rebuttal_v2/table1-profile-main.tex` | `tables/tab1_detection_profile_main.tex` |
+| `figures/rebuttal_v2/table2auc-xgb-main.tex` | `tables/tab2_clinical_predictors_xgb_main.tex` |
+| `figures/rebuttal_v2/hits-screening.tex` | `tables/app_tab5_hits_and_scores_all.tex` |
+| `figures/rebuttal_v2/supp-submitted-revised.tex` | `tables/app_tab6_hit_rule_sensitivity.tex` |
+| `figures/rebuttal_v2/table2auc-xgb-all.tex` | `tables/app_tab7a_clinical_predictors_xgb_all.tex` |
+| `figures/rebuttal_v2/table2auc-pa-all.tex` | `tables/app_tab7b_clinical_predictors_pa_all.tex` |
+| `figures/rebuttal_v2/supp-hpa.tex` | `tables/app_tab8_hpa_localization_all.tex` |
+| `figures/rebuttal_v2/supp-track3.tex` | `tables/app_tab12_intensity_controls.tex` |
+| `figures/rebuttal_v2/heldout-profile.tex` | `tables/app_tab15_heldout_genes_profile.tex` |
+| `figures/rebuttal_v2/channel-attribution-data.csv` | `intermediates/channel-attribution-data.csv` |
+| `figures/rebuttal_v2/supp-lacoste-all.tex` | `intermediates/supp-lacoste-all.tex` |
+| `figures/rebuttal_v2/supp-lacoste.csv` | `intermediates/supp-lacoste.csv` |

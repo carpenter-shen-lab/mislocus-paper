@@ -1,7 +1,7 @@
-"""Check the typed ClinVar cells of tab:rebuttal_channel_grid and tab:rebuttal_nogfp against clinical_inline_cells.py output.
+"""Check the typed ClinVar cells of tab:val_ft_channel_grid and tab:val_channel_ablation against clinical_inline_cells.py output.
 Table 2 convention (clinical-align): p and p2 are two-sided within-gene permutation BH q. Every cell is the AUROC with
 $^{*}$ where q < 0.05 (both tables, user decision 2026-11-17); the cell text must equal the 'cell' column exactly.
-Usage: python check_inline_clinical.py 6-5_rebuttal_appendix.tex inline-cells.csv
+Usage: python check_inline_clinical.py 6-5_validation_robustness.tex inline-cells.csv
 """
 import csv, re, sys
 tex = open(sys.argv[1]).read()
@@ -22,7 +22,7 @@ def pfmt(p):
 
 # channel grid
 cur = None
-for line in blk('tab:rebuttal_channel_grid').split('\n'):
+for line in blk('tab:val_ft_channel_grid').split('\n'):
     m = re.search(r'textit\{SubCell (ViT|MAE)\}', line)
     if m:
         cur = 'SubCell ' + m.group(1); continue
@@ -36,7 +36,7 @@ for line in blk('tab:rebuttal_channel_grid').split('\n'):
 # context-only
 FEAT = {'GFP': 'GFP', 'ALL': 'ALL', 'Context only': 'Context only'}
 cur = None
-for line in blk('tab:rebuttal_nogfp').split('\n'):
+for line in blk('tab:val_channel_ablation').split('\n'):
     c = [x.strip() for x in line.rstrip().rstrip('\\').split(' & ')]
     if len(c) != 7 or c[1] not in FEAT:
         continue
@@ -49,3 +49,4 @@ for line in blk('tab:rebuttal_nogfp').split('\n'):
         bad += not ok
         print(('ok  ' if ok else 'BAD ') + f'context-only {cur} {c[1]} {task}: paper {txt} | source {exp} (q {float(r["p"]):.4f})')
 print('BAD cells:', bad)
+sys.exit(1 if bad else 0)
