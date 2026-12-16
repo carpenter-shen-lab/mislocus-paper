@@ -30,7 +30,7 @@ def main() -> None:
         },
         "released_features": {
             "root": a.released_root,
-            "revision": "74f63113a76b4a832285da308f3df2932266e456",
+            "revision": "885881188b449f5b71aeda8ea22a9163b40c91a2",
             "integrity": "sizes/row counts checked here against configs/analysis/inputs.json; "
                          "SHA256 verified by the run-002 download receipt",
             "run002_download_receipt": str(a.run002_download_receipt),

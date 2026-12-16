@@ -6,7 +6,7 @@
   "issue": "the analysis repository#18",
   "v1_reference": "configs/analysis/settings.json = T4 v1 (run 002, mislocus-baseline-2026-11-11-v1); kept as a sensitivity analysis",
   "description": "docs/protocol_v2.md",
-  "dataset_revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "dataset_revision": "885881188b449f5b71aeda8ea22a9163b40c91a2",
   "settings": [
     [
       "subcell_holdout_v1_bg_vit",

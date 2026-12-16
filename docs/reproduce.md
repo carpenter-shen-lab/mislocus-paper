@@ -10,7 +10,11 @@ Requires `pixi >= 0.68` (tested on `0.68.1`; the repository uses `pixi.lock` for
 Install the locked package/environment with `pixi install --locked -e default`
 (and `pixi install --locked -e gpu` for CUDA XGBoost).
 
-Download the released dataset (`$MISLOCUS_DATA`) with `pixi run mislocus download --dest /path/to/mislocus-data`, or pin the payloads listed in
+Download the released dataset (`$MISLOCUS_DATA`) from Hugging Face
+([`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus),
+DOI [`10.57967/hf/12495`](https://doi.org/10.57967/hf/12495), revision
+`885881188b449f5b71aeda8ea22a9163b40c91a2`) with
+`pixi run mislocus download --dest /path/to/mislocus-data`, or pin the payloads listed in
 `configs/analysis/inputs.json` at its immutable dataset revision. Keep their
 relative dataset paths below a chosen data root; older downloader remapping into
 `data/interim` uses different paths. Inputs total about 101.5 GB. Released

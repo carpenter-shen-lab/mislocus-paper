@@ -2,7 +2,8 @@
 
 The unified MisLocus dataset bundle is hosted on Hugging Face Hub at
 [`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus)
-(CC-BY-4.0).
+(DOI: [`10.57967/hf/12495`](https://doi.org/10.57967/hf/12495), revision
+`885881188b449f5b71aeda8ea22a9163b40c91a2`, CC-BY-4.0).
 
 Published feature matrices under `features/<representation>/<batch>.parquet` are
 already cleaned, plate-normalized, and feature-selected as scored in the paper.

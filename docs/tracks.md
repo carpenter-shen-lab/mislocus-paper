@@ -22,7 +22,7 @@ their results are pending (#3, #4/PR #17, #9). Pending cells are marked **TBD**.
 **Inputs.**
 - Released single-cell features, already cleaned. Evaluators must **not**
   re-normalize them.
-  - Dataset revision `74f63113a76b4a832285da308f3df2932266e456`.
+  - Dataset revision `885881188b449f5b71aeda8ea22a9163b40c91a2`.
   - Six batches (B7, B8, B13–B16).
   - Each plate map has replicate plates T1–T4.
   - Identity columns as in `docs/dataset_bundle.md`.

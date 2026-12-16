@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "carpenter-shen-lab/MisLocus",
-  "revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "revision": "885881188b449f5b71aeda8ea22a9163b40c91a2",
   "features": [
     {
       "path": "representations/subcell_holdout_v1_bg_vit/2024_01_23_Batch_7/features.parquet",
