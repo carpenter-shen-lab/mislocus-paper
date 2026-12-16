@@ -184,7 +184,7 @@
    "inputs": "figures/rebuttal_v2/table1.csv (floored PA), supp-lacoste.csv, supp-hpa.csv, #33 and #37 comparison tables (standard.csv); main-text selection of 23 rows: all paper settings except the well-level cell count (MAIN_DROP in build_main_tables.py; DINOv3 ViT-B is out of every table via registry.EXCLUDED_SETTINGS since 2026-11-18, 2026-11-18); Prec. columns (expert-call hit precision) from supp-lacoste-all.tex (layout_tables.py); all settings in table1-profile-all",
    "post_build": "",
    "status": "",
-   "sha256": "a36c6d426983adce8627c2b22859ad683c720afc87960feaf516b2186adbb8b5"
+   "sha256": "6453a19f6bda18a9b9ac5025421f80118c0f212780a04c163d4abc70e9fe4e6c"
   },
   {
    "file": "tables/tab2_clinical_predictors_xgb_main.tex",
@@ -195,7 +195,7 @@
    "inputs": "runs/issue-28/reports/main/gene-balanced/clinical-within-gene.csv + #33 and #37 all-genes gene-balanced (stratified AUROC vs predictor labels); BH across all settings; main-text selection of 23 rows (MAIN_DROP in build_main_tables.py, 2026-11-18), all settings in table2auc-xgb-all",
    "post_build": "",
    "status": "",
-   "sha256": "7ff1920bc47d997d7b849befc3924dd3e7ab7909a03b4f673f4214cb30b7f3d0"
+   "sha256": "f4030c856ce462dc8a8e3321e626e7a146f8fd840b8ffb8644dd22fcbb7d97ad"
   },
   {
    "file": "tables/app_tab5_hits_and_scores_all.tex",
@@ -206,7 +206,7 @@
    "inputs": "as table1a and supp-gene-balanced: runs/issue-28/reports/main + #33/#37 all-genes reports; all available variants (980 XGB, 993 PA)",
    "post_build": "",
    "status": "",
-   "sha256": "ac687d20754a93366a30fe768f00d2e663d7c8498847b3cbb1c007b52c2455d5"
+   "sha256": "5c3cceddf99ee17f55202f610bc5159ee4a7d0f1ec9c1b23eca963cbceb4e7c2"
   },
   {
    "file": "tables/app_tab6_hit_rule_sensitivity.tex",
@@ -217,7 +217,7 @@
    "inputs": "issue-18 revised classifier-metrics, run 002 (validation), issue-28 allele summaries, #33 and #37 classifier records and all-genes reports; Kept % = complete_pair_all / complete_pair_any XGB hits (allele summaries #28, #33, #37); strict on complete pairs (892 XGB, 912 PA)",
    "post_build": "",
    "status": "",
-   "sha256": "fb0467ce34a488bcf2c92ba600de1d5ba45cbadda2c41cc973eb6f5dcbbb6aad"
+   "sha256": "b7963bd62ef32ce90d1a18261d1ebbf1e8b3859cf2d40467d074ff8b40a18f99"
   },
   {
    "file": "tables/app_tab7a_clinical_predictors_xgb_all.tex",
@@ -228,7 +228,7 @@
    "inputs": "as table2auc-xgb-main (all settings)",
    "post_build": "",
    "status": "",
-   "sha256": "2a93938f2e15f604a09223173c367f5a1a7dfbf7795f4b68cada5c8bb982b45e"
+   "sha256": "bfe31a216aeab94c0a577706a0da73808c422fd8eae00e7ff89c93fa131a0e1d"
   },
   {
    "file": "tables/app_tab7b_clinical_predictors_pa_all.tex",
@@ -239,7 +239,7 @@
    "inputs": "as table2auc-xgb-main, PA scores",
    "post_build": "",
    "status": "",
-   "sha256": "9675b1a2d779e8a66c3cc067e193cdd7f35609c9431d7e9110fab71a38c62524"
+   "sha256": "3a42261184b071a78d7bcb7cf867e144ed742b47efc308c8d13b02b5207c969b"
   },
   {
    "file": "tables/app_tab8_hpa_localization_all.tex",
@@ -250,7 +250,7 @@
    "inputs": "run002/scores; runs/issue-4/plan3/scoring/plan3-bg-attempt-005/scores; runs/issue-4/scoring/plan1-attempt-006/scores; runs/issue-9/scoring/baselines-attempt-001/scores ...",
    "post_build": "\"Intensity context\" rename (scripts/paper_build/wording_patches.py); #33 rows SC ft 3ch/ViT, SC ft 2ch/ViT and #37 rows SC ft 3ch/MAE, SC ft 2ch/MAE added and cross-setting BH q/ranks recomputed (scripts/paper_build/extend_channel_grid.py)",
    "status": "patched after build",
-   "sha256": "b2827141fffc522c5e025b42c35f408e89f22419fe28166daf38941b384666ee"
+   "sha256": "4494b5cb546cade4c33d4ab39032c2e1ff9f5642491ab48d876e458d78709eda"
   },
   {
    "file": "tables/app_tab12_intensity_controls.tex",
@@ -261,7 +261,7 @@
    "inputs": "runs/issue-28/reports/t3-4ch; runs/issue-28/reports/t3-4ch/comparison; runs/issue-28/reports/t3-4ch/gene-balanced; runs/issue-28/reports/t3-4ch/label-metrics ...",
    "post_build": "PA mAP_gm floored: scripts/paper_build/generators/clip_pa_track3.py, header \"XGBoost\" (scripts/rebuttal_l/build_paper_items.py); within-gene ClinVar column and feature-removal rows on the 980/993 standard set (PA floored): scripts/paper_build/track3_rows.py",
    "status": "patched after build",
-   "sha256": "bb99bb17adb9d2a71d7343c7e46b6b52542523e304dc04bd07b6ac9b79fcc535"
+   "sha256": "5763cd24bc09e7f43d5812c5f9dc1afcd8823163dd5ce788e4178d46ffdca1d5"
   },
   {
    "file": "tables/app_tab15_heldout_genes_profile.tex",
@@ -272,7 +272,7 @@
    "inputs": "issue-28 allele summaries, issue-3, #33 and #37 retrained wide tables, #33/#37 all-genes reports, #34 three-rater answers (majority of three), Lacoste L0, ClinVar; XGBoost block and PA Score / Blinded AUROC / Hits in one table",
    "post_build": "",
    "status": "",
-   "sha256": "5362d9e515fa23ffb5a25a8f93c92d155178cc5b90c7f891f8aa6ea8c1dad247"
+   "sha256": "c8549f9f2a6e2989d625a5c8e5812f6415235f7020f4b4f89c78348278fcea0f"
   },
   {
    "file": "intermediates/channel-attribution-data.csv",

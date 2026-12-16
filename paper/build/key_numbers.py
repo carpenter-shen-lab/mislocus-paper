@@ -352,14 +352,14 @@ claim('res-blinded', RES, 'AUROC 0.91--0.94 under XGBoost and 0.88--0.95 under P
       'runs/issue-34-manual/heldout-profile-majority3/heldout-profile.csv human_auc (learned = released models, adapted+frozen without CellProfiler; baselines = Intensity ALL + context)',
       'scripts/paper_build/generators/heldout_profile.py LABELS=majority3',
       note='Released models only (adapted + frozen, no CellProfiler; user decision 2026-11-18 via -26): the retrained rows of Table 14 are not in the range (retrained seed-43 Cytoself PA 0.829 would extend the PA range to 0.83).')
-claim('res-gb', RES, 'four-channel fine-tuned SubCell achieves the highest gene-balanced AUROC (0.808 for ViT and 0.799 for MAE), followed closely by CellProfiler-GFP (0.785',
-      lambda: (f"four-channel fine-tuned SubCell achieves the highest gene-balanced AUROC ({f(PA_()['SC ft/ViT']['xgb_score'], 3)} for ViT and {f(PA_()['SC ft/MAE']['xgb_score'], 3)} for MAE), "
+claim('res-gb', RES, 'four-channel fine-tuned SubCell achieves the highest gene-balanced AUROC (0.808 for ViT and 0.799 for masked autoencoder, MAE), followed closely by CellProfiler-GFP (0.785',
+      lambda: (f"four-channel fine-tuned SubCell achieves the highest gene-balanced AUROC ({f(PA_()['SC ft/ViT']['xgb_score'], 3)} for ViT and {f(PA_()['SC ft/MAE']['xgb_score'], 3)} for masked autoencoder, MAE), "
                f"followed closely by CellProfiler-GFP ({f(PA_()['CellProfiler GFP']['xgb_score'], 3)}")
       if sorted(img(PA_()), key=lambda s: -PA_()[s]['xgb_score'])[:3] == ['SC ft/ViT', 'SC ft/MAE', 'CellProfiler GFP'] else 'ORDER CHANGED: ' + ', '.join(sorted(img(PA_()), key=lambda s: -PA_()[s]['xgb_score'])[:3]),
       'Table 1 Score (XGB gene-balanced AUROC) and its ordering', T1PROF)
-claim('res-cyto', RES, 'Cytoself produces the highest hit rate (43.1%) despite having the lowest mean AUROC among image representations (0.695), and simple intensity-only baselines still flag 23--27%',
-      lambda: (f"Cytoself produces the highest hit rate ({pc(float(T1()['Cytoself']['xgb_hit_rate']), 1)}%) despite having the lowest mean AUROC among image representations ({f(PA_()['Cytoself']['xgb_score'], 3)}), "
-               f"and simple intensity-only baselines still flag {irng([100 * float(T1()[s]['xgb_hit_rate']) for s in ('Intensity GFP', 'Intensity ALL', 'Morphology-only')])}%")
+claim('res-cyto', RES, 'Cytoself calls the most hits (43.1%) despite the lowest mean AUROC among image representations (0.695), and simple intensity-only baselines flag 23--27%',
+      lambda: (f"Cytoself calls the most hits ({pc(float(T1()['Cytoself']['xgb_hit_rate']), 1)}%) despite the lowest mean AUROC among image representations ({f(PA_()['Cytoself']['xgb_score'], 3)}), "
+               f"and simple intensity-only baselines flag {irng([100 * float(T1()[s]['xgb_hit_rate']) for s in ('Intensity GFP', 'Intensity ALL', 'Morphology-only')])}%")
       if max(img(PA_()), key=lambda s: float(T1()[s]['xgb_hit_rate']) if s in T1() else PA_()[s]['xgb_hits'] / 100) == 'Cytoself' and min(img(PA_()), key=lambda s: PA_()[s]['xgb_score']) == 'Cytoself' else 'RANK CHANGED',
       'table1.csv xgb_hit_rate; Table 1 Score', G28)
 FT24 = ('SC ft/ViT', 'SC ft/MAE', 'SC ft 2ch/ViT', 'SC ft 2ch/MAE')   # two- and four-channel fine-tuned SubCell (ViT and MAE)

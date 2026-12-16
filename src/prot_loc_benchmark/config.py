@@ -17,6 +17,10 @@ DATA_DIR = REPO_ROOT / "data"
 # annotations/ is curated metadata that needs to live alongside the code.
 ANNOTATIONS_DIR = REPO_ROOT / "annotations"
 RAW_DIR = DATA_DIR / "raw"
+IMAGES_DIR = RAW_DIR / "images"
+PROFILES_DIR = RAW_DIR / "profiles" / "cellprofiler"
+RAW_CPG_IMAGES_DIR = Path(os.environ.get("MISLOCUS_RAW_IMAGES", RAW_DIR / "cpg0020-varchamp"))
+RAW_CPG_PROFILES_DIR = Path(os.environ.get("MISLOCUS_RAW_PROFILES", PROFILES_DIR))
 INTERIM_DIR = DATA_DIR / "interim"
 PROCESSED_DIR = DATA_DIR / "processed"
 
@@ -35,6 +39,54 @@ CROP_MANIFEST_DIR = INTERIM_DIR / "crop_manifest"
 SINGLE_CELL_CROPS_DIR = INTERIM_DIR / "single_cell_crops"
 # Raw release filenames, NOT a model's input-channel ordering.
 CELL_CROP_CHANNEL_FILES = ("agp.npy", "dna.npy", "gfp.npy", "mito.npy")
+
+# ============================================================================
+# A.1 SITE-LEVEL IMAGE QC & CROP EXTRACTION CONFIGURATION
+# ============================================================================
+
+CROP_SIZE = 128
+CROP_HALF = 64
+IMAGE_SHAPE = (1080, 1080)
+
+QC_MIN_AREA_RATIO = 0.08
+QC_MAX_AREA_RATIO = 0.40
+QC_MIN_CENTER = 64
+QC_MAX_CENTER = 1016
+QC_NUM_MAD = 5
+QC_MIN_CELLS_PER_ALLELE = 100
+
+SITE_QC_DIR = INTERIM_DIR / "site_qc"
+SITE_QC_NUM_MAD = 5
+SITE_QC_MIN_FLAGGED_METRICS = 2
+SITE_QC_WELL_DROP_THRESHOLD = 3
+
+CHANNELS = ["DNA", "GFP", "AGP", "Mito"]
+TIFF_CHANNEL_MAP = {"DNA": "ch1", "GFP": "ch2", "AGP": "ch3", "Mito": "ch4"}
+SITE_QC_LOW_IS_BAD = ["focus_score", "snr", "cv", "fg_bg_ratio", "local_focus_score"]
+SITE_QC_HIGH_IS_BAD = ["entropy", "power_log_log_slope", "percent_maximal", "percent_minimal"]
+
+
+def get_sqlite_dir(batch_id: str) -> Path:
+    """Resolve directory containing CellProfiler SQLite files for a batch."""
+    for base in (PROFILES_DIR, RAW_CPG_PROFILES_DIR):
+        candidate = base / batch_id
+        if candidate.exists():
+            return candidate
+    raise FileNotFoundError(
+        f"No SQLite profiles dir for {batch_id}. Set MISLOCUS_RAW_PROFILES or place under {PROFILES_DIR / batch_id}."
+    )
+
+
+def resolve_images_base(batch_id: str) -> str:
+    """Resolve base path for raw TIFF images (${MISLOCUS_RAW_IMAGES:-data/raw/cpg0020-varchamp})."""
+    for base in (IMAGES_DIR, RAW_CPG_IMAGES_DIR):
+        candidate = base / batch_id / "images"
+        if candidate.exists():
+            return str(candidate)
+    raise FileNotFoundError(
+        f"No images dir for {batch_id}. Set MISLOCUS_RAW_IMAGES (default: {RAW_DIR / 'cpg0020-varchamp'}) "
+        f"or place under {IMAGES_DIR / batch_id / 'images'}."
+    )
 
 # ============================================================================
 # BATCH CONFIGURATION
@@ -305,7 +357,7 @@ SUBCELL_SCALE_FACTOR = SUBCELL_PIXEL_SIZE_MISLOCUS / SUBCELL_PIXEL_SIZE_HPA  # ~
 # Input/output sizes for HPA-scale preprocessing
 SUBCELL_INPUT_CROP_SIZE = 128
 SUBCELL_INFERENCE_CROP = 448
-SUBCELL_RESCALED_SIZE = int(SUBCELL_INPUT_CROP_SIZE * SUBCELL_SCALE_FACTOR)  # 953
+SUBCELL_RESCALED_SIZE = int(SUBCELL_INPUT_CROP_SIZE * SUBCELL_SCALE_FACTOR)  # 955
 
 # Embedding dimension (2 attention pooling heads × 768 hidden size)
 SUBCELL_EMBED_DIM = 1536

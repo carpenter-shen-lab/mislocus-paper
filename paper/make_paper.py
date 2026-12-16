@@ -15,7 +15,7 @@ Steps, in the order the files were produced for the paper (paper/build/README.md
   7. inline rows of the MAE channel grid
   8. static assets (submitted-version figures, the hand-made overview, the blinded-scoring example figure, whose builder
      needs individual rater answers): copied from paper/static with their pinned sha256
-  9. verification of all 37 assets against paper/MANIFEST.json (sha256; PDFs also modulo creation date/ID)
+  9. verification of all 28 assets against paper/MANIFEST.json (sha256; PDFs also modulo creation date/ID)
 Exit status 0 only if every asset reproduces.
 """
 from __future__ import annotations
@@ -78,6 +78,40 @@ def csv_close(a: Path, b: Path, tol=1e-9) -> bool:
                 if abs(fu - fv) > tol * max(1.0, abs(fu), abs(fv)):
                     return False
     return True
+
+
+MANUSCRIPT_TABLES = (
+    'table1-profile-main.tex',
+    'table2auc-xgb-main.tex',
+    'hits-screening.tex',
+    'supp-submitted-revised.tex',
+    'table2auc-xgb-all.tex',
+    'table2auc-pa-all.tex',
+    'supp-hpa.tex',
+    'supp-track3.tex',
+    'heldout-profile.tex',
+)
+FORBIDDEN_TABLE_TOKENS = ('Issue #', 'issue #', 'rebuttal', 'Submitted vs revised')
+
+
+def sanitize_manuscript_tables(fig: Path) -> None:
+    """Strip leading % comment headers from the 9 manuscript tables and fix Table 12's duplicate label."""
+    for name in MANUSCRIPT_TABLES:
+        path = fig / name
+        lines = path.read_text().splitlines(keepends=True)
+        while lines and lines[0].lstrip().startswith('%'):
+            lines.pop(0)
+        if not lines or not lines[0].startswith('\\begingroup'):
+            raise AssertionError(f'{name}: expected LaTeX starting at \\begingroup, got {lines[:1]!r}')
+        text = ''.join(lines)
+        if name == 'supp-track3.tex':
+            target = 'CellProfiler ALL, no GFP intensity & intensity features removed &'
+            replacement = 'CellProfiler ALL, no GFP intensity & GFP-intensity features removed &'
+            assert text.count(target) == 1, f'{name}: expected 1 match for {target!r}'
+            text = text.replace(target, replacement)
+        for token in FORBIDDEN_TABLE_TOKENS:
+            assert token not in text, f'{name}: forbidden token {token!r} remains after sanitization'
+        path.write_text(text)
 
 
 def build_all(build: Path, py: str):
@@ -146,6 +180,7 @@ def build_all(build: Path, py: str):
              out / 'mae-rows/heldout-t1-mae.tex', out / 'mae-rows'], log, e)
         run([py, B / 'check_inline_clinical.py', paper_dir / '6-5_validation_robustness.tex',
              cwg / 'inline-cells.csv'], log, e)
+    sanitize_manuscript_tables(FIG)
     return FIG
 
 

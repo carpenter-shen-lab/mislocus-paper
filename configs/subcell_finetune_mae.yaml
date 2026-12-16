@@ -1,3 +1,7 @@
+# DEPRECATED legacy SubCell fine-tuning config (kept for compatibility).
+# Use pipeline/08c_train_subcell_allele_v2.py with configs/subcell_allele_v2/
+# and src/prot_loc_benchmark/representations/subcell_training.py (0.05/0/0.01 param-group weight decay).
+#
 # SubCell MAE-CellS-ProtS-Pool fine-tuning on MisLocus
 #
 # Model: ContrastMAE (MAE reconstruction + cell contrastive + protein contrastive)

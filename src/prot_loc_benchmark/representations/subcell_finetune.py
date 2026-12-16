@@ -31,7 +31,7 @@ class MisLocusSubCellDataset(Dataset):
     ~zero RAM cost per rank. Data pages materialize in kernel page cache on
     first __getitem__ access and are reused across DDP ranks via shared inodes.
 
-    The HPA-scale preprocessing (128→953→448 + normalize) is NOT done here.
+    The HPA-scale preprocessing (128→955→448 + normalize) is NOT done here.
     It runs on GPU via on_after_batch_transfer in the Lightning module.
 
     Parameters

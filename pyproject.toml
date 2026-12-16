@@ -1,6 +1,6 @@
 [project]
 name = "prot-loc-benchmark"
-version = "1.0.1"
+version = "1.0.2"
 description = "Minimal companion repo: reproduce the protein-localization benchmark from the published cell-crop dataset"
 license = "BSD-3-Clause"
 requires-python = ">= 3.12"

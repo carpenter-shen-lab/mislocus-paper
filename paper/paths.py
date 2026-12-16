@@ -25,6 +25,16 @@ RUN002_PREFIX = ('/analysis/mislocus-cleanup/agent-handoff-2026-10-27/workspaces
                  'full-feature-rerun-2026-11-10-002/output/attempt-001/')
 RC_PREFIX = '/analysis/mislocus-cleanup/release-candidate-2026-10-27/'
 WS_PREFIX = RUN002_PREFIX[:-len('output/attempt-001/')]   # run 002 workspace
+WS_REP_DIRS = {
+    'cellprofiler': 'cellprofiler',
+    'subcell_finetuned_vit': 'sc-ft-vit',
+    'subcell_finetuned_mae': 'sc-ft-mae',
+    'subcell_portable_rbg_vit': 'sc-frozen-3ch-vit',
+    'subcell_portable_rbg_mae': 'sc-frozen-3ch-mae',
+    'vit': 'morphem',
+    'cytoself': 'cytoself',
+    'dinov3_vits': 'dinov3-vits',
+}
 LEGACY_DIRS = [  # runs/<legacy> -> results/<new>; sub-folders kept
     ('issue-28/reports/', 'reports/'), ('issue-18/reports/v2-001/', 'reports/protocol-v2/'),
     ('issue-33/comparison/all-genes/', 'reports/channel-grid-vit/'), ('issue-37/comparison-mae/all-genes/', 'reports/channel-grid-mae/'),
@@ -106,6 +116,10 @@ def resolve(legacy: str) -> str:
         return str(data_root() / 'results' / _score_path('run002', rest))
     elif s == WS_PREFIX + 'data/metadata/allele_inventory.parquet':
         return str(data_root() / 'manifest/alleles.parquet')
+    elif s.startswith(WS_PREFIX + 'data/representations/'):
+        parts = s[len(WS_PREFIX + 'data/representations/'):].split('/')
+        if len(parts) == 3 and parts[0] in WS_REP_DIRS and parts[2] == 'features.parquet':
+            return str(data_root() / 'features' / WS_REP_DIRS[parts[0]] / f'{parts[1]}.parquet')
     elif s.startswith(RC_PREFIX + 'figures/'):
         return str(data_root() / 'results/paper-intermediates/release-candidate-figures' / s[len(RC_PREFIX + 'figures/'):])
     if os.environ.get('MISLOCUS_WORK') and s.startswith(WORK_PREFIX + 'runs/'):   # analyses: their own work area

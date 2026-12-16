@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Fine-tune SubCell ViT-B/16 on MisLocus crops (HPA-scale preprocessing).
+"""DEPRECATED legacy SubCell fine-tuning entrypoint (kept for historical compatibility).
+
+Use the canonical allele-v2 training recipe instead:
+  - Entrypoint: pipeline/08c_train_subcell_allele_v2.py
+  - Configs:    configs/subcell_allele_v2/
+  - Training:   src/prot_loc_benchmark/representations/subcell_training.py
+                (0.05 / 0 / 0.01 param-group weight decay)
+
+Fine-tune SubCell ViT-B/16 on MisLocus crops (HPA-scale preprocessing).
 
 Trains SubCell models on B13-B16 crops using the same physical-scale
 preprocessing as frozen extraction (7.47× upsample → center-crop 448).
