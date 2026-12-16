@@ -6,7 +6,7 @@ the scripts are entrypoints. The launcher only calls them sequentially.
 
 ## Inputs and environment
 
-Requires `pixi >= 0.60` (the repository uses `pixi.lock` format version 7).
+Requires `pixi >= 0.68` (tested on `0.68.1`; the repository uses `pixi.lock` format version 7).
 Install the locked package/environment with `pixi install --locked -e default`
 (and `pixi install --locked -e gpu` for CUDA XGBoost).
 
@@ -30,11 +30,16 @@ gene-balanced reporting.
 
 ### Option A: Per-setting rescoring via `mislocus` (Level 2)
 
-For setting-by-setting reproduction from `$MISLOCUS_DATA/features`, use
-`pipeline/score.py` (backed by the `mislocus` package, implementing T4 v2):
+For setting-by-setting reproduction from `$MISLOCUS_DATA/features`, download the
+setting's feature files with `mislocus download --features <setting>` and run
+`pipeline/score.py` (backed by the `mislocus` package, implementing T4 v2). For
+GPU XGBoost, pin one allocated GPU via `CUDA_VISIBLE_DEVICES` (or pass
+`--gpu-uuid <FULL_GPU_UUID>` when using `pipeline/21_evaluate_features.py` or
+`pipeline/23_run_analysis.py`):
 
 ```bash
-pixi run -e gpu score --setting cellprofiler-gfp --task xgb --backend gpu --compare
+pixi run mislocus download --dest /path/to/mislocus-data --features cellprofiler-gfp
+CUDA_VISIBLE_DEVICES=<FULL_GPU_UUID> pixi run -e gpu score --setting cellprofiler-gfp --task xgb --backend gpu --compare
 pixi run score --setting cellprofiler-gfp --task pa --compare
 ```
 
@@ -154,12 +159,13 @@ searches the per-batch percentile that brings each rule's pooled control rate
 to 5%, and checks it against the independence value and leave-one-control-gene-out.
 It then recomputes variant cohorts with `hit_cohorts`, reports gene-bootstrap
 CIs and ranking stability, and saves per-allele calls for every condition.
-`pipeline/reports/25_export_tables.py --calibration-report` exports its tables. Example:
+`pipeline/reports/25_export_tables.py --calibration-report` exports its tables.
+`--reference-report` is optional and requires a native per-batch p95 report
+(not a Šidák report, per `26_calibrate_hit_rules.py`). Example:
 
 ```bash
 pixi run -e default python analyses/hit_rule/26_calibrate_hit_rules.py --task xgb \
   --scores-root results/reproduction-v2/scores/xgb \
-  --reference-report results/reproduction-v2/reports/xgb \
   --max-imbalance-sensitivity 5 --output results/calibration/xgb
 ```
 

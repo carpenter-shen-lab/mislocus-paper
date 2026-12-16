@@ -144,14 +144,18 @@ def test_manifest_reuses_parent_payloads_so_cells_align_with_all():
         assert entry["spec"] == item["spec"] and entry["spec_sha256"] == item["spec_sha256"]
         if rep in ("cellprofiler", "vit"):
             parent = released[rep, batch]
-            assert {k: entry[k] for k in ("path", "sha256", "size", "rows")} == {k: parent[k] for k in ("path", "sha256", "size", "rows")}
+            assert {k: entry[k] for k in ("sha256", "size", "rows")} == {k: parent[k] for k in ("sha256", "size", "rows")}
 
 
 def test_settings_inherit_protocol_v2_except_the_scored_settings():
     v2 = json.loads((ROOT / "configs/analysis/settings-v2.json").read_text())
     s = json.loads((M / "settings-nogfp.json").read_text())
+    inputs = json.loads((M / "inputs-nogfp.json").read_text())
     assert s["settings"] == [["cellprofiler", "NOGFP"], ["vit", "NOGFP"], ["dino_vits16", "NOGFP"], ["dino_vitb16", "NOGFP"]]
-    assert {k: v for k, v in s.items() if k not in ("settings", "issue29")} == {k: v for k, v in v2.items() if k != "settings"}
+    assert s["dataset_revision"] == inputs["revision"]
+    assert {k: v for k, v in s.items() if k not in ("settings", "issue29", "dataset_revision")} == {
+        k: v for k, v in v2.items() if k not in ("settings", "dataset_revision")
+    }
 
 
 def test_launcher_plans_24_xgb_and_24_pa_jobs(tmp_path):

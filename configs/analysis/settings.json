@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_revision": "74f63113a76b4a832285da308f3df2932266e456",
+  "dataset_revision": "642b84ce9f2ac2411cb7672e6b18dbdeddad2cd2",
   "settings": [
     [
       "subcell_finetuned_vit",

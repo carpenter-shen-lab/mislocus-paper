@@ -77,7 +77,8 @@ def get_profiles_path(batch_id: str) -> Path:
         return path
     raise FileNotFoundError(
         f"Profiles not found: {path}. "
-        f"Generate CellProfiler SQLite/profiles or set MISLOCUS_RAW_PROFILES."
+        f"Generate per-batch profiles from SQLite with analyses/channel_ablations/generate_cp_profiles_sqlite.py "
+        f"or set MISLOCUS_RAW_PROFILES."
     )
 
 
@@ -315,10 +316,15 @@ OUTPUT_COLUMNS = [
 ]
 
 
-def apply_site_qc_filter(profiles: pl.DataFrame, batch_id: str) -> pl.DataFrame:
+def apply_site_qc_filter(
+    profiles: pl.DataFrame,
+    batch_id: str,
+    allow_missing_site_qc: bool = False,
+) -> pl.DataFrame:
     """Drop cells from QC-failed sites and wells.
 
-    Reads well_qc_flags.parquet produced by pipeline/03_site_image_qc.py.
+    Reads well_qc_flags.parquet and verifies site_qc_flags.parquet produced by
+    pipeline/03_site_image_qc.py. Fails closed unless ``allow_missing_site_qc`` is True.
 
     Logic:
       1. Drop ALL cells in wells where drop_well=True (>= threshold flagged sites)
@@ -329,12 +335,17 @@ def apply_site_qc_filter(profiles: pl.DataFrame, batch_id: str) -> pl.DataFrame:
     """
     qc_dir = SITE_QC_DIR / batch_id
     well_qc_path = qc_dir / "well_qc_flags.parquet"
+    site_qc_path = qc_dir / "site_qc_flags.parquet"
 
-    if not well_qc_path.exists():
-        logger.warning(
-            f"  No site QC data at {qc_dir} — skipping site-level filter. "
+    if not well_qc_path.exists() or not site_qc_path.exists():
+        msg = (
+            f"Missing site QC outputs under {qc_dir} "
+            f"(required: well_qc_flags.parquet and site_qc_flags.parquet). "
             f"Run: pixi run python pipeline/03_site_image_qc.py --batch {batch_id}"
         )
+        if not allow_missing_site_qc:
+            raise FileNotFoundError(f"{msg} (or pass --allow-missing-site-qc to bypass).")
+        logger.warning(f"  {msg} — bypassing site-level filter (--allow-missing-site-qc)")
         return profiles
 
     well_flags = pl.read_parquet(well_qc_path)
@@ -394,7 +405,11 @@ def apply_site_qc_filter(profiles: pl.DataFrame, batch_id: str) -> pl.DataFrame:
     return profiles
 
 
-def generate_manifest(batch_id: str, verify_paths: bool = False) -> Path:
+def generate_manifest(
+    batch_id: str,
+    verify_paths: bool = False,
+    allow_missing_site_qc: bool = False,
+) -> Path:
     """Generate crop manifest for a batch.
 
     Parameters
@@ -424,7 +439,7 @@ def generate_manifest(batch_id: str, verify_paths: bool = False) -> Path:
     # are not distorted by blank/corrupted sites.
     logger.info("Applying site-level image QC filter...")
     profiles = apply_qc_filters_plated_only(profiles_lf)
-    profiles = apply_site_qc_filter(profiles, batch_id)
+    profiles = apply_site_qc_filter(profiles, batch_id, allow_missing_site_qc=allow_missing_site_qc)
 
     # Step 3: Apply cell-level QC filters (on good-image cells only)
     logger.info("Applying cell-level QC filters...")
@@ -501,6 +516,10 @@ def main():
         "--verify-paths", action="store_true",
         help="Verify a sample of TIFF paths exist on disk"
     )
+    parser.add_argument(
+        "--allow-missing-site-qc", action="store_true",
+        help="Allow running without site QC outputs (not recommended; default fails closed)"
+    )
     args = parser.parse_args()
 
     if args.batch:
@@ -512,7 +531,11 @@ def main():
 
     output_dirs = []
     for batch_id in batches:
-        out_path = generate_manifest(batch_id, verify_paths=args.verify_paths)
+        out_path = generate_manifest(
+            batch_id,
+            verify_paths=args.verify_paths,
+            allow_missing_site_qc=args.allow_missing_site_qc,
+        )
         output_dirs.append(out_path.parent)
 
     if output_dirs:

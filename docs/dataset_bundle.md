@@ -31,7 +31,7 @@ export MISLOCUS_DATA=/path/to/mislocus-data
 export MISLOCUS_EXPERT_LABELS=/path/to/localization_labels.csv
 export MISLOCUS_PAPER=/path/to/MisLocus-preprint
 
-# Level 1: rebuild and verify all 37 paper assets and quoted numbers
+# Level 1: rebuild and verify all 28 paper assets and quoted numbers
 make paper
 make numbers
 

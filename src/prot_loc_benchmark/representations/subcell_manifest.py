@@ -30,7 +30,11 @@ def split_for_plate(plate):
 
 def release_inventory(root):
     """SubCell additionally requires six fixed batches and downstream plate annotations."""
-    plate_metadata = [f'representations/cellprofiler/{b}/features.parquet' for b in ALL_PUBLIC_BATCHES]
+    root_path = Path(root)
+    if all((root_path / f'features/cellprofiler/{b}.parquet').is_file() for b in ALL_PUBLIC_BATCHES):
+        plate_metadata = [f'features/cellprofiler/{b}.parquet' for b in ALL_PUBLIC_BATCHES]
+    else:
+        plate_metadata = [f'representations/cellprofiler/{b}/features.parquet' for b in ALL_PUBLIC_BATCHES]
     inventory = crop_inventory(root, extra_paths=plate_metadata)
     batches = {p.split('/')[1] for p in inventory['files'] if p.startswith('single_cell_crops/')}
     if batches != set(ALL_PUBLIC_BATCHES):
@@ -74,7 +78,9 @@ def add_plate_maps(frame, root, inventory):
     # or their filtered cell cohort. A well filtered by CP must not drop a crop.
     tables = []
     for batch in ALL_PUBLIC_BATCHES:
-        relative = f'representations/cellprofiler/{batch}/features.parquet'
+        rel_new = f'features/cellprofiler/{batch}.parquet'
+        rel_old = f'representations/cellprofiler/{batch}/features.parquet'
+        relative = rel_new if rel_new in inventory['files'] else rel_old
         path = Path(root) / relative
         if sha256(path) != inventory['files'][relative]['sha256']:
             raise ValueError(f'Released plate metadata hash mismatch: {path}')
@@ -140,16 +146,23 @@ def build_manifest(root, crops, output):
     receipt, receipt_digest = read_json_with_hash(receipt_path)
     recorded = receipt['release']
     required = {p for p in inventory['files'] if p.startswith(('manifest/', 'single_cell_crops/'))}
+    inv_source = inventory.get('remote') or inventory.get('repository')
+    rec_source = recorded.get('remote') or recorded.get('repository')
     # Accept both shared crop-only receipts and earlier receipts that also pinned
     # CP metadata. Never rewrite the old receipt or require a second extraction.
-    if (recorded['revision'] != inventory['revision'] or recorded['remote'] != inventory['remote']
-            or not required.issubset(recorded['files'])
+    if (recorded.get('revision') != inventory.get('revision') or rec_source != inv_source
+            or not required.issubset(recorded.get('files', {}))
             or any(inventory['files'].get(p) != info for p, info in recorded['files'].items())):
         raise ValueError('Extraction belongs to a different/mixed release')
     for relative, info in receipt['files'].items():
         path = crops / relative
         stat = path.stat()
-        if stat.st_size != info['size'] or stat.st_mtime_ns != info['mtime_ns']:
+        if stat.st_size != info['size']:
+            raise ValueError(f'Extracted file changed since verified extraction: {path}')
+        if 'mtime_ns' in info:
+            if stat.st_mtime_ns != info['mtime_ns']:
+                raise ValueError(f'Extracted file changed since verified extraction: {path}')
+        elif sha256(path) != info['sha256']:
             raise ValueError(f'Extracted file changed since verified extraction: {path}')
     released, classes = release_tables(root)
     released = add_plate_maps(released, root, inventory)
@@ -206,7 +219,12 @@ def load_preflight(path):
         raise ValueError('Extraction receipt changed after preflight')
     for name, info in receipt['files'].items():
         stat = (crops / name).stat()
-        if stat.st_size != info['size'] or stat.st_mtime_ns != info['mtime_ns']:
+        if stat.st_size != info['size']:
+            raise ValueError(f'Crop file changed after preflight: {name}')
+        if 'mtime_ns' in info:
+            if stat.st_mtime_ns != info['mtime_ns']:
+                raise ValueError(f'Crop file changed after preflight: {name}')
+        elif sha256(crops / name) != info['sha256']:
             raise ValueError(f'Crop file changed after preflight: {name}')
     return (pd.read_parquet(path / 'manifest.parquet'),
             json.loads((path / 'class_index.json').read_text()),

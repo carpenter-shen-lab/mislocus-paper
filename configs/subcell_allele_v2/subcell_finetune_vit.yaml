@@ -1,4 +1,5 @@
 # Scientific settings are fixed in subcell_protocol.py and saved in run.json.
+# Default seed-42 alias: shares the same output directory as subcell_finetune_vit_s42.yaml.
 protocol: subcell-allele-rybg-v2
 family: vit
 seed: 42

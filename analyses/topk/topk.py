@@ -25,7 +25,7 @@ CPU only; XGB tree_method hist, n_jobs=1 per classifier, parallel across spawned
 from __future__ import annotations
 import sys as _sys, pathlib as _pl  # legacy roots of the original analysis host (paper/paths.py); set MISLOCUS_DATA and
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / 'paper'))  # MISLOCUS_WORK (outputs and unreleased inputs)
-from paths import WORK, RUN002, WS  # noqa: E402,F401
+from paths import RUN002, WS  # noqa: E402,F401
 
 import json, os, sys, time, hashlib, shutil, traceback
 from pathlib import Path
@@ -36,8 +36,9 @@ import polars as pl
 WT = Path(__file__).resolve().parents[2]   # repository root (configs/analysis/specs, annotations); the #7 run used the identical files of its worktree
 DATA = (WS + 'data/representations')
 R002 = (RUN002 + '')
-OUT = (WORK + 'runs/issue-7/topk/out')
-CACHE = (WORK + 'runs/issue-7/topk/cache')
+WORK_OUT = Path(os.environ.get('MISLOCUS_WORK', WT / 'work')) / 'topk'
+OUT = WORK_OUT / 'out'
+CACHE = WORK_OUT / 'cache'
 BATCHES = ['2024_01_23_Batch_7', '2024_02_06_Batch_8', '2025_01_27_Batch_13',
            '2025_01_28_Batch_14', '2025_03_17_Batch_15', '2025_03_17_Batch_16']
 KS = [10, 25, 50, 100, 200]
@@ -282,15 +283,34 @@ def _hpa_job(job):
         return dest, traceback.format_exc()[-800:]
 
 
-def stage_hpa(workers):
+def stage_hpa(workers, pooled_dir=None):
     from prot_loc_benchmark.workflows.features import load_artifact
+    pooled_override = (
+        Path(pooled_dir)
+        if pooled_dir is not None
+        else (Path(os.environ['MISLOCUS_POOLED_DIR']) if os.environ.get('MISLOCUS_POOLED_DIR') else None)
+    )
     for setting, (model, channel) in SETTINGS.items():
         p = CACHE / 'pooled' / f'{model}.arrow'
-        frame, spec, _ = load_artifact(R002 / 'pooled' / model / 'features.parquet', R002 / 'pooled' / model / 'feature-spec.json')
+        model_pooled = (pooled_override / model) if pooled_override is not None else None
+        if model_pooled is not None and (model_pooled / 'feature-spec.json').is_file():
+            frame, spec, _ = load_artifact(model_pooled / 'features.parquet', model_pooled / 'feature-spec.json')
+            feats = spec['channels'][channel]
+        else:
+            parquet_path = (
+                (model_pooled / 'features.parquet')
+                if (model_pooled is not None and (model_pooled / 'features.parquet').is_file())
+                else (R002 / 'pooled' / model / 'features.parquet')
+            )
+            frame = pl.read_parquet(parquet_path)
+            batch_specs = [json.loads((WT / 'configs/analysis/specs' / model / f'{b}.json').read_text()) for b in BATCHES]
+            common = set.intersection(*(set(s['channels'][channel]) for s in batch_specs))
+            feats = sorted(common & set(frame.columns))
+            if not feats:
+                raise ValueError(f'Empty common HPA feature intersection for {setting}')
         if not p.exists():
             p.parent.mkdir(parents=True, exist_ok=True)
             frame.write_ipc(p, compression='uncompressed')
-        feats = spec['channels'][channel]
         jobs = [(setting, K, sel, f) for K, sel, f in subsets_for(setting, feats, 100 + SETTING_KEY[setting])]
         (OUT / 'hpa' / setting.replace(':', '-')).mkdir(parents=True, exist_ok=True)
         with _ctx().Pool(workers, initializer=_init_frame, initargs=(str(p),)) as pool:
@@ -309,4 +329,10 @@ if __name__ == '__main__':
     elif cmd == 'pa':
         stage_pa(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else None)
     elif cmd == 'hpa':
-        stage_hpa(int(sys.argv[2]))
+        rest = sys.argv[2:]
+        pooled_dir = None
+        if '--pooled-dir' in rest:
+            idx = rest.index('--pooled-dir')
+            pooled_dir = rest[idx + 1]
+            del rest[idx:idx + 2]
+        stage_hpa(int(rest[0]), pooled_dir=pooled_dir)

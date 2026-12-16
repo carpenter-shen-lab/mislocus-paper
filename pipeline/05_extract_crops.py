@@ -28,6 +28,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import queue
 import threading
 import time
@@ -38,7 +39,6 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-import tifffile
 from loguru import logger
 from tqdm import tqdm
 
@@ -48,16 +48,29 @@ from prot_loc_benchmark.config import (
     FOCUS_BATCHES,
     SINGLE_CELL_CROPS_DIR,
 )
+from prot_loc_benchmark.preprocessing.crop import crop_cells_gpu, get_gpu_memory_info
 
-try:
-    import cupy as cp
 
-    from prot_loc_benchmark.preprocessing.crop import crop_cells_gpu, get_gpu_memory_info
+def _import_tifffile():
+    try:
+        import tifffile
+    except ImportError as exc:
+        raise ImportError(
+            "tifffile is required for crop extraction; install the 'raw-qc' optional extra "
+            "(e.g. `pip install -e '.[raw-qc]'`)."
+        ) from exc
+    return tifffile
 
-    HAS_CUPY = True
-except ImportError:
-    HAS_CUPY = False
-    cp = None
+
+def _import_cupy():
+    try:
+        import cupy as cp
+    except ImportError as exc:
+        raise ImportError(
+            "cupy is required for GPU crop extraction; install the 'raw-qc' optional extra "
+            "(e.g. `pip install -e '.[raw-qc]'`)."
+        ) from exc
+    return cp
 
 CHANNELS = ["dna", "gfp", "agp", "mito"]
 TIFF_COLS = ["DNA_tiffpath", "GFP_tiffpath", "AGP_tiffpath", "Mito_tiffpath"]
@@ -110,6 +123,7 @@ class ProcessedBatch:
 def _load_site_worker(args):
     """Worker: load 4-channel TIFFs for one site. Returns (site_id, images_dict, site_df) or None."""
     site_id, site_df = args
+    tifffile = _import_tifffile()
     try:
         images = {}
         for ch, col in zip(CHANNELS, TIFF_COLS):
@@ -199,6 +213,7 @@ def process_batch_gpu(batch: SiteBatch, config: PipelineConfig) -> ProcessedBatc
         )
 
     # Transfer raw uint16 images to GPU (no normalization)
+    cp = _import_cupy()
     images_gpu = {}
     for ch in CHANNELS:
         images_gpu[ch] = cp.asarray(batch.images[ch])
@@ -277,7 +292,7 @@ class AsyncCropWriter:
             self.write_queue.task_done()
 
     def _save_allele(self, allele: str, data: dict) -> int:
-        """Save one allele's crops + metadata to disk."""
+        """Save one allele's crops + metadata atomically via .tmp + os.replace."""
         safe_name = allele.replace("/", "_").replace("\\", "_")
         allele_dir = self.output_dir / safe_name
         allele_dir.mkdir(parents=True, exist_ok=True)
@@ -285,9 +300,15 @@ class AsyncCropWriter:
         n = len(data["metadata_rows"])
         for ch in CHANNELS:
             arr = np.stack(data[ch], axis=0) if data[ch] else np.array([], dtype=np.uint16)
-            np.save(allele_dir / f"{ch}.npy", arr)
+            final_npy = allele_dir / f"{ch}.npy"
+            tmp_npy = allele_dir / f".{ch}.npy.tmp"
+            with open(tmp_npy, "wb") as fh:
+                np.save(fh, arr)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp_npy, final_npy)
 
-        # Save metadata parquet
+        # Save metadata parquet atomically
         meta_df = pl.DataFrame(data["metadata_rows"]).select([
             "Metadata_CellID",
             "Metadata_Plate",
@@ -298,7 +319,10 @@ class AsyncCropWriter:
             "Nuclei_AreaShape_Center_X",
             "Nuclei_AreaShape_Center_Y",
         ])
-        meta_df.write_parquet(allele_dir / "metadata.parquet")
+        final_meta = allele_dir / "metadata.parquet"
+        tmp_meta = allele_dir / ".metadata.parquet.tmp"
+        meta_df.write_parquet(tmp_meta)
+        os.replace(tmp_meta, final_meta)
         return n
 
     def finish(self) -> int:
@@ -327,6 +351,43 @@ class AsyncCropWriter:
 # =============================================================================
 
 
+def partition_alleles_for_gpu(alleles: list[str], gpu_id: int, num_gpus: int) -> list[str]:
+    """Deterministically assign disjoint Metadata_gene_allele subsets across GPU workers."""
+    if num_gpus < 1:
+        raise ValueError(f"num_gpus must be >= 1, got {num_gpus}")
+    if not (0 <= gpu_id < num_gpus):
+        raise ValueError(f"gpu_id must be in [0, {num_gpus}), got {gpu_id}")
+    return [
+        allele
+        for allele in sorted(set(alleles))
+        if int(hashlib.md5(allele.encode()).hexdigest(), 16) % num_gpus == gpu_id
+    ]
+
+
+def _is_allele_complete(output_dir: Path, allele: str, expected_rows: int) -> bool:
+    """Return True iff metadata.parquet and all 4 .npy files exist with matching row count."""
+    safe_name = allele.replace("/", "_").replace("\\", "_")
+    allele_dir = output_dir / safe_name
+    meta_path = allele_dir / "metadata.parquet"
+    if not meta_path.is_file():
+        return False
+    for ch in CHANNELS:
+        npy_path = allele_dir / f"{ch}.npy"
+        if not npy_path.is_file():
+            return False
+    try:
+        meta_rows = pl.read_parquet(meta_path).height
+        if meta_rows != expected_rows:
+            return False
+        for ch in CHANNELS:
+            arr = np.load(allele_dir / f"{ch}.npy", mmap_mode="r", allow_pickle=False)
+            if arr.shape[0] != expected_rows:
+                return False
+    except Exception:
+        return False
+    return True
+
+
 def _checkpoint_path(output_dir: Path, batch_id: str, gpu_id: int) -> Path:
     return output_dir / ".checkpoints" / f"{batch_id}_gpu{gpu_id}.json"
 
@@ -335,13 +396,17 @@ def load_checkpoint(path: Path) -> dict:
     if path.exists():
         with open(path) as f:
             return json.load(f)
-    return {"completed_plates": [], "processed_cells": 0}
+    return {"completed_alleles": [], "processed_cells": 0}
 
 
 def save_checkpoint(path: Path, data: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w") as f:
+    tmp = path.with_name(f".{path.name}.tmp")
+    with open(tmp, "w") as f:
         json.dump(data, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 # =============================================================================
@@ -358,8 +423,8 @@ def run_pipeline(
     config: PipelineConfig | None = None,
 ):
     """Run the GPU crop extraction pipeline for a batch."""
-    if not HAS_CUPY:
-        raise RuntimeError("CuPy not available. Install with: pip install cupy-cuda12x")
+    _import_tifffile()
+    cp = _import_cupy()
 
     if config is None:
         config = PipelineConfig()
@@ -382,24 +447,31 @@ def run_pipeline(
     manifest = pl.read_parquet(manifest_path)
     logger.info(f"Manifest: {len(manifest):,} cells, {manifest.select('Metadata_SiteID').n_unique():,} sites")
 
-    # Multi-GPU plate assignment
+    # Multi-GPU disjoint allele assignment (prevents cross-GPU write races on shared allele dirs)
     if num_gpus > 1:
-        plates = manifest.select("Metadata_Plate").unique().to_series().to_list()
-        my_plates = [
-            p for p in plates
-            if int(hashlib.md5(p.encode()).hexdigest(), 16) % num_gpus == gpu_id
-        ]
-        manifest = manifest.filter(pl.col("Metadata_Plate").is_in(my_plates))
-        logger.info(f"GPU {gpu_id}: {len(my_plates)} plates, {len(manifest):,} cells")
+        all_alleles = manifest.select("Metadata_gene_allele").unique().to_series().to_list()
+        partitions = [set(partition_alleles_for_gpu(all_alleles, g, num_gpus)) for g in range(num_gpus)]
+        for i in range(num_gpus):
+            for j in range(i + 1, num_gpus):
+                assert not (partitions[i] & partitions[j]), "Allele partition overlap across GPU workers"
+        my_alleles = sorted(partitions[gpu_id])
+        manifest = manifest.filter(pl.col("Metadata_gene_allele").is_in(my_alleles))
+        logger.info(f"GPU {gpu_id}: {len(my_alleles)} alleles, {len(manifest):,} cells")
 
-    # Checkpoint
+    # Resume check: skip only alleles already durably and completely written on disk
     output_dir = SINGLE_CELL_CROPS_DIR / batch_id
     ckpt_path = _checkpoint_path(SINGLE_CELL_CROPS_DIR, batch_id, gpu_id)
-    ckpt = load_checkpoint(ckpt_path) if resume else {"completed_plates": [], "processed_cells": 0}
 
-    if resume and ckpt["completed_plates"]:
-        manifest = manifest.filter(~pl.col("Metadata_Plate").is_in(ckpt["completed_plates"]))
-        logger.info(f"Resuming: {len(ckpt['completed_plates'])} plates done, {len(manifest):,} cells remaining")
+    if resume:
+        counts = manifest.group_by("Metadata_gene_allele").len()
+        done_alleles = [
+            row["Metadata_gene_allele"]
+            for row in counts.iter_rows(named=True)
+            if _is_allele_complete(output_dir, row["Metadata_gene_allele"], int(row["len"]))
+        ]
+        if done_alleles:
+            manifest = manifest.filter(~pl.col("Metadata_gene_allele").is_in(done_alleles))
+            logger.info(f"Resuming: {len(done_alleles)} alleles complete on disk, {len(manifest):,} cells remaining")
 
     if len(manifest) == 0:
         logger.info("No cells to process!")
@@ -422,7 +494,7 @@ def run_pipeline(
     crop_writer = AsyncCropWriter(output_dir, num_threads=config.num_write_threads)
     crop_writer.start()
 
-    # Process by plate for checkpointing
+    # Process by plate (no premature per-plate checkpoint before allele NPYs are flushed)
     plates = manifest.select("Metadata_Plate").unique().to_series().to_list()
     total_cells = 0
 
@@ -459,15 +531,18 @@ def run_pipeline(
         pbar.close()
 
         total_cells += plate_cells
-        ckpt["completed_plates"].append(plate)
-        ckpt["processed_cells"] += plate_cells
-        save_checkpoint(ckpt_path, ckpt)
-
         elapsed = time.time() - plate_t0
         logger.info(f"  Done: {plate_cells:,} cells, {elapsed:.1f}s")
 
-    # Finish writing
+    # Finish writing durably BEFORE recording completion checkpoint
     n_alleles = crop_writer.finish()
+    save_checkpoint(
+        ckpt_path,
+        {
+            "completed_alleles": sorted(crop_writer.all_crops.keys()),
+            "processed_cells": total_cells,
+        },
+    )
 
     # Report
     mem = get_gpu_memory_info()

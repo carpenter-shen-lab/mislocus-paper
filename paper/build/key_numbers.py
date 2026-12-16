@@ -218,7 +218,7 @@ def claim(id_, file, quote, expect=None, source='', generator='', kind='data', n
 
 
 # ---- dataset and design constants (submitted text, unchanged)
-INV = 'sections/allele_inventory_table.tex (submitted, unchanged; released crop manifest, HF anonymous-xyz96/MisLocus@74f63113)'
+INV = 'sections/allele_inventory_table.tex (submitted, unchanged; released crop manifest, HF carpenter-shen-lab/MisLocus)'
 
 
 def inv(row, col_=1):
@@ -274,7 +274,7 @@ claim('abs-pa-best', ABS, 'a SubCell model fine-tuned on MisLocus best aligns wi
       note='Point estimates only: SC ft/ViT tops PA expert AUROC (0.88), PA within-gene ClinVar (0.689; SC ft 3ch/MAE 0.686, both print as 0.69) and HPA (0.079); CIs overlap other settings. Against the blinded majority labels SC ft/ViT is not first under PA (0.935; MorphEM GFP 0.946, SC frozen 3ch/ViT 0.945).')
 # abs-context-chance retired: the abstract sentence on non-protein stain intensity was commented out at 522d08d (co-author 35678b0)
 claim('int-lacoste', INT, 'profiled 3,448 genetic variants across 1,269 proteins and reported mislocalization in 16% of pathogenic', None, 'Lacoste et al. 2024 (literature)', '-', 'constant')
-claim('int-cells', INT, '3,332,309 high-quality single-cell images', None, 'released crop manifest (HF anonymous-xyz96/MisLocus@74f63113)', 'submitted text', 'constant')
+claim('int-cells', INT, '3,332,309 high-quality single-cell images', None, 'released crop manifest (HF carpenter-shen-lab/MisLocus)', 'submitted text', 'constant')
 claim('int-bio', INT, 'including 3,002,837 images from the biological cohort of 250 reference proteins and 1,291 protein variants', None, 'released crop manifest; allele inventory', 'submitted text', 'constant')
 claim('int-19', INT, 'we benchmark 19 feature sets', lambda: f'we benchmark {len(img(PA_()))} feature sets', 'image settings in Table 1 (all)', T1PROF)
 claim('dat-384', DAT, '384-well plates', None, 'assay design', '-', 'constant')
@@ -1117,7 +1117,7 @@ claim('let-f1rho', LET, '(Spearman ρ = 0.96)', None, 'evidence/repro/setting-co
 for row in ('Tested proteins', 'Reference proteins', 'Variant proteins', 'Unique genes', 'Paired reference proteins', 'Paired variant proteins',
             'Median variants per paired reference protein', 'Maximum variants per paired reference protein'):
     claim(f'inv-{row}', '6-1_dataset_preprocessing.tex', f"{row} & {inv(row, 1)} & {inv(row, 2)}", None,
-          'designed platemaps vs released crop manifest (HF anonymous-xyz96/MisLocus@74f63113)', 'submitted table, unchanged', 'constant')
+          'designed platemaps vs released crop manifest (HF carpenter-shen-lab/MisLocus)', 'submitted table, unchanged', 'constant')
 claim('cap-f4-thr', 'sections/fig2_hpa_localization.tex', '*** \\(p<0.001\\), ** \\(p<0.01\\), * \\(p<0.05\\)'.replace('\\\\', '\\'), None, 'significance thresholds', '-', 'constant')
 claim('cap-pb-2', '6-4_supp_results.tex', '(*** $p<0.001$, ** $p<0.01$, * $p<0.05$)', None, 'significance thresholds', '-', 'constant')
 claim('cap-t1-ci', 'sections/tab1_detection_profile.tex', '95% CI', None, 'confidence level', '-', 'constant')

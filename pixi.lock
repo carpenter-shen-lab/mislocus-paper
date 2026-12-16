@@ -10077,6 +10077,9 @@ packages:
   timestamp: 1628062930777
 - pypi: .
   name: prot-loc-benchmark
+  requires_dist:
+  - tifffile>=2024.1 ; extra == 'raw-qc'
+  - cupy-cuda12x ; extra == 'raw-qc'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/carpenter-shen-lab/mislocus.git?tag=v1.0.1#59955cd04b050ec39c1e8d1bebfe59298c933f89
   name: mislocus

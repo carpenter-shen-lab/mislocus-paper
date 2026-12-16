@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Extract embeddings from fine-tuned SubCell checkpoints.
+"""DEPRECATED legacy SubCell fine-tuned embedding extractor (kept for historical compatibility).
+
+Use the canonical allele-v2 extractor instead:
+  - Entrypoint: pipeline/08d_extract_subcell_allele_v2.py
+  - Core:       src/prot_loc_benchmark/representations/subcell_extract.py
+
+Extract embeddings from fine-tuned SubCell checkpoints.
 
 Uses the same HPA-scale preprocessing as frozen extraction (08a):
   128×128 → 7.47× bilinear → center-crop 448 → min-max normalize

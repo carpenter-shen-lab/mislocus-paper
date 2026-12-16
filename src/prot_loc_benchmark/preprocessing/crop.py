@@ -12,18 +12,23 @@ in one GPU operation via broadcasting — no Python loops over images.
 
 
 
-try:
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
     import cupy as cp
 
-    HAS_CUPY = True
-except ImportError:
-    HAS_CUPY = False
-    cp = None
 
-
-def _check_cupy():
-    if not HAS_CUPY:
-        raise RuntimeError("CuPy not available. Install with: pip install cupy-cuda12x")
+def _import_cupy():
+    try:
+        import cupy as cp
+    except ImportError as exc:
+        raise ImportError(
+            "cupy is required for GPU crop extraction; install the 'raw-qc' optional extra "
+            "(e.g. `pip install -e '.[raw-qc]'`)."
+        ) from exc
+    return cp
 
 
 def normalize_batch_gpu(
@@ -47,7 +52,7 @@ def normalize_batch_gpu(
     cp.ndarray
         Normalized batch, shape (N, H, W), dtype float32, values in [0, 1]
     """
-    _check_cupy()
+    cp = _import_cupy()
 
     N = batch_gpu.shape[0]
     batch_f64 = batch_gpu.astype(cp.float64)
@@ -100,7 +105,7 @@ def crop_cells_gpu(
     cp.ndarray
         Cropped patches, shape (M, crop_size, crop_size), same dtype as input
     """
-    _check_cupy()
+    cp = _import_cupy()
 
     M = len(y_coords)
     crop_size = 2 * crop_half
@@ -126,7 +131,7 @@ def crop_cells_gpu(
 
 def get_gpu_memory_info() -> dict:
     """Get current GPU memory usage in MB."""
-    _check_cupy()
+    cp = _import_cupy()
     device = cp.cuda.Device()
     free_mem, total_mem = device.mem_info
     pool = cp.get_default_memory_pool()

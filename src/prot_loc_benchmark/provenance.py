@@ -62,7 +62,7 @@ def save_json(path, value):
 
 def source_files():
     paths = []
-    for directory in ('src', 'scripts', 'configs', 'tests', 'vendor/subcell_embed', 'vendor/subcellportable'):
+    for directory in ('src', 'pipeline', 'scripts', 'configs', 'tests', 'vendor/subcell_embed', 'vendor/subcellportable'):
         paths.extend(p for p in (REPO_ROOT / directory).rglob('*')
                      if p.is_file() and p.suffix in ('.py', '.yaml', '.md'))
     paths.extend(REPO_ROOT / p for p in ('pyproject.toml', 'pixi.lock'))
@@ -98,10 +98,15 @@ def capture_source(output):
             manifest[name] = hashlib.sha256(content).hexdigest()
             digest.update(name.encode())
             digest.update(content)
+    try:
+        git_head = subprocess.check_output(['git', '-C', str(REPO_ROOT), 'rev-parse', 'HEAD'], text=True, stderr=subprocess.DEVNULL).strip()
+        git_status = subprocess.check_output(['git', '-C', str(REPO_ROOT), 'status', '--porcelain'], text=True, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        git_head, git_status = None, None
     save_json(output / 'source.json', {'code_sha256': digest.hexdigest(), 'archive_sha256': sha256(path),
                                       'files': manifest,
-                                      'git_head': subprocess.check_output(['git', '-C', str(REPO_ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
-                                      'git_status': subprocess.check_output(['git', '-C', str(REPO_ROOT), 'status', '--porcelain'], text=True)})
+                                      'git_head': git_head,
+                                      'git_status': git_status})
 
 
 def verify_source(output, expected_code_sha256):
@@ -143,23 +148,27 @@ _git_cache: dict | None = None
 
 
 def get_git_info() -> dict:
-    """Return ``{"commit": "<short-hash>", "dirty": bool}``; cached per process."""
+    """Return ``{"commit": "<short-hash>" | None, "dirty": bool | None}``; cached per process."""
     global _git_cache
     if _git_cache is not None:
         return _git_cache
 
     import subprocess
 
+    if not (REPO_ROOT / ".git").exists():
+        _git_cache = {"commit": None, "dirty": None}
+        return _git_cache
     try:
-        commit = (
-            subprocess.run(
-                ["git", "rev-parse", "--short", "HEAD"],
-                capture_output=True,
-                text=True,
-                cwd=REPO_ROOT,
-            )
-            .stdout.strip()
+        rev = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            cwd=REPO_ROOT,
         )
+        if rev.returncode != 0:
+            _git_cache = {"commit": None, "dirty": None}
+            return _git_cache
+        commit = rev.stdout.strip() or None
         dirty = (
             subprocess.run(
                 ["git", "diff", "--quiet"],
@@ -169,8 +178,8 @@ def get_git_info() -> dict:
             != 0
         )
     except FileNotFoundError:
-        commit = "unknown"
-        dirty = False
+        commit = None
+        dirty = None
 
     _git_cache = {"commit": commit, "dirty": dirty}
     return _git_cache

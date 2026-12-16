@@ -44,7 +44,6 @@ from pathlib import Path
 import duckdb
 import numpy as np
 import polars as pl
-import tifffile
 from loguru import logger
 from tqdm import tqdm
 
@@ -64,6 +63,23 @@ from prot_loc_benchmark.config import (
 from prot_loc_benchmark.preprocessing.image_quality import compute_image_quality
 
 ALL_METRIC_KEYS = SITE_QC_LOW_IS_BAD + SITE_QC_HIGH_IS_BAD
+
+
+def _import_tifffile():
+    try:
+        import tifffile
+    except ImportError as exc:
+        raise ImportError(
+            "tifffile is required for site image QC; install the 'raw-qc' optional extra "
+            "(e.g. `pip install -e '.[raw-qc]'`)."
+        ) from exc
+    return tifffile
+
+
+def resolve_site_qc_output_dir(batch_id: str, plate_filter: str | None = None) -> Path:
+    """Return full-batch output directory, or plate-scoped subdir when --plate is set."""
+    base = SITE_QC_DIR / batch_id
+    return base / "plates" / plate_filter if plate_filter else base
 
 
 # ── Site enumeration ─────────────────────────────────────────────────────
@@ -159,6 +175,7 @@ def _compute_one_tiff(args: tuple) -> dict | None:
     Returns: dict with plate, well, site, channel, 9 metrics, tiff_path.
     """
     plate, well, site, channel, tiff_path = args
+    tifffile = _import_tifffile()
     try:
         img = tifffile.imread(tiff_path)
     except (FileNotFoundError, Exception) as e:
@@ -517,6 +534,7 @@ def run_site_qc(
     Returns output directory path.
     """
     t0 = time.time()
+    _import_tifffile()
     logger.info(f"{'='*60}")
     logger.info(f"Site QC: {batch_id}" + (f" (plate={plate_filter})" if plate_filter else ""))
     logger.info(f"  Parameters: num_mad={num_mad}, min_flagged={min_flagged_metrics}")
@@ -583,8 +601,8 @@ def run_site_qc(
         f"({dropped_wells/max(well_qc_flags.height,1)*100:.1f}%)"
     )
 
-    # 5. Save outputs
-    out_dir = SITE_QC_DIR / batch_id
+    # 5. Save outputs (plate-filtered runs stay isolated under plates/<plate>)
+    out_dir = resolve_site_qc_output_dir(batch_id, plate_filter)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     site_metrics.write_parquet(out_dir / "site_metrics.parquet")

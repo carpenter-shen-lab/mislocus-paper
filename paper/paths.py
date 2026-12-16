@@ -32,8 +32,10 @@ WS_REP_DIRS = {
     'subcell_portable_rbg_vit': 'sc-frozen-3ch-vit',
     'subcell_portable_rbg_mae': 'sc-frozen-3ch-mae',
     'vit': 'morphem',
+    'morphem': 'morphem',
     'cytoself': 'cytoself',
     'dinov3_vits': 'dinov3-vits',
+    'dino_vits16': 'dinov3-vits',
 }
 LEGACY_DIRS = [  # runs/<legacy> -> results/<new>; sub-folders kept
     ('issue-28/reports/', 'reports/'), ('issue-18/reports/v2-001/', 'reports/protocol-v2/'),
@@ -114,6 +116,10 @@ def resolve(legacy: str) -> str:
     elif s.startswith(RUN002_PREFIX + 'scores/'):
         rest = s[len(RUN002_PREFIX + 'scores/'):]
         return str(data_root() / 'results' / _score_path('run002', rest))
+    elif s.startswith(RUN002_PREFIX + 'pooled/'):
+        parts = s[len(RUN002_PREFIX + 'pooled/'):].split('/')
+        if len(parts) == 2 and parts[0] in WS_REP_DIRS and parts[1] == 'features.parquet':
+            return str(data_root() / 'features' / WS_REP_DIRS[parts[0]] / 'pooled.parquet')
     elif s == WS_PREFIX + 'data/metadata/allele_inventory.parquet':
         return str(data_root() / 'manifest/alleles.parquet')
     elif s.startswith(WS_PREFIX + 'data/representations/'):

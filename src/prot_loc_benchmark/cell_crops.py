@@ -5,6 +5,7 @@ split assignment, vocabulary fitting, model weights or training dependencies.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import platform
 import re
@@ -33,20 +34,62 @@ class _HashingReader:
 
 
 def release_inventory(root, *, extra_paths=()):
-    """Pin all released crop shards/manifests; optional additional consumer inputs."""
+    """Pin all released crop shards/manifests; supports git/LFS checkouts and HF snapshots."""
     root = Path(root).resolve()
+    manifest_re = re.compile(r'manifest/manifest_Batch_\d+\.parquet')
 
-    def git(*args):
-        return subprocess.check_output(
-            ['git', '-c', f'safe.directory={root}', '-C', str(root), *args], text=True).strip()
+    if (root / '.git').exists():
+        def git(*args):
+            return subprocess.check_output(
+                ['git', '-c', f'safe.directory={root}', '-C', str(root), *args], text=True).strip()
 
-    revision = git('rev-parse', 'HEAD')
-    remote = git('remote', 'get-url', 'origin')
-    if not re.fullmatch(r'[0-9a-f]{40}', revision) or 'huggingface.co/datasets/' not in remote:
-        raise ValueError('Expected a pinned local Hugging Face dataset checkout')
-    paths = git('ls-tree', '-r', '--name-only', revision).splitlines()
-    manifests = {p for p in paths if p.startswith('manifest/')}
-    shards = {p for p in paths if p.startswith('single_cell_crops/') and p.endswith('.tar.gz')}
+        revision = git('rev-parse', 'HEAD')
+        remote = git('remote', 'get-url', 'origin')
+        if not re.fullmatch(r'[0-9a-f]{40}', revision) or 'huggingface.co/datasets/' not in remote:
+            raise ValueError('Expected a pinned local Hugging Face dataset checkout')
+        paths = git('ls-tree', '-r', '--name-only', revision).splitlines()
+        manifests = {p for p in paths if manifest_re.fullmatch(p)}
+        shards = {p for p in paths if p.startswith('single_cell_crops/') and p.endswith('.tar.gz')}
+        if not manifests or not shards:
+            raise ValueError('Release must contain crop shards and canonical manifests')
+        batches = set()
+        for path in shards:
+            parts = PurePosixPath(path).parts
+            if len(parts) != 3 or not re.fullmatch(r'.+_Batch_[0-9]+', parts[1]):
+                raise ValueError(f'Unexpected crop shard path: {path}')
+            batches.add(parts[1])
+        expected = {f'manifest/manifest_Batch_{b.rsplit("_", 1)[1]}.parquet' for b in batches}
+        if manifests != expected:
+            raise ValueError('Crop batches and release manifests do not agree')
+        selected = manifests | shards | set(extra_paths)
+        if not selected.issubset(paths):
+            raise ValueError('Missing requested release inputs')
+        files = {}
+        for path in sorted(selected):
+            pointer = git('show', f'{revision}:{path}')
+            oid = re.search(r'^oid sha256:([0-9a-f]{64})$', pointer, re.M)
+            size = re.search(r'^size (\d+)$', pointer, re.M)
+            if oid is None or size is None:
+                raise ValueError(f'Expected LFS content hash for {path}')
+            local = root / path
+            if local.stat().st_size != int(size[1]):
+                raise ValueError(f'Incomplete/LFS-pointer download: {local}')
+            files[path] = {'sha256': oid[1], 'size': int(size[1])}
+            if path in manifests and sha256(local) != oid[1]:
+                raise ValueError(f'Manifest differs from pinned revision: {local}')
+        return {'revision': revision, 'remote': remote, 'files': files}
+
+    manifest_dir = root / 'manifest'
+    crops_dir = root / 'single_cell_crops'
+    manifests = (
+        {p.relative_to(root).as_posix() for p in manifest_dir.iterdir()
+         if p.is_file() and manifest_re.fullmatch(p.relative_to(root).as_posix())}
+        if manifest_dir.is_dir() else set()
+    )
+    shards = (
+        {p.relative_to(root).as_posix() for p in crops_dir.rglob('*.tar.gz') if p.is_file()}
+        if crops_dir.is_dir() else set()
+    )
     if not manifests or not shards:
         raise ValueError('Release must contain crop shards and canonical manifests')
     batches = set()
@@ -59,22 +102,31 @@ def release_inventory(root, *, extra_paths=()):
     if manifests != expected:
         raise ValueError('Crop batches and release manifests do not agree')
     selected = manifests | shards | set(extra_paths)
-    if not selected.issubset(paths):
+    if any(not (root / p).is_file() for p in selected):
         raise ValueError('Missing requested release inputs')
+    prov = {}
+    prov_path = root / 'PROVENANCE.tsv'
+    if prov_path.is_file():
+        with prov_path.open(newline='') as fh:
+            for row in csv.DictReader(fh, delimiter='\t'):
+                prov[row['path']] = {'sha256': row['sha256'], 'size': int(row['bytes'])}
     files = {}
     for path in sorted(selected):
-        pointer = git('show', f'{revision}:{path}')
-        oid = re.search(r'^oid sha256:([0-9a-f]{64})$', pointer, re.M)
-        size = re.search(r'^size (\d+)$', pointer, re.M)
-        if oid is None or size is None:
-            raise ValueError(f'Expected LFS content hash for {path}')
         local = root / path
-        if local.stat().st_size != int(size[1]):
-            raise ValueError(f'Incomplete/LFS-pointer download: {local}')
-        files[path] = {'sha256': oid[1], 'size': int(size[1])}
-        if path in manifests and sha256(local) != oid[1]:
-            raise ValueError(f'Manifest differs from pinned revision: {local}')
-    return {'revision': revision, 'remote': remote, 'files': files}
+        if path in prov:
+            if local.stat().st_size != prov[path]['size']:
+                raise ValueError(f'Incomplete/size mismatch download: {local}')
+            if path in manifests and sha256(local) != prov[path]['sha256']:
+                raise ValueError(f'Manifest differs from pinned provenance: {local}')
+            files[path] = prov[path]
+        else:
+            files[path] = {'sha256': sha256(local), 'size': local.stat().st_size}
+    return {
+        'remote': 'https://huggingface.co/datasets/carpenter-shen-lab/MisLocus',
+        'repository': 'carpenter-shen-lab/MisLocus',
+        'revision': None,
+        'files': files,
+    }
 
 
 def verify_crops(crops):

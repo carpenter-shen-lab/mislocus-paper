@@ -69,9 +69,13 @@ def main():
     world = int(os.environ.get('WORLD_SIZE', '1'))
     if world != config['devices']:
         parser.error('Launch with torchrun --nproc_per_node=config.devices (do not infer global batch from visible GPUs)')
+    try:
+        git_head = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True, stderr=subprocess.DEVNULL).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        git_head = None
     identity = {'config': config, 'resolved': resolved_protocol(config['family']), 'data': evidence,
                 'code_sha256': code_fingerprint(),
-                'git_head': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
+                'git_head': git_head,
                 'world_size': world, 'kind': 'smoke' if args.smoke_updates else 'production',
                 'smoke_updates': args.smoke_updates}
     print(json.dumps(identity, indent=2), flush=True)

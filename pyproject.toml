@@ -6,6 +6,9 @@ license = "BSD-3-Clause"
 requires-python = ">= 3.12"
 dependencies = []
 
+[project.optional-dependencies]
+raw-qc = ["tifffile>=2024.1", "cupy-cuda12x"]
+
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -149,8 +152,8 @@ cuda = "12.4"
 [tool.pixi.feature.subcell.tasks]
 prepare-subcell          = "python pipeline/08a_prepare_subcell.py"
 extract-subcell          = "python pipeline/08a_extract_subcell_embeddings.py"
-train-subcell-finetune   = "python pipeline/08c_train_subcell_finetune.py"
-extract-subcell-finetune = "python pipeline/08d_extract_subcell_finetune_embeddings.py"
+train-subcell-finetune   = "python pipeline/08c_train_subcell_allele_v2.py"
+extract-subcell-finetune = "python pipeline/08d_extract_subcell_allele_v2.py"
 
 # ============================================================================
 # ENVIRONMENT: vit (MorphEm / HuggingFace ViT extraction)
