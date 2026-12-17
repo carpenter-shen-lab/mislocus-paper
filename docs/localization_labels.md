@@ -91,4 +91,4 @@ python pipeline/reports/31_localization_label_metrics.py \
   - NF2_Leu535Pro: the NF2 WT was imaged only in B7/B8, but the variants only in B13/B14;
   - ALK_Arg1275Gln is imaged as a positive control.
   - IMPDH1 has no WT in any batch, so the isoform-offset matches have no scores either.
-- **The labels come from a different assay** (HeLa, by eye). Agreement measures concordance with an external screen, not ground truth. An author `0` with a MisLocus hit is ambiguous: it could be a subtle shift, a morphology change or an intensity change. Intensity is addressed by the controls in #4.
+- **The labels come from a different assay** (HeLa, by eye). Agreement measures concordance with an external screen, not ground truth. An author `0` with a MisLocus hit is ambiguous: it could be a subtle shift, a morphology change or an intensity change. The intensity-matching controls address this last possibility.

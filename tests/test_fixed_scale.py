@@ -1,4 +1,4 @@
-"""Rebuttal #36 (sdcK Q3): fixed per-plate intensity scale for frozen SubCell."""
+"""Fixed per-plate intensity scale for frozen SubCell."""
 import importlib.util
 from pathlib import Path
 

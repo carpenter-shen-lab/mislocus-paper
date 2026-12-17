@@ -1,15 +1,15 @@
-# Rebuttal G (#9): trivial baselines and a natural-image encoder
+# Trivial baselines and a natural-image encoder
 
 **Historical study.** The [archived inputs](../configs/rebuttal_g/README.md) use the original
 experiment layout. For new runs, use the [reproduction guide](reproduce.md).
 
 **Question.** How much is possible trivially (intensity only, cell count), and how far does a general natural-image foundation model (DINOv3) get?
 
-**Protocol.** Everything is scored under protocol T4 v2 (`docs/protocol_v2.md`, #18) and compared with the 9 released settings re-scored under v2:
-- **XGB:** #18 `runs/issue-18/scoring/v2-attempt-001`.
+**Protocol.** Everything is scored under protocol T4 v2 (`docs/protocol_v2.md`) and compared with the 9 released settings re-scored under v2:
+- **XGB:** `runs/issue-18/scoring/v2-attempt-001`.
 - **PA, HPA:** run 002, with PA re-called under the Šidák rule.
 
-Every new setting goes into one combined `22_report_clinical.py` report per task, with the 9 reference settings. These reports reproduce #18's v2 hit calls for the 9 settings exactly, and adding the new settings does not change the shared allele support.
+Every new setting goes into one combined `22_report_clinical.py` report per task, with the 9 reference settings. These reports reproduce the original v2 hit calls for the 9 settings exactly, and adding the new settings does not change the shared allele support.
 
 ## Settings
 
@@ -19,9 +19,9 @@ Every new setting goes into one combined `22_report_clinical.py` report per task
   - GFP = the GFP column; Morph = DNA, AGP and Mito; ALL = all four.
 - **Source:**
   - The released CellProfiler features no longer contain these columns (feature selection removed them), so the `intensity_only` route in `channels.py` cannot run on the release.
-  - The values come from the plan 6b intensity tables, which use the same plate-RobustMAD normalization as the release. The plan 6b gate found max_abs_diff 0 against the released cells.
+  - The values come from the intensity tables used for matching, which use the same plate-RobustMAD normalization as the release. The alignment check found max_abs_diff 0 against the released cells.
   - They are joined onto the released metadata on Plate/well/ImageNumber/ObjectNumber, with 100% coverage.
-  - The released `Metadata_*` columns are kept. The plan 6b rebuild relabels `Metadata_gene_allele` values, and those labels are not used.
+  - The released `Metadata_*` columns are kept. The intensity-table rebuild relabels `Metadata_gene_allele` values, and those labels are not used.
   - Nothing is re-normalized (`analyses/baselines/make_baseline_payloads.py`).
 - **Caveat:** GFP has a single feature. Its PA/HPA cosine reduces to sign agreement with massive ties, so its PA/HPA values are not interpretable and are shown as n/a. XGB on a single feature is well defined.
 
@@ -71,7 +71,7 @@ Every new setting goes into one combined `22_report_clinical.py` report per task
 The combined v2 reports with the 9 reference settings and every baseline setting are released in `$MISLOCUS_DATA/results/reports/main` and built into the paper tables via `make paper`.
 
 **Report checks**
-- For the 9 settings the reports reproduce #18's v2 calls and gene-bootstrap CIs exactly.
+- For the 9 settings the reports reproduce the original v2 calls and gene-bootstrap CIs exactly.
 - Adding the baselines leaves the shared support unchanged (892 XGB / 912 PA complete pairs).
 
 **Hit rate does not separate trivial from learned representations.**

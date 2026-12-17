@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed per-plate, per-channel intensity scale for frozen SubCell (rebuttal #36, sdcK Q3).
+"""Fixed per-plate, per-channel intensity scale for frozen SubCell.
 
 Pre-declared in evidence/issue-36/SPEC.md. For every plate of the canonical v2 preflight:
 

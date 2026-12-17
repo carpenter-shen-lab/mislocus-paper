@@ -1,4 +1,4 @@
-# Rebuttal M (#29): context-only (no-GFP) features
+# Context-only (no-GFP) features
 
 **Historical study.** The original input manifest includes six unreleased DINO ViT-B inputs.
 See the [archive notes](../configs/rebuttal_m/README.md) before using these commands.
@@ -13,8 +13,8 @@ SubCell and Cytoself are excluded: both need a protein-channel input, and a blan
 |---|---|---|
 | `cellprofiler` / `NOGFP` | released CellProfiler ALL | ALL minus every feature whose name contains `GFP`: 743–894 of 917–1,091 |
 | `vit` / `NOGFP` (MorphEm) | released MorphEm bag-of-channels | `ViT_{dna,agp,mito}_*`: 1,152 of 1,536 |
-| `dino_vits16` / `NOGFP` | #9 DINOv3 ViT-S/16 | `dino_{dna,agp,mito}_*`: 1,152 of 1,536 |
-| `dino_vitb16` / `NOGFP` | #9 DINOv3 ViT-B/16 | `dino_{dna,agp,mito}_*`: 2,304 of 3,072 |
+| `dino_vits16` / `NOGFP` | DINOv3 ViT-S/16 | `dino_{dna,agp,mito}_*`: 1,152 of 1,536 |
+| `dino_vitb16` / `NOGFP` | DINOv3 ViT-B/16 | `dino_{dna,agp,mito}_*`: 2,304 of 3,072 |
 
 - **Construction.** Column selection on the parent payload (`src/prot_loc_benchmark/classification/nogfp.py`, `analyses/context_only/make_nogfp_config.py`).
   - The rule is broad: a column uses GFP if `gfp` occurs anywhere in its name, in any case.
@@ -28,19 +28,19 @@ SubCell and Cytoself are excluded: both need a protein-channel input, and a blan
 - **Protocol.** Everything is inherited from `configs/analysis/settings-v2.json`; only the scored settings change (`configs/rebuttal_m/settings-nogfp.json`).
   - XGB: 4 settings × 6 batches on GPU.
   - PA: copairs on CPU, Šidák re-call at reporting.
-  - HPA: pooled T4 `disease_wt`, run directly under `taskset`, as in #9.
+  - HPA: pooled T4 `disease_wt`, run directly under `taskset`, as in the baseline analysis.
 
 ## Reports
-- **Combined reports** (`analyses/context_only/run_nogfp_reports.py`). The base is issue #28's recorded `reports/main/commands.json`: scripts 22 (per task), 32, 27 and 31 over the 22 Table 1 settings, Šidák any-rule. Every argument is kept; the four NOGFP settings are appended to the two 22 reports and the outputs move to a new directory. The four analysis scripts are byte-identical to the ones #28 ran.
+- **Combined reports** (`analyses/context_only/run_nogfp_reports.py`). The base is the recorded `reports/main/commands.json`: scripts 22 (per task), 32, 27 and 31 over the 22 Table 1 settings, Šidák any-rule. Every argument is kept; the four NOGFP settings are appended to the two 22 reports and the outputs move to a new directory. The four analysis scripts are byte-identical to those used for the original reports.
 - **Reproduction checks.**
-  - `analyses/context_only/check_reproduction.py` compares every pre-existing row of every report table with #28's `reports/main`. All 26 tables match. The only differences are set-dependent columns (BH q-values and family sizes, ranks, P(top-k)) and float noise ≤ 2.3e-16.
-  - `analyses/context_only/nogfp_table.py` rebuilds the Table 1 columns with #28's selection logic and compares the 8 GFP/ALL rows with `table1.csv` cell by cell. All 432 non-q cells are identical. Only the BH q-columns change, because the family grows from 22 to 26 settings.
+  - `analyses/context_only/check_reproduction.py` compares every pre-existing row of every report table with the original `reports/main`. All 26 tables match. The only differences are set-dependent columns (BH q-values and family sizes, ranks, P(top-k)) and float noise ≤ 2.3e-16.
+  - `analyses/context_only/nogfp_table.py` rebuilds the Table 1 columns with the original selection logic and compares the 8 GFP/ALL rows with `table1.csv` cell by cell. All 432 non-q cells are identical. Only the BH q-columns change, because the family grows from 22 to 26 settings.
   - `analyses/context_only/check_cell_alignment.py` checks that each NOGFP evaluation scored exactly the ALL cells, with the expected feature counts. No batch fails.
 - **Cohorts.**
   - Headline is all available variants: XGB 980, PA 993 alleles. This is the cohort for detection, the score metric, controls, Lacoste labels and overlap.
-  - ClinVar uses complete pairs (`complete_pair_any`), as in #28's Table 1.
+  - ClinVar uses complete pairs (`complete_pair_any`), as in the original Table 1.
   - The strict rule uses `complete_pair_all` (892 / 912).
-- **HPA.** The gene-bootstrap CI of the mean display normalized mAP uses #7/#28's method (2,000 draws, seed 0, genes shared across settings), so the GFP/ALL values equal #28's `supp-hpa.csv`.
+- **HPA.** The gene-bootstrap CI of the mean display normalized mAP uses the original HPA procedure (2,000 draws, seed 0, genes shared across settings), so the GFP/ALL values match those in the original `supp-hpa.csv`.
 
 ## Result (protocol v2; released in `$MISLOCUS_DATA/results/reports/context`)
 Context-only features (DNA + AGP + Mito) carry no detectable clinical signal and at most a trace of expert-label signal:

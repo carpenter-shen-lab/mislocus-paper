@@ -1,4 +1,4 @@
-"""az7x Q3 evidence: plate composition of HPA reference cells in run 002."""
+"""Plate composition of HPA reference cells in run 002."""
 import sys as _sys, pathlib as _pl  # legacy roots of the original analysis host (paper/paths.py); set MISLOCUS_DATA and
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / 'paper'))  # MISLOCUS_WORK (outputs and unreleased inputs)
 from paths import WORK, RUN002, WS  # noqa: E402,F401

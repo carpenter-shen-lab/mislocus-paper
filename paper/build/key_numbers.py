@@ -1015,7 +1015,7 @@ claim('let-ranks', LET, 'ranks 18th of 19 on HPA and last on retrieval, but 7th 
       lambda: f"ranks {ordinal(corr_rank('hpa'))} of {corr_n()} on HPA and {'last' if corr_rank('pa_score') == corr_n() else ordinal(corr_rank('pa_score'))} on retrieval, but {ordinal(corr_rank('xgb_score'))} on supervised detection", 'axis_correlations.py ranks', 'preprint rebuttal/analyze_axis_correlations.py', kind='pending')
 claim('let-sdck-ho', LET, '- fine-tuned SubCell ViT 0.796 vs 0.799 (gene-balanced AUROC);', lambda: f"- fine-tuned SubCell ViT {f(hs('SubCell ViT fine-tuned', 'retrained without held-out genes'), 3)} vs {f(hs('SubCell ViT fine-tuned', 'released (seed 42)'), 3)} (gene-balanced AUROC);", HS, HSG)
 claim('let-sdck-ho2', LET, '- fine-tuned SubCell MAE 0.791 vs 0.794;', lambda: f"- fine-tuned SubCell MAE {f(hs('SubCell MAE fine-tuned', 'retrained without held-out genes'), 3)} vs {f(hs('SubCell MAE fine-tuned', 'released (seed 42)'), 3)};", HS, HSG)
-# let-sdck-ho3 (Cytoself 0.724 vs 0.731, seed 42) retired 2026-11-18
+# Held-out comparison (Cytoself 0.724 vs 0.731, seed 42) retired 2026-11-18
 claim('let-dino', LET, 'ViT-S/16 (21.6M parameters, matching MorphEM) and ViT-B/16 (85.6M, matching SubCell)', None, 'model cards (DINOv3)', '-', 'constant')
 claim('let-dino2', LET, '- 41% hits;', lambda: f"- {irng([PA_()[s]['xgb_hits'] for s in ('DINOv3 ViT-S GFP',)], E)}% hits;", 'Table 1 XGB Hits (DINOv3 GFP)', T1PROF)
 claim('let-dino3', LET, '- within-gene ClinVar AUROC 0.71–0.72;', lambda: f"- within-gene ClinVar AUROC {rng([PA_()[s]['xgb_clinvar'] for s in ('DINOv3 ViT-S GFP',)], 2, E)};", 'Table 2/4 ClinVar', T1PROF)

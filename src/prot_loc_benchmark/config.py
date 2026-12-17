@@ -459,7 +459,7 @@ for _ch in ("bg", "rbg"):
         _PREPROCESSED_SUBCELL_REPS.add(_rep)
         _register_subcell_rep(_rep)
 
-# Rebuttal #36 (sdcK Q3): frozen SubCell with a fixed per-plate, per-channel intensity
+# Frozen SubCell with a fixed per-plate, per-channel intensity
 # scale instead of SubCellPortable's per-cell joint min-max (same extractor, weights,
 # cells and geometry as subcell_frozen_{rbg,rybg}_*; only the intensity normalization differs).
 for _rep in ["subcell_fixedscale_rbg_vit", "subcell_fixedscale_rbg_mae", "subcell_fixedscale_rybg_vit"]:

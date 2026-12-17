@@ -1,4 +1,4 @@
-# Protocol T4 v2 (issue #18)
+# Protocol T4 v2
 
 T4 v2 is the primary paper protocol. It is declared in
 `configs/analysis/settings-v2.json`, committed before any v2 score was computed.
@@ -23,9 +23,9 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
   `complete_pair_all` (the strict rule: p95 in every retained batch of the
   complete pairs) is kept as an output and a sensitivity analysis.
 - **v1 option.** `any_rule=lenient` keeps the original rule (p95, any batch).
-- **Motivation (#6).** Under the lenient rule, 8–12% of control units followed
+- **Motivation.** Under the lenient rule, 8–12% of control units followed
   through both batches are hits. Under Šidák the rate is 3–7%, and all 9 author
-  positives (#5) remain in the cohort.
+  positives remain in the cohort.
 - **Code.**
   - `benchmark.hits.hit_cohorts(..., any_rule='sidak', controls=...)`
   - `22_report_clinical.py --any-rule sidak` reads the bound `controls.parquet`
@@ -52,7 +52,7 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
     that carries it.
   - 2-plate and 3-plate folds are weighted equally. A classifier is eligible if
     its training imbalance is ≤5 and its AUROC is finite.
-- **Motivation (#5).** 250 alleles lack complete pairs. The filter simulation
+- **Motivation.** 250 alleles lack complete pairs. The filter simulation
   gives 681 → 895 complete pairs (SubCell fine-tuned MAE) and keeps all 9 author
   positives.
 - **Code.**
@@ -73,7 +73,7 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
   population (the eligible controls). `classifier-metrics.parquet` keeps every
   trained classifier, and the dropped controls are listed in
   `excluded-candidates.json`.
-- **Motivation (#6).** In v1 the imbalance cap is applied to variants but not to
+- **Motivation.** In v1 the imbalance cap is applied to variants but not to
   controls. Imbalanced control classifiers have high AUROCs and inflate the
   thresholds, most of all for CellProfiler-ALL. Filtering them changes
   CellProfiler-ALL's rank.
@@ -81,7 +81,7 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
 
 ### 4. Reporting
 - **Gene-balanced values.** Gene-balanced (macro) values with gene-bootstrap 95%
-  CIs are shown next to the pooled values (#8, PR #15).
+  CIs are shown next to the pooled values.
   - `pipeline/reports/27_gene_balanced_tables.py`
   - Paper tables and figures are built from these reports by `paper/make_paper.py` (`paper/items/` and `paper/build/`).
 - **Within-gene tests.** ClinVar and predictor agreement are also tested within
@@ -95,7 +95,7 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
 - Lacoste agreement uses the authors' Table S1 calls (tier `L0_author`):
   - file: `runs/issue-5/labels-frozen-2026-11-10-v2/localization_labels.csv`
   - sha256: `1bf651ff…`
-  - script: `31_localization_label_metrics.py` (PR #11)
+  - script: `31_localization_label_metrics.py`
 
 ## Reuse
 - **XGB only is re-scored:** 9 settings × 6 batches.
@@ -108,7 +108,7 @@ hyperparameters, the T4 test split, and the per-batch 95th control percentile.
   representative XGB jobs must reproduce run 002's `scores.parquet` and
   `controls.parquet` and the `evaluation.json` details. The run 002 report (D1/D2)
   documents two allowed deviations:
-  - fold-ID relabels (fixed by #13);
+  - fold-ID relabels (since corrected);
   - last-digit `auroc_std` differences.
 - **Reporting.** Re-reporting run 002 with `any_rule=lenient` must reproduce its
   hit-rate tables exactly.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuttal #36 (sdcK Q3): fixed-scale vs per-cell-normalized frozen SubCell, pre-declared analyses 2-5.
+"""Fixed-scale vs per-cell-normalized frozen SubCell, pre-declared analyses 2-5.
 
 Input: one ``run_setting_reports.py`` report set (shared hit-cohort support) that contains the
 fixed-scale, same-extractor per-cell, released per-cell, CellProfiler ALL/GFP and intensity-only

@@ -11,10 +11,10 @@ classifier.
 The three tracks below share data, evaluator and metrics. They differ in what may be
 used for training and which alleles are scored. Every number on a leaderboard
 states its protocol (`v1` = `configs/analysis/settings.json`, run 002;
-`v2` = `configs/analysis/settings-v2.json`, issue #18). **v2 is the leaderboard
+`v2` = `configs/analysis/settings-v2.json`). **v2 is the leaderboard
 protocol.** v1 is kept as a sensitivity analysis.
 
-**Historical design record.** The issue numbers, branch names and TBD entries below describe
+**Historical design record.** The TBD entries below describe
 the planning stage. For released results, use the dataset's `results/paper_results.parquet`
 and reports. For current commands and supported inputs, see [reproduction](reproduce.md)
 and the [configuration index](../configs/README.md).
@@ -32,7 +32,7 @@ and the [configuration index](../configs/README.md).
   identity. It declares:
   - its channels (`GFP`, `ALL`, or `EMBED` for a multi-channel embedding);
   - its pretraining data;
-  - whether any MisLocus images or labels were used in training (the exposure table, #3).
+  - whether any MisLocus images or labels were used in training (the exposure table).
 
 **Evaluator.** Unchanged from the paper. Code: `21_evaluate_features.py`, `22_report_clinical.py`.
 - **XGB.** Per allele, an XGBoost classifier separates reference from variant cells.
@@ -50,7 +50,7 @@ and the [configuration index](../configs/README.md).
 
 **Metrics (reporting order is fixed; score metrics come first).**
 1. XGB AUROC: the pooled median over alleles, and the gene-macro mean with a
-   gene-bootstrap 95% CI (#8).
+   gene-bootstrap 95% CI.
 2. PA normalized mAP: pooled median and gene-macro mean, with CIs.
 3. Calibrated hit rates:
    - v2 **Šidák any-batch rule** (per-batch percentile 0.95^(1/k)) on
@@ -72,10 +72,10 @@ representation being more discriminative. This is why score metrics are primary.
 - The exposure-table row (pretraining corpus, MisLocus images seen, supervision,
   plates, channels).
 - Metrics 1–5 with CIs; ranks with bootstrap rank intervals.
-- **The intensity-only baseline (#9), scored in the same run.** A result is valid
+- **The intensity-only baseline, scored in the same run.** A result is valid
   only next to it (see Track 3).
 - Representations trained on MisLocus data are listed in a separate table from
-  frozen ones (#3).
+  frozen ones.
 
 ---
 
@@ -90,18 +90,18 @@ representation being more discriminative. This is why score metrics are primary.
 | Controls | NC/PC control classifiers pass **the same fold rule, minimums and imbalance cap as variants**, with no available-plate exceptions. `controls.parquet` is exactly the calibration population. |
 | Hit rule | Šidák any-batch rule for `any_available` and `complete_pair_any`; strict all-batch rule for `complete_pair_all`. |
 | Allowed training data | Any external data. MisLocus T1–T3 images and allele identities **are allowed but must be declared**; T4 must never be used. Models trained on MisLocus alleles (fine-tuned SubCell, cytoself) are ranked in a separate "adapted" table. |
-| Metrics and calibration | As above. Control FPR ≈ 5% by construction (#6). |
-| Baselines | 9 settings of the paper (below), plus the intensity-only and cell-count baselines (#9, **TBD**) and DINOv3 (#9, **TBD**). |
+| Metrics and calibration | As above. Control FPR ≈ 5% by construction. |
+| Baselines | 9 settings of the paper (below), plus the intensity-only and cell-count baselines (**TBD**) and DINOv3 (**TBD**). |
 | Failing baselines | **CellProfiler on PA**: median normalized mAP ≈ 0.01–0.02, with hit rates of 3–4% at a ≈5% control rate (v1), so effectively at the null. On XGB the same features have the *highest* median AUROC, which shows the two evaluators disagree on hand-crafted features. **cytoself** is last or nearly last on XGB AUROC and HPA. The intensity-only baseline is the reference floor (**TBD**). |
 
 ### Track 1 leaderboard
 
-**Protocol v2 (leaderboard protocol; #18 run `v2-attempt-001`, reports `v2-001`).**
+**Protocol v2 (leaderboard protocol; run `v2-attempt-001`, reports `v2-001`).**
 - Cohort `complete_pair_any`: 892 XGB alleles / 109 genes; 912 PA alleles / 112 genes.
 - PA and HPA reuse run 002 scores; PA hits are re-called under Šidák.
 - Values are estimates with 95% paired-gene-bootstrap CIs (B=2000), from
   `runs/issue-10/v2/rank-comparison/results.md`.
-- Gene-macro values reproduce #18's `tables-gene-balanced` exactly (max |Δ| < 1e-15).
+- Gene-macro values reproduce the v2 `tables-gene-balanced` exactly (max |Δ| < 1e-15).
 
 | setting (v2) | exposure | XGB median AUROC | XGB gene-macro AUROC | PA median mAP | PA gene-macro mAP | XGB hits Šidák | XGB hits strict | PA hits Šidák | PA hits strict | HPA (ref.) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -114,14 +114,14 @@ representation being more discriminative. This is why score metrics are primary.
 | SubCell ViT frozen 3ch | frozen | 0.725 [0.703, 0.760] | 0.740 [0.718, 0.762] | 0.292 [0.124, 0.416] | 0.187 [0.117, 0.257] | 0.192 [0.124, 0.285] | 0.164 [0.107, 0.247] | 0.287 [0.215, 0.352] | 0.143 [0.099, 0.203] | 0.063 [0.046, 0.083] |
 | SubCell MAE frozen 3ch | frozen | 0.718 [0.701, 0.756] | 0.741 [0.719, 0.764] | 0.298 [0.115, 0.393] | 0.234 [0.166, 0.301] | 0.228 [0.150, 0.331] | 0.169 [0.110, 0.256] | 0.287 [0.223, 0.367] | 0.154 [0.101, 0.229] | 0.063 [0.047, 0.083] |
 | MorphEm GFP | frozen | 0.664 [0.630, 0.732] | 0.728 [0.703, 0.753] | 0.232 [0.175, 0.330] | 0.290 [0.228, 0.355] | 0.345 [0.238, 0.479] | 0.250 [0.166, 0.371] | 0.263 [0.172, 0.387] | 0.162 [0.099, 0.257] | 0.053 [0.040, 0.070] |
-| intensity-only (#9) | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| cell-count (#9) | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| DINOv3 (#9) | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| intensity-only | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| cell-count | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| DINOv3 | none | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-The control false-positive rates for the v2 XGB hits are reported by #18
-(`reports/v2-001`) and must accompany this table.
+The control false-positive rates for the v2 XGB hits are reported in
+`reports/v2-001` and must accompany this table.
 
-**Protocol v1 (sensitivity; run 002, with Šidák hits re-called by #6).**
+**Protocol v1 (sensitivity; run 002, with Šidák hits re-called).**
 - Cohort `complete_pair_any`: 680 XGB alleles / 95 genes; 912 PA alleles / 112 genes.
 - Source: `runs/issue-10/v1/rank-comparison/results.md`.
 
@@ -137,12 +137,12 @@ The control false-positive rates for the v2 XGB hits are reported by #18
 | SubCell MAE frozen 3ch | frozen | 0.719 [0.697, 0.755] | 0.738 [0.715, 0.762] | 0.298 [0.115, 0.393] | 0.234 [0.166, 0.301] | 0.193 [0.114, 0.293] | 0.132 [0.070, 0.213] | 0.287 [0.223, 0.367] | 0.154 [0.101, 0.229] | 0.063 [0.047, 0.083] |
 | MorphEm GFP | frozen | 0.667 [0.631, 0.737] | 0.724 [0.698, 0.750] | 0.232 [0.175, 0.330] | 0.290 [0.228, 0.355] | 0.287 [0.184, 0.414] | 0.228 [0.139, 0.342] | 0.263 [0.172, 0.387] | 0.162 [0.099, 0.257] | 0.053 [0.040, 0.070] |
 
-v1 XGB gene-macro values reproduce the #8 tables exactly (max |Δ| < 1e-15).
+v1 XGB gene-macro values reproduce the original gene-balanced tables exactly (max |Δ| < 1e-15).
 
 Notes for both tables:
 - Hit rates are pooled fractions.
-- The "adapted" rows saw MisLocus T1–T2 allele labels (#3).
-- v2 XGB hit rates are higher than v1 for every setting (e.g. fine-tuned ViT Šidák 0.229 → 0.340); see #18 for the cause.
+- The "adapted" rows saw MisLocus T1–T2 allele labels.
+- v2 XGB hit rates are higher than v1 for every setting (e.g. fine-tuned ViT Šidák 0.229 → 0.340). See the [v2 protocol](protocol_v2.md) for the changes.
 
 ---
 
@@ -152,13 +152,13 @@ Notes for both tables:
 |---|---|
 | Question | Does detection generalize to **reference proteins never seen in training**? This is the setting relevant to new genes and variants. |
 | Inputs | As in Track 1. |
-| Splits (config) | `configs/rebuttal_a/holdout_genes_v1.json` on branch `rebuttal/a-heldout-genes` (issue #3; split sha256 `6eb5b45b…`). It has **24 held-out genes**, drawn as 20% per stratum (scored-variant-count bin × any ClinVar B/LB allele, seed 2026). Genes with L0_author positives are forced into the held-out set; CCM2 is forced into training. The split was declared before any held-out training. |
+| Splits (config) | `configs/rebuttal_a/holdout_genes_v1.json` (split sha256 `6eb5b45b…`). It has **24 held-out genes**, drawn as 20% per stratum (scored-variant-count bin × any ClinVar B/LB allele, seed 2026). Genes with L0_author positives are forced into the held-out set; CCM2 is forced into training. The split was declared before any held-out training. |
 | Allowed training data | Anything **except** cells (reference or variant, any plate) of the held-out genes. Allele-identity supervision on training genes is allowed and must be declared. Model selection must not use held-out-gene cells. |
 | Evaluation | Track 1 evaluator and protocol v2 on T4, restricted to held-out-gene alleles. Report seen-gene alleles too, as a sanity check. Compare each adapted model with (a) the same model trained with all genes and (b) frozen models on the same alleles. |
 | Metrics | As in Track 1, with gene-bootstrap CIs over the 24 genes. CIs will be wide, so report ranks with rank intervals and do not over-read them. |
-| Baselines | Frozen encoders are unaffected by the split (they never saw MisLocus): SubCell frozen, MorphEm, CellProfiler, DINOv3, intensity-only. Fine-tuned SubCell retrained without held-out genes (#3, **TBD**); cytoself retrained if compute allows (**TBD**). |
+| Baselines | Frozen encoders are unaffected by the split (they never saw MisLocus): SubCell frozen, MorphEm, CellProfiler, DINOv3, intensity-only. Fine-tuned SubCell retrained without held-out genes (**TBD**); cytoself retrained if compute allows (**TBD**). |
 | Failing baselines | **TBD.** If the fine-tuned advantage collapses on held-out genes, then fine-tuning on seen alleles is itself the failing baseline for this track. |
-| Leaderboard | **TBD** (#3 is running). Frozen settings can be filled from Track 1 restricted to the 24 genes. |
+| Leaderboard | **TBD**. Frozen settings can be filled from Track 1 restricted to the 24 genes. |
 
 ---
 
@@ -168,13 +168,13 @@ Notes for both tables:
 |---|---|
 | Question | Is the detected difference **localization** rather than expression level, cell size or cell count? |
 | Inputs | As in Track 1, plus the CellProfiler intensity/size columns, which are used only to *select* cells (never as features of a submission). |
-| Splits (config) | Track 1 splits, plus intensity matching from #4 plan 6b (PR #17): `configs/rebuttal_b/intensity-matching.json`. **Primary `gfp`:** plate-normalized `Cells_Intensity_MeanIntensity_GFP`, joint quantile-overlap cascade 25–75% then 10–90%, `min_cells` 20, `max_ratio` 3. **Secondary `4ch`:** GFP/DNA/AGP/Mito joint box at 10–90%. **Cell-count control `gfp_size`:** `configs/rebuttal_b/intensity-matching-size-control.json`, which keeps the same per-unit counts drawn at random (seed 42). Matching is per fold (XGB: train and test separately) or per plate and LOO anchor (PA). Controls are matched the same way, so thresholds are recalibrated. |
+| Splits (config) | Track 1 splits, plus intensity matching as specified in `configs/rebuttal_b/intensity-matching.json`. **Primary `gfp`:** plate-normalized `Cells_Intensity_MeanIntensity_GFP`, joint quantile-overlap cascade 25–75% then 10–90%, `min_cells` 20, `max_ratio` 3. **Secondary `4ch`:** GFP/DNA/AGP/Mito joint box at 10–90%. **Cell-count control `gfp_size`:** `configs/rebuttal_b/intensity-matching-size-control.json`, which keeps the same per-unit counts drawn at random (seed 42). Matching is per fold (XGB: train and test separately) or per plate and LOO anchor (PA). Controls are matched the same way, so thresholds are recalibrated. |
 | Allowed training data | As in Track 1. Training may not use the matching covariates as supervision targets. |
-| Metrics and calibration | Track 1 metrics on matched cells. Report the **matched-minus-size-control difference**: it isolates intensity from cell loss. Thresholds are recomputed on matched controls. Report the threshold shift, because a falling threshold can raise hit rates (plan 6b: fine-tuned ViT 0.908 → 0.826 under `gfp`). |
-| Required rule | **Every submission reports the intensity-only baseline** (#9) on the same alleles and protocol. A detection is confound-controlled only when it (a) survives `gfp` matching relative to `gfp_size`, and (b) the allele is not also detected by intensity-only at the same threshold. A leaderboard row without the intensity-only row is invalid. |
-| Baselines | Intensity-only and cell-count (#9, running, **TBD**); DINOv3 (#9, **TBD**); the 9 paper settings under `gfp`, `gfp_size`, `4ch` (PR #17). |
-| Failing baselines | From PR #17 (v1, `any_available`). **CellProfiler PA hits fall to ≈0 under every subsampling**, including the size control. **cytoself PA hits** fall 0.202 → 0.031 under `gfp` vs 0.088 under `gfp_size`, so they are disproportionately intensity-driven. Under `4ch`, cytoself drops from XGB rank 1 to rank 7. |
-| Leaderboard | Matched XGB/PA hit fractions are in PR #17 (v1). The v2 matched rerun, the intensity-only row and the score-metric columns are **TBD**. |
+| Metrics and calibration | Track 1 metrics on matched cells. Report the **matched-minus-size-control difference**: it isolates intensity from cell loss. Thresholds are recomputed on matched controls. Report the threshold shift, because a falling threshold can raise hit rates (fine-tuned ViT 0.908 → 0.826 under `gfp`). |
+| Required rule | **Every submission reports the intensity-only baseline** on the same alleles and protocol. A detection is confound-controlled only when it (a) survives `gfp` matching relative to `gfp_size`, and (b) the allele is not also detected by intensity-only at the same threshold. A leaderboard row without the intensity-only row is invalid. |
+| Baselines | Intensity-only and cell-count (**TBD**); DINOv3 (**TBD**); the 9 paper settings under `gfp`, `gfp_size`, `4ch`. |
+| Failing baselines | Under v1 (`any_available`), **CellProfiler PA hits fall to ≈0 under every subsampling**, including the size control. **cytoself PA hits** fall 0.202 → 0.031 under `gfp` vs 0.088 under `gfp_size`, so they are disproportionately intensity-driven. Under `4ch`, cytoself drops from XGB rank 1 to rank 7. |
+| Leaderboard | The v1 analysis reports matched XGB/PA hit fractions. The v2 matched rerun, the intensity-only row and the score-metric columns are **TBD**. |
 
 ---
 
@@ -206,6 +206,6 @@ representations.
 
 ## Ranking comparison (why a separate benchmark)
 
-`analyses/ranking/34_task_rank_comparison.py` (issue #10) ranks the same representations on
+`analyses/ranking/34_task_rank_comparison.py` ranks the same representations on
 HPA localization retrieval and on mislocalization detection. It uses one paired
 gene bootstrap. Results: `runs/issue-10/{v1,v2,grid-v1}/rank-comparison/`.

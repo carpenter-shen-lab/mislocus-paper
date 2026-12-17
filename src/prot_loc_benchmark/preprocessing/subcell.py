@@ -81,7 +81,7 @@ class SubCellPreprocessor:
 
 
 class FixedScaleSubCellPreprocessor(SubCellPreprocessor):
-    """Rebuttal #36 (sdcK Q3): the same rescale -> crop, then a FIXED per-channel scale.
+    """The same rescale -> crop, then a FIXED per-channel scale.
 
     ``lo`` / ``hi`` (shape (N, C), raw intensity units) come from the plate's reference
     cells (analyses/fixed_scale/compute_plate_scales.py) and are identical for every cell

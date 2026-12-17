@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score and hit-call agreement with external localization labels (reviewer xUqL Q1).
+"""Score and hit-call agreement with external localization labels.
 
 For each completed hit-cohort report (``allele_summary.parquet``), each setting,
 cohort and label tier: n positive/negative and genes, AUROC and AP with a

@@ -13,7 +13,7 @@ min-max, as SubCellPortable stacks only the model's channels before
 ``min_max_standardize``. ``rybg`` (default) takes no selection step at all, so the
 four-channel path is the original code path.
 
-Rebuttal #36 (sdcK Q3) adds the frozen-only ``--normalization plate-fixed`` option with a
+Frozen models support the ``--normalization plate-fixed`` option with a
 ``--scale-table`` from analyses/fixed_scale/compute_plate_scales.py: after the unchanged
 channel selection, rescale and crop, each channel is mapped with its plate's fixed
 reference-cell percentiles, clip((x - lo) / (hi - lo), 0, 1), instead of the joint

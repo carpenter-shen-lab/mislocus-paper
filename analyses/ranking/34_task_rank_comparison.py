@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rank representations on localization retrieval (HPA) vs mislocalization detection (issue #10, reviewer sdcK).
+"""Rank representations on localization retrieval (HPA) vs mislocalization detection.
 
 Inputs (all read-only):
 * HPA: ``--hpa-root`` directories laid out as ``<root>/<representation>/{<channel>-query-ap.parquet,display.csv}``

@@ -1,6 +1,6 @@
 """Compare how representations rank on two tasks under a paired gene bootstrap.
 
-Issue #10 (reviewer sdcK): does mislocalization detection (XGB AUROC, PA mAP,
+Does mislocalization detection (XGB AUROC, PA mAP,
 calibrated hits) rank representations the same way as localization retrieval
 (HPA)? Both tasks are evaluated on whole genes, so uncertainty comes from a gene
 bootstrap. Each replicate draws gene multiplicities once from the union of the
