@@ -12,9 +12,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 DATA_DIR = REPO_ROOT / "data"
-# Small reference annotations shipped in-repo (under ~11 MB total). Kept out
-# of data/ because data/ is dataset payload that the download script populates;
-# annotations/ is curated metadata that needs to live alongside the code.
+# The curated HPA reference is bundled. Clinical and predictor data are external.
 ANNOTATIONS_DIR = REPO_ROOT / "annotations"
 RAW_DIR = DATA_DIR / "raw"
 IMAGES_DIR = RAW_DIR / "images"
@@ -203,8 +201,20 @@ BIOREP_PAIRS: dict[str, tuple[str, str]] = {
     "pair_1516": ("2025_03_17_Batch_15", "2025_03_17_Batch_16"),
 }
 
-# Merged allele collection (ClinVar / structure / predictor annotations).
-ALLELE_COLLECTION_PATH = ANNOTATIONS_DIR / "full_allele_collection.parquet"
+def allele_collection_path() -> Path:
+    """Resolve the external full annotation table for the legacy predictor loaders."""
+    if path := os.environ.get("MISLOCUS_VARIANT_ANNOTATIONS"):
+        return Path(path).expanduser()
+    relative = Path("labels/variant_annotations.parquet")
+    if root := os.environ.get("MISLOCUS_DATA"):
+        return Path(root).expanduser() / relative
+    # The pipeline downloads to data/. The benchmark CLI uses the user cache.
+    if (DATA_DIR / relative).is_file():
+        return DATA_DIR / relative
+    return Path.home() / ".cache/mislocus/data" / relative
+
+
+ALLELE_COLLECTION_PATH = allele_collection_path()
 
 # Channels to benchmark per representation.
 BENCHMARK_CHANNELS: dict[str, list[str]] = {

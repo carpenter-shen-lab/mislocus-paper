@@ -1,4 +1,6 @@
-# Downloaded datasets and generated analysis outputs (annotations live separately).
+# Keep external annotation payloads out of the code distribution.
+/annotations/full_allele_collection.parquet
+/annotations/variant_annotations.parquet
 /data/
 /work/
 

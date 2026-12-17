@@ -6,11 +6,11 @@
    "file": "figures/main/fig1_mislocus_overview.png",
    "tex": "sections/fig1_overview.tex",
    "label": "fig:overview",
-   "generator": "hand-made in the paper session: overview figure, revised by co-author (4bf633b, 2026-11-18); not generated",
+   "generator": "Author-supplied overview figure, revised 2026-12-16",
    "inputs": "-",
    "post_build": "",
    "status": "",
-   "sha256": "7fb29c2275df451aa5c0230e129ab69c661d40cc2a53b7773de92847ed0216e1"
+   "sha256": "e5d4db1e50aa15076f485b12dc886a8fa571284bc2dbbcb9f525da80188d5ded"
   },
   {
    "file": "figures/appendix/fig3_platemap_B13A7A8P1_R1.png",
@@ -195,7 +195,7 @@
    "inputs": "runs/issue-28/reports/main/gene-balanced/clinical-within-gene.csv + #33 and #37 all-genes gene-balanced (stratified AUROC vs predictor labels); BH across all settings; main-text selection of 23 rows (MAIN_DROP in build_main_tables.py, 2026-11-18), all settings in table2auc-xgb-all",
    "post_build": "",
    "status": "",
-   "sha256": "f4030c856ce462dc8a8e3321e626e7a146f8fd840b8ffb8644dd22fcbb7d97ad"
+   "sha256": "f09c899f00693614eb3c02a8bfcc1ec175288d34b93147d3f8f3102c5d9ea050"
   },
   {
    "file": "tables/app_tab5_hits_and_scores_all.tex",
@@ -228,7 +228,7 @@
    "inputs": "as table2auc-xgb-main (all settings)",
    "post_build": "",
    "status": "",
-   "sha256": "bfe31a216aeab94c0a577706a0da73808c422fd8eae00e7ff89c93fa131a0e1d"
+   "sha256": "d6c30e309bda6869068207abee77beb37679a1141b06d01a52dcaa3478a6df91"
   },
   {
    "file": "tables/app_tab7b_clinical_predictors_pa_all.tex",
@@ -239,7 +239,7 @@
    "inputs": "as table2auc-xgb-main, PA scores",
    "post_build": "",
    "status": "",
-   "sha256": "3a42261184b071a78d7bcb7cf867e144ed742b47efc308c8d13b02b5207c969b"
+   "sha256": "96ae953c4b8b79b25ce185f99420b29186a9ed74aa4fe99a7829ad9b718115db"
   },
   {
    "file": "tables/app_tab8_hpa_localization_all.tex",

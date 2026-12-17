@@ -426,8 +426,8 @@
   ],
   "clinical_annotation": {
     "path": "manifest/alleles.parquet",
-    "sha256": "4ad0f1b59397c47378cb3b5e6bcae1b2ca0673889102299fb6206d1e90255bc5",
-    "size": 1773295
+    "sha256": "42bad4ccb8506d7ac7b4009ea0755d3c86113de93fc99894635bf8fb1a4cef6e",
+    "size": 723041
   },
   "hpa_annotation": {
     "path": "annotations/hpa_gene_localization_table.parquet",

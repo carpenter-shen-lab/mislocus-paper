@@ -1,5 +1,8 @@
 # Rebuttal M (#29): context-only (no-GFP) features
 
+**Historical study.** The original input manifest includes six unreleased DINO ViT-B inputs.
+See the [archive notes](../configs/rebuttal_m/README.md) before using these commands.
+
 **Question.** Is the hit, clinical and expert-label signal in the protein (GFP) channel? We score the four representations with per-channel features with the GFP channel removed (DNA + AGP + Mito only), under protocol T4 v2, and compare each with its GFP-only and all-channel (ALL) versions.
 
 SubCell and Cytoself are excluded: both need a protein-channel input, and a blank GFP channel would be out of distribution.

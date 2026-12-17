@@ -14,15 +14,17 @@ states its protocol (`v1` = `configs/analysis/settings.json`, run 002;
 `v2` = `configs/analysis/settings-v2.json`, issue #18). **v2 is the leaderboard
 protocol.** v1 is kept as a sensitivity analysis.
 
-Status: Track 1 can be run now. Tracks 2 and 3 have their protocols defined, but
-their results are pending (#3, #4/PR #17, #9). Pending cells are marked **TBD**.
+**Historical design record.** The issue numbers, branch names and TBD entries below describe
+the planning stage. For released results, use the dataset's `results/paper_results.parquet`
+and reports. For current commands and supported inputs, see [reproduction](reproduce.md)
+and the [configuration index](../configs/README.md).
 
 ## Shared definitions
 
 **Inputs.**
 - Released single-cell features, already cleaned. Evaluators must **not**
   re-normalize them.
-  - Dataset revision `885881188b449f5b71aeda8ea22a9163b40c91a2`.
+  - The [input manifest](../configs/analysis/inputs.json) pins the public dataset revision.
   - Six batches (B7, B8, B13–B16).
   - Each plate map has replicate plates T1–T4.
   - Identity columns as in `docs/dataset_bundle.md`.

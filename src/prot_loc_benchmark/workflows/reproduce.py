@@ -169,7 +169,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['plan', 'run'])
     parser.add_argument('--manifest', type=Path, default=ROOT / 'configs/analysis/inputs.json')
-    parser.add_argument('--settings', type=Path, default=ROOT / 'configs/analysis/settings.json')
+    parser.add_argument('--settings', type=Path, default=ROOT / 'configs/analysis/settings-v2.json',
+                        help='T4 v2 by default. Select configs/analysis/settings.json for legacy v1.')
     parser.add_argument('--data-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--backend', choices=['cpu', 'gpu'], default='cpu')
@@ -180,6 +181,9 @@ def main():
     parser.add_argument('--memory-gib', type=int, default=8)
     parser.add_argument('--seconds', type=int, default=1800)
     args = parser.parse_args()
+    if any(p.resolve().parent.name.startswith('rebuttal_') for p in (args.manifest, args.settings)):
+        print('Historical configuration. Some inputs are absent from the public dataset. '
+              'See configs/README.md for supported runs.', file=sys.stderr)
     args.data_root, args.output = args.data_root.resolve(), args.output.resolve()
     steps = plan_steps(args.manifest, args.settings, args.data_root, args.output,
                        backend=args.backend, gpu_uuid=args.gpu_uuid, workers=args.workers)

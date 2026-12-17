@@ -7,10 +7,25 @@ from unittest.mock import patch
 
 import polars as pl
 
+from prot_loc_benchmark import predictor_annotations
 from prot_loc_benchmark.benchmark import clinvar
+from prot_loc_benchmark.workflows.clinical import annotation_labels
 
 
 class ClinVarEvaluationChecks(unittest.TestCase):
+    def test_predictor_loader_matches_report_before_and_after_binning(self):
+        rows = [('A', '0.7'), ('A', '0.8'), ('B', None), ('B', '0.3'),
+                ('C', '0.5'), ('C', '0.5'), ('D', '0.49')]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'annotations.parquet'
+            pl.DataFrame(rows, schema=['gene_variant', 'MutPred_score'], orient='row').write_parquet(path)
+            report, _ = annotation_labels(path, ['mutpred'])
+            with patch.object(predictor_annotations, 'ALLELE_COLLECTION_PATH', path):
+                frame, cfg = predictor_annotations.load_predictor_annotations('mutpred')
+        expected = {'A': None, 'B': None, 'C': 'Pathogenic', 'D': 'Benign'}
+        self.assertEqual(dict(frame.select('gene_variant', cfg.label_col).iter_rows()), expected)
+        self.assertEqual(dict(report.select('allele', 'coarse_label').iter_rows()), expected)
+
     def test_annotation_consensus_is_independent_for_each_raw_column(self):
         rows = [
             ('G_v', 'Pathogenic', 'Pathogenic'), ('G_v', 'Pathogenic', 'Uncertain_significance'),

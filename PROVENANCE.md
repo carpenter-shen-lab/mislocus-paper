@@ -9,4 +9,20 @@ Changes from the internal development tree:
 - Updated Level 1 to read the released majority-of-three blinded labels instead of individual rater answers (producing identical consensus labels), and stored the example figure whose builder requires individual rater answers as a static asset in `paper/static/`.
 - Connected Level 2 scoring to the standalone `mislocus` package (`carpenter-shen-lab/mislocus`), which reproduces the paper's scores directly from the released features.
 
-End-to-end validation against the paper (28/28 byte-exact manifest entries and 25/25 synced manuscript assets via `make paper`, quoted numbers via `make numbers`, and Level 2 rescoring from features via `pipeline/score.py --compare`) is reproducible from this repository and the public Hugging Face dataset (`carpenter-shen-lab/MisLocus`).
+## Public reproduction scope
+
+The [configuration index](configs/README.md) identifies the supported T4 v2 inputs and the
+historical experiment manifests. Paths in older run records describe the original machines.
+The public launcher uses the [pinned input manifest](configs/analysis/inputs.json).
+
+The benchmark inventory is `manifest/alleles.parquet`. Legacy predictor loaders use the
+[external annotation collection](docs/dataset_bundle.md#external-annotations), previously
+duplicated at `annotations/full_allele_collection.parquet`. Both loader paths require exact
+agreement per raw field before binning. The dataset and its third-party annotations retain
+their source terms.
+
+With the [setup inputs](README.md#setup), `make numbers` builds and checks all 28 manifest
+entries (25 manuscript assets and three intermediates) and checks mapped quotes.
+The manifest distinguishes generated outputs from static assets. Some claims require
+private inputs. See the [reproduction guide](docs/reproduce.md) for feature rescoring
+and the CUDA requirement for reproducing GPU-fitted classifiers.

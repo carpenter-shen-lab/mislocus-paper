@@ -21,7 +21,7 @@ import pandas as pd
 
 import registry as R
 
-PREDICTORS = [('alphamissense', 'AlphaMissense'), ('esm1b', 'ESM-1b'), ('revel', 'REVEL'), ('mutpred', 'MutPred2')]
+PREDICTORS = [('alphamissense', 'AlphaMissense'), ('esm1b', 'ESM-1b'), ('revel', 'REVEL'), ('mutpred', 'MutPred')]
 CLINICAL_COHORT = os.environ.get('MISLOCUS_CLINICAL_COHORT', 'any_available')
 if CLINICAL_COHORT not in ('any_available', 'complete_pair_any'):
     raise ValueError(CLINICAL_COHORT)

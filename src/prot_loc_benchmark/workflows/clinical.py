@@ -25,8 +25,7 @@ def annotation_labels(path: Path, selected: list[str]) -> tuple[pl.DataFrame, pl
         raise ValueError('Annotation allele identities must be non-null, nonblank strings')
     if not (raw['gene_variant'] == raw['gene_variant'].str.strip_chars()).all():
         raise ValueError('Annotation allele identities must be trimmed')
-    consensus = raw.group_by('gene_variant').agg([
-        pl.when(pl.col(c).n_unique() == 1).then(pl.col(c).first()).otherwise(None).alias(c) for c in columns])
+    consensus = predictors.raw_consensus(raw)
     conflicts = raw.group_by('gene_variant').agg([pl.col(c).n_unique().alias(c) for c in columns]).unpivot(
         index='gene_variant', variable_name='raw_column', value_name='distinct_raw_values').filter(pl.col('distinct_raw_values') > 1)
     results = []

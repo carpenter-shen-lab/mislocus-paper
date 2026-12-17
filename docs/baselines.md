@@ -1,5 +1,8 @@
 # Rebuttal G (#9): trivial baselines and a natural-image encoder
 
+**Historical study.** The [archived inputs](../configs/rebuttal_g/README.md) use the original
+experiment layout. For new runs, use the [reproduction guide](reproduce.md).
+
 **Reviewer question.** sdcK Q2, baselines part. How much is possible trivially (intensity only, cell count), and how far does a general natural-image foundation model (DINOv3) get?
 
 **Protocol.** Everything is scored under protocol T4 v2 (`docs/protocol_v2.md`, #18) and compared with the 9 released settings re-scored under v2:

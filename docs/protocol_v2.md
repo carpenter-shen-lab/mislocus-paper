@@ -1,10 +1,11 @@
 # Protocol T4 v2 (issue #18)
 
-T4 v2 is the pre-declared protocol for the rebuttal re-analysis. It is declared in
+T4 v2 is the primary paper protocol. It is declared in
 `configs/analysis/settings-v2.json`, committed before any v2 score was computed.
 The corrected T4 protocol of run 002 (`mislocus-baseline-2026-11-11-v1`,
 `configs/analysis/settings.json`) stays as **v1** and is reported as a sensitivity
-analysis. Every code switch defaults to v1 behaviour.
+analysis. The [launcher](reproduce.md) defaults to T4 v2. The lower-level evaluation
+and reporting scripts retain v1 defaults for regression tests.
 
 Not changed: features (no re-normalization), PA and HPA scoring, XGB
 hyperparameters, the T4 test split, and the per-batch 95th control percentile.

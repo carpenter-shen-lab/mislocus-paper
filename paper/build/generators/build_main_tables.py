@@ -27,7 +27,7 @@ MAIN_NEW = {'SC ft 3ch/ViT', 'SC ft 2ch/ViT'}   # table2-xgb-main (not in the pa
 MAIN_DROP = DROP_MAIN | {'Cell count (well)'}
 N_MAIN = 23
 RENAME = {'Morphology-only': 'Intensity context'}   # the baseline is context-stain (DNA, AGP, Mito) intensity
-PREDICTORS = [('alphamissense', 'AlphaMissense'), ('esm1b', 'ESM-1b'), ('revel', 'REVEL'), ('mutpred', 'MutPred2')]
+PREDICTORS = [('alphamissense', 'AlphaMissense'), ('esm1b', 'ESM-1b'), ('revel', 'REVEL'), ('mutpred', 'MutPred')]
 EXTRA_NULL_TESTS = {'xgb': 0, 'pa': 1}
 
 # New settings in display order: (representation, name, report dir). #33 fine-tuned ViT 3ch/2ch, #37 fine-tuned MAE 3ch/2ch

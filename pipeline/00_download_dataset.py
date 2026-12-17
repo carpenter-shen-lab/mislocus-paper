@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Download the MisLocus dataset from Hugging Face.
 
-Downloads ``carpenter-shen-lab/MisLocus`` into ``data/`` (defaulting to the
-latest ``main`` branch, or a specific ref via ``--revision``). Select another
+Downloads ``carpenter-shen-lab/MisLocus`` into ``data/`` at the paper's
+pinned revision. Override it with ``--revision``. Select another
 dataset with ``--hf-repo`` or ``PROT_LOC_BENCHMARK_HF_REPO``.
 
 For Level 1 and Level 2 paper reproduction (and benchmark evaluation with the
@@ -29,8 +29,7 @@ and additionally remaps Level 3 crop inputs into ``data/interim/``:
   representations/{rep}/{batch}/features.parquet (legacy layout, if present)
       -> data/interim/{rep}/{batch}/features.parquet (morphem -> vit)
 
-HF repo metadata (LICENSE, README.md, MisLocus_croissant.json,
-``.gitattributes``) is removed from the download directory after remapping.
+The dataset card, license and provenance stay alongside the downloaded files.
 
 SubCell encoder weights are downloaded by a separate script
 (``pipeline/00b_download_subcell_weights.py``) and are only needed if you run
@@ -51,13 +50,14 @@ Usage:
     # Multiple reps / batches (comma-separated or repeated flags):
     pixi run python pipeline/00_download_dataset.py --rep cytoself,cellprofiler
 
-    # Pin a specific branch, tag, or commit SHA:
+    # Explicitly follow the latest branch instead of the paper revision:
     pixi run python pipeline/00_download_dataset.py \\
         --revision main --no-include-crops
 """
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import re
@@ -83,13 +83,14 @@ from prot_loc_benchmark.provenance import sha256
 logger = logging.getLogger(__name__)
 
 HF_REPO = "carpenter-shen-lab/MisLocus"
-DEFAULT_HF_REVISION: str | None = None
 DEFAULT_HF_REPO = os.environ.get("PROT_LOC_BENCHMARK_HF_REPO", HF_REPO)
 
 
 def _resolve_revision(hf_repo: str, revision: str | None) -> str | None:
     if revision is None:
-        return DEFAULT_HF_REVISION
+        if hf_repo != HF_REPO:
+            return None
+        return json.loads((REPO_ROOT / "configs/analysis/inputs.json").read_text())["revision"]
     revision = revision.strip()
     if not revision:
         raise ValueError("--revision must be a non-empty branch name, tag, or commit SHA")
@@ -134,6 +135,7 @@ def _build_allow_patterns(
     if all_rep_names and batches:
         for r in all_rep_names:
             for b in batches:
+                patterns.append(f"features/{r}/{b}.parquet")
                 patterns.append(f"features/{r}*/{b}/**")
                 patterns.append(f"representations/{r}/{b}/**")
     elif all_rep_names:
@@ -142,6 +144,7 @@ def _build_allow_patterns(
             patterns.append(f"representations/{r}/**")
     elif batches:
         for b in batches:
+            patterns.append(f"features/*/{b}.parquet")
             patterns.append(f"features/*/{b}/**")
             patterns.append(f"representations/*/{b}/**")
     else:
@@ -173,7 +176,7 @@ def _build_allow_patterns(
             patterns.append("single_cell_crops/**")
 
     # Always include small metadata + repo-level files.
-    patterns += ["metadata/**", "*.md", "LICENSE", "*.json", ".gitattributes"]
+    patterns += ["metadata/**", "*.md", "LICENSE", "PROVENANCE.tsv", "features/settings.yaml", "*.json", ".gitattributes"]
     return patterns
 
 
@@ -265,8 +268,8 @@ def _rmdir_if_empty_recursive(root: Path) -> None:
 
 
 def _cleanup_hf_root_noise() -> None:
-    """Remove HF repository metadata from the download directory."""
-    for noise in ("LICENSE", "README.md", "MisLocus_croissant.json", ".gitattributes"):
+    """Keep attribution, licensing and provenance with the download."""
+    for noise in ("MisLocus_croissant.json", ".gitattributes"):
         p = DATA_DIR / noise
         if p.is_file():
             p.unlink()
@@ -293,7 +296,7 @@ def download_sample(hf_repo: str, force: bool = False, *, revision: str | None =
         revision=revision,
         local_dir=str(DATA_DIR),
         force_download=force,
-        allow_patterns=["sample/**", "*.md", "LICENSE", "*.json", ".gitattributes"],
+        allow_patterns=["sample/**", "README.md", "LICENSE", "PROVENANCE.tsv", ".gitattributes"],
     )
 
     sample_dir = DATA_DIR / "sample"
@@ -382,7 +385,7 @@ def main() -> int:
     parser.add_argument(
         "--revision",
         default=None,
-        help="Git branch, tag, or commit SHA on Hugging Face (default: latest main).",
+        help="Override the paper revision for MisLocus or the default branch for a custom repository.",
     )
     parser.add_argument(
         "--rep", "--representation", action="append", default=None,

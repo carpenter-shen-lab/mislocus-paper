@@ -337,7 +337,7 @@ claim('res-expert-called', RES, 'detects 8--9 of the 9 mislocalized variants', _
       'build_table_38.py; ' + G28, note='Points at tab:rebuttal_v1_v2 since Table 9 (tab:rebuttal_lacoste) left the paper (main-expand, 2026-11-18).')
 claim('res-expert-auroc', RES, 'clearly separates them from unchanged variants (AUROC 0.83--0.92', lambda: f"clearly separates them from unchanged variants (AUROC {rng(col(PA_(), img(PA_()), 'xgb_auroc'), 2)}", 'Table 1 (main) Expert AUROC, XGB, image rows', T1PROF)
 claim('res-expert-ap', RES, 'average precision 0.38--0.73',
-      lambda: f"average precision {rng(col(PA_(), img(PA_()), 'xgb_ap'), 2)}", 'Table 1 (main) Expert AP, XGB; chance = 9/64', T1PROF)
+      lambda: f"average precision {rng(col(PA_(), img(PA_()), 'xgb_ap'), 2)}", 'Table 1 (main) Expert AP, XGB; prevalence = 9/64', T1PROF)
 claim('res-cellcount', RES, 'the cell-count baseline fails to separate them (AUROC 0.51)',
       lambda: f"the cell-count baseline fails to separate them (AUROC {f(PA_()['Cell count (site)']['xgb_auroc'], 2)})", 'Table 1 (main) Expert AUROC, Cell count (site)', T1PROF,
       kind='pending', note='main-expand: Table 1 keeps only the site-level cell count; the well-level 0.48 was only in Table 9 (retired).')
@@ -458,11 +458,11 @@ def t2set(task, group):
     return out
 
 
-claim('res-t2-all', RES, '(mean within-gene AUROC 0.68--0.74 over all settings, all $p_ {BH}<0.05$',
-      lambda: (f"(mean within-gene AUROC {rng([t2a('xgb', s)[0] for s in t2set('xgb', 'image')], 2)} over all settings, "
+claim('res-t2-all', RES, '(mean within-gene AUROC 0.68--0.74 across image representations, all $p_ {BH}<0.05$',
+      lambda: (f"(mean within-gene AUROC {rng([t2a('xgb', s)[0] for s in t2set('xgb', 'image')], 2)} across image representations, "
                + ("all $p_ {BH}<0.05$" if all(t2a('xgb', s)[1] == 4 for s in t2set('xgb', 'image')) else
                   'NOT ALL SIGNIFICANT: ' + ', '.join(f"{s} {t2a('xgb', s)[1]}/4" for s in t2set('xgb', 'image') if t2a('xgb', s)[1] < 4))),
-      T2A + '; all 21 image settings, BH q < 0.05 for all four predictors in every setting', T2G)
+      T2A + '; all 19 image settings, BH q < 0.05 for all four predictors in every setting', T2G)
 claim('res-t2-base', RES, 'whereas intensity and cell-count baselines remain near chance (0.51--0.61)',
       lambda: f"whereas intensity and cell-count baselines remain near chance ({rng([t2a('xgb', s)[0] for s in t2set('xgb', 'baseline')], 2)})",
       T2A + '; trivial baselines', T2G)
@@ -913,7 +913,7 @@ def _first_rater_69():
 claim('int-baselines', INT, 'we evaluate four baselines based solely on fluorescence intensity or cell count',
       lambda: f"we evaluate {['zero', 'one', 'two', 'three', 'four', 'five', 'six'][len([s for s in PA_() if PA_()[s]['group'] == 'baseline'])]} baselines based solely on fluorescence intensity or cell count",
       'Table 1 (all) trivial baselines: Intensity GFP, ALL, context, Cell count site, well', T1PROF)
-claim('cap-t1-chance', 'sections/tab1_detection_profile.tex', 'average precision [AP] expected by chance is 0.14', lambda: f'average precision [AP] expected by chance is {9 / 64:.2f}', '9/64', 'supp-lacoste.csv')
+claim('cap-t1-prevalence', 'sections/tab1_detection_profile.tex', 'the prevalence of expert-annotated mislocalization is 0.14', lambda: f'the prevalence of expert-annotated mislocalization is {9 / 64:.2f}', '9/64', 'supp-lacoste.csv')
 claim('cap-t1-n', 'sections/tab1_detection_profile.tex', '980', lambda: str(int(float(T1()['SC ft/ViT']['xgb_n']))), 'table1.csv xgb_n', G28)
 claim('cap-t1-n2', 'sections/tab1_detection_profile.tex', '993', lambda: str(int(float(T1()['SC ft/ViT']['pa_n']))), 'table1.csv pa_n', G28)
 claim('cap-inv', '6-1_dataset_preprocessing.tex', 'Tested proteins', None, 'released crop manifest; submitted table, unchanged', 'submitted', 'constant')
@@ -1596,13 +1596,15 @@ def _ctx_rows():
 def _ctx_expert():
     emb = [r for r in _ctx_rows() if r['task'] == 'xgb' and r['representation'] != 'cellprofiler']   # the context-only embeddings
     a = [float(r['AUROC']) for r in emb]; pv = [float(r['AUROC_perm_p']) for r in emb]
-    called = max(int(r['TP']) for r in emb)
+    called = irng([int(r['TP']) for r in emb])
+    positives = irng([int(r['n_pos']) for r in emb])
     rp = rng(pv, 2) if f(min(pv), 2) != f(max(pv), 2) else f(min(pv), 2)
-    return X.clean_tex(f"Under XGBoost, context-only embeddings weakly rank expert positives above negatives (AUROC {rng(a, 2)}, "
-                       f"permutation $p={rp}$){' without calling them' if called <= 1 else ''}")
+    return X.clean_tex(f"Under XGBoost, both context-only embeddings weakly distinguish mislocalized from unchanged variants "
+                       f"(AUROC {rng(a, 2)}, permutation $p={rp}$). Each detects {called} of the {positives} variants "
+                       "that experts classified as mislocalized")
 
 
-claim('app-ctx-expert', APP, X.clean_tex('Under XGBoost, context-only embeddings weakly rank expert positives above negatives (AUROC 0.69, permutation $p=0.03$) without calling them'),
+claim('app-ctx-expert', APP, X.clean_tex('Under XGBoost, both context-only embeddings weakly distinguish mislocalized from unchanged variants (AUROC 0.69, permutation $p=0.03$). Each detects 1 of the 9 variants that experts classified as mislocalized'),
       _ctx_expert, 'runs/issue-29/reports/main28/label-metrics/label-metrics.csv (NOGFP, L0_author, XGB; MorphEM 0.691 p 0.027, DINOv3 ViT-S 0.689 p 0.031)', '#29 reports',
       note='Was "AUROC 0.67--0.69, permutation $p=0.03$--$0.04$" with DINOv3 ViT-B context-only (0.673, p 0.044).')
 claim('app-ctx-hpa', APP, 'resolve no significant HPA location (mean 0.013--0.014, 0 of 21)',
@@ -1938,11 +1940,11 @@ def _a51_eight():
     pairs = [(t, r) for t in ('xgb', 'pa') for r in ('vit', 'dino_vits16', 'cellprofiler')]
     n = sum(_wx(r, 'GFP', t) >= _wx(r, 'ALL', t) for t, r in pairs)
     num_w = {6: 'all six'}
-    return (f"Protein-only features match or exceed all-channel features on within-gene ClinVar agreement in {num_w.get(n, f'{n} of {len(pairs)}')} comparisons "
+    return (f"GFP-based features match or exceed all-channel features on within-gene ClinVar agreement in {num_w.get(n, f'{n} of {len(pairs)}')} comparisons "
             f"(MorphEM, DINOv3 ViT-S, and CellProfiler under XGBoost and PA, e.g., MorphEM {f(_wx('vit', 'GFP'), 2)} vs.\\ {f(_wx('vit', 'ALL'), 2)}")
 
 
-claim('a51-eight', A51, 'Protein-only features match or exceed all-channel features on within-gene ClinVar agreement in all six comparisons (MorphEM, DINOv3 ViT-S, and CellProfiler under XGBoost and PA, e.g., MorphEM 0.75 vs.\\ 0.69',
+claim('a51-eight', A51, 'GFP-based features match or exceed all-channel features on within-gene ClinVar agreement in all six comparisons (MorphEM, DINOv3 ViT-S, and CellProfiler under XGBoost and PA, e.g., MorphEM 0.75 vs.\\ 0.69',
       _a51_eight, AEV + ' (XGB and PA): GFP vs ALL for MorphEM, DINOv3 ViT-S/B, CellProfiler = Table 4 ClinVar column', AEVG)
 claim('a51-2ch', A51, 'agrees better with ClinVar than on all four channels (0.75 vs.\\ 0.70',
       lambda: (f"agrees better with ClinVar than on all four channels ({rng([_wx('subcell_frozen_bg_vit', 'EMBED'), _wx('subcell_frozen_bg_mae', 'EMBED')], 2)} vs.\\ "
@@ -2329,10 +2331,12 @@ def markdown(uncovered) -> str:
     res = {}
     for c in C:
         res[c.result] = res.get(c.result, 0) + 1
-    L = ['# Key numbers of the revised MisLocus paper and the response letter', '',
-         f'Generated by `scripts/paper_build/key_numbers.py` (run `pixi run check-key-numbers`). It reads the current paper files (env MISLOCUS_PAPER, default the live checkout overleaf-iclr-revision; this file: {os.environ.get("MISLOCUS_PAPER_LABEL", "the paper in MISLOCUS_PAPER")})',
-         'and the stored outputs under `runs/`. Kinds: **data** = recomputed from the source, **internal** = consistency with another paper table,',
-         '**constant** = definition or design constant (presence only), **manual** = mapped, not recomputed.', '',
+    L = ['# MisLocus number checks', '',
+         'Run `make numbers` to rebuild the paper and generate this report with `paper/build/key_numbers.py`.',
+         f'The selected manuscript is {os.environ.get("MISLOCUS_PAPER_LABEL", "the checkout in `MISLOCUS_PAPER`")}.',
+         'Run `pixi run --locked key-numbers` to repeat the checks after building the assets.', '',
+         '**Data** checks recompute values from source data. **Internal** checks compare values across tables.',
+         '**Constant** checks look for design values in the text. **Manual** entries record the source for review.', '',
          f'Claims: {len(C)} ({", ".join(f"{k} {v}" for k, v in sorted(kinds.items()))}). Results: {", ".join(f"{k} {v}" for k, v in sorted(res.items()))}. '
          f'Numbers in the text not covered by any claim: {len(uncovered)}.', '',
          '## Mismatches and missing quotes', '']

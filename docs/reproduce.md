@@ -1,27 +1,31 @@
 # Reproduce the declared feature analysis
 
-The supported route is: pinned downloaded inputs → explicit scoring → saved
-score reports → tables and figures. Numerical functions live in `src/`;
-the scripts are entrypoints. The launcher only calls them sequentially.
+The launcher scores pinned inputs, saves reports and builds tables and figures.
+The scripts call the numerical functions in `src/` in sequence.
 
 ## Inputs and environment
 
 Requires `pixi >= 0.68` (tested on `0.68.1`; the repository uses `pixi.lock` format version 7).
-Install the locked package/environment with `pixi install --locked -e default`
-(and `pixi install --locked -e gpu` for CUDA XGBoost).
+Use `pixi install --locked -e gpu` for CUDA XGBoost.
 
-Download the released dataset (`$MISLOCUS_DATA`) from Hugging Face
-([`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus),
-DOI [`10.57967/hf/12495`](https://doi.org/10.57967/hf/12495), revision
-`885881188b449f5b71aeda8ea22a9163b40c91a2`) with
-`pixi run mislocus download --dest /path/to/mislocus-data`, or pin the payloads listed in
-`configs/analysis/inputs.json` at its immutable dataset revision. Keep their
-relative dataset paths below a chosen data root; older downloader remapping into
-`data/interim` uses different paths. Inputs total about 101.5 GB. Released
-cleaned features must not be normalized again. The launcher requires the files
-locally and performs no automatic downloads. Admission checks payload/specification
-hashes and separately checks the bundled curated HPA annotation; it does not
-label existing files fresh downloads.
+The [HF dataset](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus)
+([DOI](https://doi.org/10.57967/hf/12495)) is pinned in
+[inputs.json](../configs/analysis/inputs.json). Use an empty directory per revision.
+The launcher rejects symlinks that resolve outside that directory. Use the unified HF layout
+for Levels 1 and 2. The pipeline downloader remaps crop files for Level 3.
+
+```bash
+pixi install --locked
+# Also run pixi install --locked -e gpu on a CUDA host for exact XGBoost rescoring.
+export HF_SHA=$(pixi run --locked python -c 'import json; print(json.load(open("configs/analysis/inputs.json"))["revision"])')
+export MISLOCUS_DATA="$HOME/.cache/mislocus/$HF_SHA"
+pixi run --locked mislocus download --revision "$HF_SHA" --dest "$MISLOCUS_DATA"
+```
+
+The core download supports [Level 1](../README.md#setup). For rescoring choose A or B below.
+Both require additional features. The launcher checks payload and specification hashes
+and the curated HPA table. It reads local files without downloading missing inputs.
+Use the released matrices directly. A second normalization changes their values.
 
 ## Paper protocol: T4 v2
 
@@ -35,40 +39,47 @@ gene-balanced reporting.
 ### Option A: Per-setting rescoring via `mislocus` (Level 2)
 
 For setting-by-setting reproduction from `$MISLOCUS_DATA/features`, download the
-setting's feature files with `mislocus download --features <setting>` and run
+setting's feature files as shown below and run
 `pipeline/score.py` (backed by the `mislocus` package, implementing T4 v2). For
 GPU XGBoost, pin one allocated GPU via `CUDA_VISIBLE_DEVICES` (or pass
 `--gpu-uuid <FULL_GPU_UUID>` when using `pipeline/21_evaluate_features.py` or
 `pipeline/23_run_analysis.py`):
 
 ```bash
-pixi run mislocus download --dest /path/to/mislocus-data --features cellprofiler-gfp
+pixi run --locked mislocus download --revision "$HF_SHA" --dest "$MISLOCUS_DATA" --features cellprofiler-gfp
 CUDA_VISIBLE_DEVICES=<FULL_GPU_UUID> pixi run -e gpu score --setting cellprofiler-gfp --task xgb --backend gpu --compare
 pixi run score --setting cellprofiler-gfp --task pa --compare
 ```
 
 ### Option B: Full launcher run (T4 v2)
 
-Pass `--settings configs/analysis/settings-v2.json` to `pipeline/23_run_analysis.py`
-(see `docs/protocol_v2.md` for full T4 v2 launcher details):
+The [T4 v2 launcher](protocol_v2.md) defaults to `configs/analysis/settings-v2.json`.
+Its nine settings use 42 batch matrices (101.50 GB). Downloading the seven feature directories
+also retrieves 11 pooled or related tables, for about 106.53 GB total including core.
+The [historical manifests](../configs/README.md) describe different inputs.
 
 ```bash
-pixi run -e default python pipeline/23_run_analysis.py plan \
-  --settings configs/analysis/settings-v2.json \
-  --data-root data/public-features --output results/reproduction-v2
+pixi run --locked mislocus download --revision "$HF_SHA" --dest "$MISLOCUS_DATA" \
+  --features cellprofiler cytoself morphem sc-frozen-3ch-mae sc-frozen-3ch-vit sc-ft-mae sc-ft-vit
 
-pixi run -e default python pipeline/23_run_analysis.py run \
+pixi run --locked -e default python pipeline/23_run_analysis.py plan \
   --settings configs/analysis/settings-v2.json \
-  --data-root data/public-features --output results/reproduction-v2 \
+  --data-root "$MISLOCUS_DATA" --output results/reproduction-v2
+
+pixi run --locked -e default python pipeline/23_run_analysis.py run \
+  --settings configs/analysis/settings-v2.json \
+  --data-root "$MISLOCUS_DATA" --output results/reproduction-v2 \
   --executor-config /path/to/executor.json \
   --cpus 8 --workers 2 --memory-gib 64 --seconds 1800
 ```
 
 ### Option C: Direct `pipeline/21_evaluate_features.py` & reporting calls (T4 v2)
 
-If calling `pipeline/21_evaluate_features.py` directly rather than via
-`pipeline/score.py` or `settings-v2.json`, you **must** pass the T4 v2 flags
-explicitly (since CLI defaults remain at legacy T4 v1 for regression parity):
+For direct calls, use the generated plan from Option B to select the feature file,
+specification, reporting model, channel and output directory for each batch. Low-level
+commands retain v1 defaults. The example below shows the v2 flags. Use
+`--control-plate-policy available` for entries in `xgb.available_control_exceptions`
+and `complete` for all other entries. Replace angle-bracket placeholders before running.
 
 ```bash
 pixi run -e gpu python pipeline/21_evaluate_features.py xgb \
@@ -76,6 +87,8 @@ pixi run -e gpu python pipeline/21_evaluate_features.py xgb \
   --spec /path/to/spec.json \
   --batch 2025_01_27_Batch_13 \
   --backend gpu --gpu-uuid FULL_UUID \
+  --reporting-model <model> --channels <channel> \
+  --control-plate-policy <complete-or-available> \
   --train-plate-rule at_least_two_of_three \
   --max-imbalance 5.0 \
   --control-eligibility same_as_variants \
@@ -85,14 +98,18 @@ pixi run -e gpu python pipeline/21_evaluate_features.py xgb \
 When aggregating completed evaluator directories with
 `pipeline/reports/22_report_clinical.py`, pass `--any-rule sidak` (and
 `--all-rule all_retained_batches` for the T4 v2 strict rule), then compute
-gene-balanced tables with `pipeline/reports/27_gene_balanced_tables.py`:
+gene-balanced tables with `pipeline/reports/27_gene_balanced_tables.py`.
+Repeat `--setting` and `--completed-input` for all required settings and batches.
+Run both tasks before generating the joint table. Use the exact paths and
+replicate-pair arguments in the generated plan.
 
 ```bash
 pixi run -e default python pipeline/reports/22_report_clinical.py \
   --task xgb \
   --completed-input <model> <batch> <completed_eval_dir> \
   --setting <model> <channel> \
-  --annotations /path/to/alleles.parquet \
+  --annotations "$MISLOCUS_DATA/manifest/alleles.parquet" \
+  --predictors clinvar alphamissense esm1b revel mutpred \
   --any-rule sidak --all-rule all_retained_batches \
   --output results/reproduction-v2/reports/xgb
 
@@ -104,13 +121,12 @@ pixi run -e default python pipeline/reports/27_gene_balanced_tables.py \
 
 ## Legacy T4 v1 sensitivity protocol
 
-`configs/analysis/settings.json` and the CLI defaults of
+Use `--settings configs/analysis/settings.json` to select v1 in the launcher. The CLI defaults of
 `pipeline/21_evaluate_features.py` (`--train-plate-rule all_three`,
 `--max-imbalance 3.0`, `--control-eligibility native`, and
 `22_report_clinical.py --any-rule lenient`) implement the **legacy T4 v1
 sensitivity protocol** (`mislocus-baseline-2026-11-11-v1`, nine settings, six
-batches, five available-control exceptions). Those defaults are intentionally
-retained unchanged so v1 regression tests remain green.
+batches, five available-control exceptions). These low-level defaults preserve existing v1 workflows.
 
 ## Launcher, executor, and runtime notes
 
@@ -169,6 +185,7 @@ CIs and ranking stability, and saves per-allele calls for every condition.
 
 ```bash
 pixi run -e default python analyses/hit_rule/26_calibrate_hit_rules.py --task xgb \
+  --settings configs/analysis/settings-v2.json \
   --scores-root results/reproduction-v2/scores/xgb \
   --max-imbalance-sensitivity 5 --output results/calibration/xgb
 ```

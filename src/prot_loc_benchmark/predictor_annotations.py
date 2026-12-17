@@ -91,14 +91,16 @@ _PB_PALETTE: dict[str, str] = {
 # ---------------------------------------------------------------------------
 
 
-def _read_unique(columns: list[str]) -> pl.DataFrame:
-    """Read selected columns from the merged allele collection, deduped on
-    ``gene_variant``.
-    """
-    return (
-        pl.read_parquet(ALLELE_COLLECTION_PATH, columns=columns)
-        .unique(subset=["gene_variant"])
+def raw_consensus(raw: pl.DataFrame) -> pl.DataFrame:
+    """Require exact agreement per field before binning, including null disagreements."""
+    return raw.group_by("gene_variant").agg(
+        pl.when(pl.col(c).n_unique() == 1).then(pl.col(c).first()).otherwise(None).alias(c)
+        for c in raw.columns if c != "gene_variant"
     )
+
+
+def _read_unique(columns: list[str]) -> pl.DataFrame:
+    return raw_consensus(pl.read_parquet(ALLELE_COLLECTION_PATH, columns=columns))
 
 
 def _na_to_null(col: str) -> pl.Expr:
@@ -181,10 +183,8 @@ _REVEL_STRICT_BINS = (
 )
 
 
-# MutPred (MutPred2): continuous 0–1 score. Default cutoff for
-# "harmful" prediction is 0.5; ≥0.75 is widely used as a high-confidence
-# pathogenic threshold. Strict tiers mirror that: ≥0.75 P, ≥0.5 LP,
-# ≥0.25 LB, <0.25 B.
+# MutPred v1.2 from dbNSFP v5.0a (MutPred_score). The paper uses the
+# binary split at 0.5. The optional strict tiers below are separate.
 _MUTPRED_COARSE_CUT = 0.5
 _MUTPRED_STRICT_BINS = (
     (0.75, "Pathogenic"),
