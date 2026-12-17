@@ -9,7 +9,7 @@ Requires `pixi >= 0.68` (tested on `0.68.1`; the repository uses `pixi.lock` for
 Use `pixi install --locked -e gpu` for CUDA XGBoost.
 
 The [HF dataset](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus)
-([DOI](https://doi.org/10.57967/hf/12495)) is pinned in
+([DOI](https://doi.org/10.57967/hf/12509)) is pinned in
 [inputs.json](../configs/analysis/inputs.json). Use an empty directory per revision.
 The launcher rejects symlinks that resolve outside that directory. Use the unified HF layout
 for Levels 1 and 2. The pipeline downloader remaps crop files for Level 3.

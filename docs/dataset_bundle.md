@@ -2,7 +2,7 @@
 
 The unified MisLocus dataset bundle is hosted on Hugging Face Hub at
 [`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus)
-(DOI: [`10.57967/hf/12495`](https://doi.org/10.57967/hf/12495), revision
+(DOI: [`10.57967/hf/12509`](https://doi.org/10.57967/hf/12509), revision
 [pinned in the input manifest](../configs/analysis/inputs.json)).
 
 Published feature matrices under `features/<representation>/<batch>.parquet` are

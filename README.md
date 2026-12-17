@@ -1,6 +1,6 @@
 # mislocus-paper
 
-Code behind every table, figure, and number of the MisLocus paper. It reproduces the paper at three levels, from the released results down to the single-cell images. The standalone benchmark package for scoring your own representation lives at [`carpenter-shen-lab/mislocus`](https://github.com/carpenter-shen-lab/mislocus), and this repository uses it for every shared evaluation axis. The unified dataset (features, single-cell crops, manifests, results, labels, HPA table, and intensity baselines) is hosted on Hugging Face at [`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus) (DOI: [`10.57967/hf/12495`](https://doi.org/10.57967/hf/12495), revision `885881188b449f5b71aeda8ea22a9163b40c91a2`).
+Code behind every table, figure, and number of the MisLocus paper. It reproduces the paper at three levels, from the released results down to the single-cell images. The standalone benchmark package for scoring your own representation lives at [`carpenter-shen-lab/mislocus`](https://github.com/carpenter-shen-lab/mislocus), and this repository uses it for every shared evaluation axis. The unified dataset (features, single-cell crops, manifests, results, labels, HPA table, and intensity baselines) is hosted on Hugging Face at [`carpenter-shen-lab/MisLocus`](https://huggingface.co/datasets/carpenter-shen-lab/MisLocus) (DOI: [`10.57967/hf/12509`](https://doi.org/10.57967/hf/12509), revision `4fc15bcdfb77e47f8a037b0deb3ca3413ab0e481`).
 
 ## Setup
 
