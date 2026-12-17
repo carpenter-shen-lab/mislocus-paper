@@ -777,8 +777,8 @@ claim('aud-topk2', '4_results.tex', 'raises its held-out gene-balanced {mAP\\_no
       note='Audit F: b3c1903 reads 0.105, the top-K pipeline full-feature value, which averages both batches for three variants (FBP1 Pro284Arg, CTCF Arg283His, COMP Asn555Lys) where protocol v2 keeps one.')
 
 
-claim('app-varsets', '6-3_evaluation_supp.tex', 'all analyses use all available variants (980 XGBoost, 993 PA) and gene-balanced means, including the ClinVar comparison (511 XGBoost and 522 PA variants labeled pathogenic or benign; 32 genes with both classes)',
-      lambda: (f"all analyses use all available variants ({int(float(T1()['SC ft/ViT']['xgb_n']))} XGBoost, {int(float(T1()['SC ft/ViT']['pa_n']))} PA) and gene-balanced means, including the ClinVar comparison "
+claim('app-varsets', '6-3_evaluation_supp.tex', 'all analyses use all available variants (980 XGBoost, 993 PA). We report gene-balanced imaging scores and pool same-gene pairs for the ClinVar comparison (511 XGBoost and 522 PA variants labeled pathogenic or benign; 32 genes with both classes)',
+      lambda: (f"all analyses use all available variants ({int(float(T1()['SC ft/ViT']['xgb_n']))} XGBoost, {int(float(T1()['SC ft/ViT']['pa_n']))} PA). We report gene-balanced imaging scores and pool same-gene pairs for the ClinVar comparison "
                f"({allv_within('xgb')[('subcell_finetuned_vit', 'EMBED')]['n_labelled']} XGBoost and {allv_within('pa')[('subcell_finetuned_vit', 'EMBED')]['n_labelled']} PA variants labeled pathogenic or benign; "
                f"{rng([int(r['informative_genes']) for t in ('xgb', 'pa') for r in allv_within(t).values()], 0)} genes with both classes)"),
       'table1.csv xgb_n, pa_n; runs/issue-39/clinical-allvariants/within.csv n_labelled, informative_genes (all settings)', AEVG)
