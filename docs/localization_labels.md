@@ -1,7 +1,7 @@
 # External localization labels (Lacoste et al. 2024)
 
 These labels test whether MisLocus scores and hit calls agree with an independent
-localization screen, as reviewer xUqL asked (Q1). Source: Lacoste et al., *Cell*
+localization screen. Source: Lacoste et al., *Cell*
 187:6725 (2024), doi:10.1016/j.cell.2024.09.003, PMID 39353438. The screen
 transiently expressed C-terminally 3xFLAG-V5-tagged reference (WT) and variant
 ORFs in HeLa cells (96-well plates, fixed after 48 h). It imaged anti-FLAG

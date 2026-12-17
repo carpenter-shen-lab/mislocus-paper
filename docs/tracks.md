@@ -1,6 +1,6 @@
 # MisLocus benchmark tracks
 
-Issue #10 (reviewer sdcK W1). MisLocus poses one task, **paired mislocalization
+MisLocus poses one task, **paired mislocalization
 detection**: given single-cell images of a reference protein (WT) and one of its
 missense variants, imaged on the same plate, decide whether the variant's
 subcellular distribution differs from the reference's beyond the variation between
@@ -65,8 +65,7 @@ and the [configuration index](../configs/README.md).
 
 Hit rates are threshold-dependent: a representation whose *controls* separate
 poorly gets a low threshold, and that can raise its hit rate without the
-representation being more discriminative (see the plan 3 example in
-`docs/rebuttal/positioning.md`). This is why score metrics are primary.
+representation being more discriminative. This is why score metrics are primary.
 
 **Required reporting for every submission (all tracks).**
 - Settings file and its protocol label (v1/v2), the code commit, and input sha256s.
@@ -183,9 +182,9 @@ Notes for both tables:
 
 All current representations embed **single cells**. The paired comparison is done by
 the evaluator (a per-allele classifier or a well-level retrieval). None of them
-*learns* what makes a variant population differ from its reference. sdcK's first
-property, "learning representations of the difference between a variant and its
-paired reference", is open: none of the submitted settings addresses it.
+*learns* what makes a variant population differ from its reference. Learning
+representations of the difference between a variant and its paired reference
+remains open: none of the submitted settings addresses it.
 
 A Track 1/2 submission may instead supply a **set-level scorer**
 `f(reference cells, variant cells) → score`. It is calibrated against the same
@@ -209,5 +208,4 @@ representations.
 
 `analyses/ranking/34_task_rank_comparison.py` (issue #10) ranks the same representations on
 HPA localization retrieval and on mislocalization detection. It uses one paired
-gene bootstrap. Results: `runs/issue-10/{v1,v2,grid-v1}/rank-comparison/`. A summary
-is in `docs/rebuttal/positioning.md`.
+gene bootstrap. Results: `runs/issue-10/{v1,v2,grid-v1}/rank-comparison/`.
